@@ -1,0 +1,80 @@
+// Waktu disimpan sebagai UTC; input datetime-local ditampilkan dalam WIB (UTC+7).
+function toWibInput(iso) {
+  if (!iso) return "";
+  return new Date(new Date(iso).getTime() + 7 * 3600 * 1000).toISOString().slice(0, 16);
+}
+
+export default function InvitationForm({ action, inv, error, submitLabel = "Simpan" }) {
+  const v = inv ?? {};
+  return (
+    <form action={action} className="ad-form">
+      {error && <div className="ad-alert ad-alert-err" style={{ marginBottom: 0 }}>{error}</div>}
+
+      <div className="ad-grid-2">
+        <label>
+          Nama mempelai pria
+          <input className="ad-input" name="groom_name" defaultValue={v.groom_name ?? ""} required maxLength={80} />
+        </label>
+        <label>
+          Nama mempelai wanita
+          <input className="ad-input" name="bride_name" defaultValue={v.bride_name ?? ""} required maxLength={80} />
+        </label>
+      </div>
+
+      <div className="ad-grid-2">
+        <label>
+          Alamat undangan (slug)
+          <input
+            className="ad-input"
+            name="slug"
+            defaultValue={v.slug ?? ""}
+            required
+            maxLength={60}
+            placeholder="budi-sari"
+            pattern="[a-z0-9]+(-[a-z0-9]+)*"
+            title="Huruf kecil, angka, dan tanda minus"
+          />
+          <small>Link jadi: domainmu.com/<b>{v.slug || "budi-sari"}</b>. Mengubahnya akan mengubah link yang sudah dibagikan.</small>
+        </label>
+        <label>
+          Tanggal &amp; jam acara (WIB)
+          <input className="ad-input" type="datetime-local" name="event_date" defaultValue={toWibInput(v.event_date)} required />
+        </label>
+      </div>
+
+      <div className="ad-grid-2">
+        <label>
+          Nama tempat
+          <input className="ad-input" name="venue_name" defaultValue={v.venue_name ?? ""} maxLength={120} />
+        </label>
+        <label>
+          Alamat lengkap
+          <input className="ad-input" name="venue_address" defaultValue={v.venue_address ?? ""} maxLength={300} />
+        </label>
+      </div>
+
+      <label>
+        Link Google Maps
+        <input className="ad-input" name="maps_url" defaultValue={v.maps_url ?? ""} placeholder="https://maps.app.goo.gl/..." />
+      </label>
+      <label>
+        Link embed peta (opsional)
+        <input className="ad-input" name="maps_embed_url" defaultValue={v.maps_embed_url ?? ""} placeholder="https://www.google.com/maps/embed?pb=..." />
+        <small>Google Maps &gt; Bagikan &gt; Sematkan peta &gt; salin isi <code>src=&quot;...&quot;</code> dari kode iframe.</small>
+      </label>
+      <label>
+        Kata pembuka
+        <textarea className="ad-input" name="opening_text" rows={3} defaultValue={v.opening_text ?? ""} maxLength={600} />
+      </label>
+
+      <label className="ad-check">
+        <input type="checkbox" name="is_published" defaultChecked={!!v.is_published} />
+        Tayangkan undangan (bisa dibuka tamu)
+      </label>
+
+      <div>
+        <button className="ad-btn ad-btn-primary">{submitLabel}</button>
+      </div>
+    </form>
+  );
+}

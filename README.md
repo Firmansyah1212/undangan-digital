@@ -1,47 +1,48 @@
 # Undangan Digital (Next.js + Supabase + Vercel)
 
-Fitur v1: nama tamu lewat link (`?to=`), countdown, lokasi + Google Maps, galeri,
-musik latar, RSVP + ucapan (tersimpan di Supabase).
+- **Landing page** jualan di `/` (edit isi di `lib/site.js`)
+- **Undangan** di `/slug-klien?to=Nama Tamu`: countdown, peta, galeri, musik, RSVP + ucapan
+- **Dashboard admin** di `/admin`: login, buat/edit undangan, upload sampul/musik/galeri,
+  lihat RSVP, sembunyikan ucapan, unduh CSV, generator link tamu + tombol WhatsApp
 
 ## Setup
 
-1. Buat project di https://supabase.com
-2. Buka **SQL Editor**, jalankan isi `supabase/schema.sql`, lalu (opsional, untuk contoh) `supabase/seed.sql`
-3. Salin `.env.example` menjadi `.env.local`, isi dari Supabase > Project Settings > API:
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - `SUPABASE_SERVICE_ROLE_KEY` (rahasia, jangan dibagikan)
-4. Jalankan lokal:
+1. Supabase > **SQL Editor**, jalankan berurutan:
+   - `supabase/schema.sql`
+   - `supabase/admin_stats.sql` (statistik dashboard)
+   - `supabase/seed.sql` (opsional, undangan contoh `budi-sari`)
+2. **Buat akun admin**: Supabase > Authentication > Users > *Add user* > *Create new user*.
+   Isi email + password dan centang **Auto Confirm User**.
+   Lalu matikan pendaftaran publik: Authentication > Sign In / Providers > matikan *Allow new users to sign up*.
+3. Isi `.env.local` (salin dari `.env.example`):
+   - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
+   - `ADMIN_EMAILS` = email akun admin tadi (boleh lebih dari satu, pisahkan koma)
+4. Edit `lib/site.js`: nama brand, nomor WhatsApp, paket harga, FAQ.
+5. Jalankan:
    ```bash
    npm install
    npm run dev
    ```
-   Buka http://localhost:3000/budi-sari?to=Pak%20Andi
-5. Deploy: push ke GitHub, import di Vercel, isi 3 environment variable yang sama.
+   Landing: http://localhost:3000 , Admin: http://localhost:3000/admin
+6. Deploy: `git add . && git commit -m "dashboard" && git push`. Di Vercel tambahkan
+   environment variable **`ADMIN_EMAILS`** (3 lainnya sudah ada), lalu Redeploy.
 
-## Cara kerja jualan (model dikelola sendiri)
+## Alur kerja per klien
 
-Untuk tiap klien baru, buat data lewat **Supabase Dashboard > Table Editor**:
+1. `/admin` > **Undangan baru** > isi data > simpan.
+2. Di halaman kelola: unggah foto sampul, musik, dan galeri.
+3. Centang **Tayangkan**, simpan, lalu cek lewat tombol *Lihat undangan*.
+4. Tab **Link tamu**: tempel daftar nama, kirim link personal lewat WhatsApp.
+5. Tab **RSVP & ucapan**: pantau kehadiran, unduh CSV untuk klien.
 
-1. Tabel `invitations`: tambah baris (slug unik, nama mempelai, tanggal, lokasi, dll).
-   Centang `is_published` kalau sudah siap tayang.
-2. Upload foto/musik ke **Storage > bucket `invitations`**, salin public URL ke
-   `cover_photo_url`, `music_url`, dan tabel `gallery`.
-3. Kirim link ke klien: `https://domainmu.com/slug-klien`.
-   Link per tamu: `https://domainmu.com/slug-klien?to=Nama%20Tamu`.
-4. Lihat siapa yang hadir di tabel `rsvps`. Ucapan yang tidak pantas bisa disembunyikan
-   dengan `is_visible = false`.
+## Keamanan
 
-## Langkah lanjutan (setelah ada klien pertama)
+- RLS aktif. Publik hanya bisa membaca undangan yang `is_published`.
+- Semua halaman dan aksi admin diperiksa di server (`requireAdmin`): harus login **dan** emailnya ada di `ADMIN_EMAILS`.
+- Penulisan data memakai service role key di server. Jangan beri prefix `NEXT_PUBLIC_` pada key itu.
+- Upload memakai signed URL sekali pakai, file langsung ke Supabase Storage (tidak terkena batas ukuran Vercel).
 
-- Admin panel sendiri (login Supabase Auth) menggantikan Table Editor
-- Generator link tamu massal (upload daftar nama, jadi link WhatsApp)
-- Beberapa tema/template
-- Pembayaran (Midtrans/Xendit) bila mau self-service
-- Domain kustom per klien
+## Catatan
 
-## Catatan keamanan
-
-- RLS aktif di semua tabel. Publik hanya bisa membaca undangan yang `is_published`.
-- Penulisan RSVP hanya lewat `app/api/rsvp/route.js` (service role, ada honeypot dan batas 1 menit per nama).
-- Jangan pernah memberi prefix `NEXT_PUBLIC_` pada `SUPABASE_SERVICE_ROLE_KEY`.
+- Harga, fitur paket, dan jawaban FAQ di `lib/site.js` hanya contoh. Sesuaikan dengan kemampuanmu.
+- Tier gratis Supabase akan *pause* kalau lama tidak aktif. Untuk klien berbayar, pertimbangkan plan berbayar.

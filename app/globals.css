@@ -1,3 +1,4 @@
+/* Style halaman UNDANGAN (di dalam .wrap). Landing dan admin punya CSS sendiri. */
 :root {
   --bg: #faf6f0;
   --ink: #3b2f2f;
@@ -12,9 +13,17 @@ body {
   font-family: Georgia, "Times New Roman", serif;
   line-height: 1.6;
 }
+
 .wrap { max-width: 480px; margin: 0 auto; }
-section { padding: 48px 24px; text-align: center; }
-h1, h2 { font-weight: normal; letter-spacing: 1px; }
+.wrap section { padding: 48px 24px; text-align: center; }
+.wrap h1, .wrap h2 { font-weight: normal; letter-spacing: 1px; }
+.wrap form { display: grid; gap: 12px; text-align: left; }
+.wrap input, .wrap select, .wrap textarea {
+  width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;
+  font: inherit; background: #fff;
+}
+.wrap iframe { width: 100%; height: 260px; border: 0; border-radius: 8px; margin-top: 12px; }
+
 .cover {
   min-height: 100vh;
   display: flex; flex-direction: column; justify-content: center;
@@ -37,15 +46,9 @@ h1, h2 { font-weight: normal; letter-spacing: 1px; }
 .countdown b { display: block; font-size: 1.5rem; color: var(--accent); }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .gallery img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; }
-form { display: grid; gap: 12px; text-align: left; }
-input, select, textarea {
-  width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;
-  font: inherit; background: #fff;
-}
 .wishes { text-align: left; display: grid; gap: 12px; margin-top: 24px; }
 .wish { background: var(--card); padding: 12px; border-radius: 8px; }
 .wish small { color: #888; }
-iframe { width: 100%; height: 260px; border: 0; border-radius: 8px; margin-top: 12px; }
 .music {
   position: fixed; right: 16px; bottom: 16px; width: 48px; height: 48px;
   border-radius: 50%; border: 0; background: var(--accent); color: #fff;

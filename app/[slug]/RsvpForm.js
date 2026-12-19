@@ -11,8 +11,8 @@ export default function RsvpForm({ slug, defaultName = "" }) {
     e.preventDefault();
     setStatus("sending");
     setError("");
-    const formEl = e.currentTarget;
-const form = new FormData(formEl);
+    const formEl = e.currentTarget; // simpan dulu, karena e.currentTarget jadi null setelah await
+    const form = new FormData(formEl);
     const res = await fetch("/api/rsvp", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -26,7 +26,7 @@ const form = new FormData(formEl);
       }),
     });
     if (res.ok) {
-      setStatus("done");
+      setStatus("done"); // form diganti pesan terima kasih, jadi tidak perlu reset
       router.refresh(); // muat ulang daftar ucapan
     } else {
       const j = await res.json().catch(() => ({}));
