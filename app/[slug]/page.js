@@ -1,0 +1,124 @@
+import { notFound } from "next/navigation";
+import { supabasePublic } from "@/lib/supabase";
+import Countdown from "./Countdown";
+import MusicPlayer from "./MusicPlayer";
+import RsvpForm from "./RsvpForm";
+
+export const revalidate = 0; // selalu ambil data terbaru (ucapan baru langsung tampil)
+
+async function getData(slug) {
+  const db = supabasePublic();
+  const { data: inv } = await db
+    .from("invitations")
+    .select("*")
+    .eq("slug", slug)
+    .maybeSingle();
+  if (!inv) return null;
+
+  const [{ data: photos }, { data: wishes }] = await Promise.all([
+    db.from("gallery").select("id, photo_url").eq("invitation_id", inv.id).order("sort_order"),
+    db
+      .from("rsvps")
+      .select("id, guest_name, attendance, message, created_at")
+      .eq("invitation_id", inv.id)
+      .not("message", "is", null)
+      .neq("message", "")
+      .order("created_at", { ascending: false })
+      .limit(50),
+  ]);
+  return { inv, photos: photos ?? [], wishes: wishes ?? [] };
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const data = await getData(slug);
+  if (!data) return {};
+  return {
+    title: `Undangan ${data.inv.groom_name} & ${data.inv.bride_name}`,
+    openGraph: { images: data.inv.cover_photo_url ? [data.inv.cover_photo_url] : [] },
+  };
+}
+
+export default async function InvitationPage({ params, searchParams }) {
+  const { slug } = await params;
+  const sp = await searchParams;
+  const data = await getData(slug);
+  if (!data) notFound();
+
+  const { inv, photos, wishes } = data;
+  const guestName = typeof sp?.to === "string" ? sp.to.slice(0, 80) : "";
+  const dateLabel = new Intl.DateTimeFormat("id-ID", {
+    dateStyle: "full",
+    timeStyle: "short",
+    timeZone: "Asia/Jakarta",
+  }).format(new Date(inv.event_date));
+
+  return (
+    <div className="wrap">
+      {inv.music_url && <MusicPlayer src={inv.music_url} />}
+
+      <section
+        className="cover"
+        style={inv.cover_photo_url ? { backgroundImage: `url(${inv.cover_photo_url})` } : undefined}
+      >
+        <p>The Wedding Of</p>
+        <h1>{inv.groom_name} &amp; {inv.bride_name}</h1>
+        <p>{dateLabel} WIB</p>
+        {guestName && (
+          <div className="tamu">
+            Kepada Yth.
+            <strong>{guestName}</strong>
+          </div>
+        )}
+      </section>
+
+      {inv.opening_text && (
+        <section>
+          <p>{inv.opening_text}</p>
+        </section>
+      )}
+
+      <section>
+        <h2>Menuju Hari Bahagia</h2>
+        <Countdown target={inv.event_date} />
+      </section>
+
+      <section>
+        <h2>Lokasi Acara</h2>
+        <p><strong>{inv.venue_name}</strong><br />{inv.venue_address}</p>
+        {inv.maps_embed_url && <iframe src={inv.maps_embed_url} loading="lazy" />}
+        {inv.maps_url && (
+          <p><a className="btn" href={inv.maps_url} target="_blank" rel="noreferrer">Buka Google Maps</a></p>
+        )}
+      </section>
+
+      {photos.length > 0 && (
+        <section>
+          <h2>Galeri</h2>
+          <div className="gallery">
+            {photos.map((p) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={p.id} src={p.photo_url} alt="Foto galeri" loading="lazy" />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section>
+        <h2>RSVP &amp; Ucapan</h2>
+        <RsvpForm slug={inv.slug} defaultName={guestName} />
+        <div className="wishes">
+          {wishes.map((w) => (
+            <div className="wish" key={w.id}>
+              <strong>{w.guest_name}</strong>{" "}
+              <small>
+                {w.attendance === "hadir" ? "• Hadir" : w.attendance === "tidak_hadir" ? "• Tidak hadir" : "• Belum pasti"}
+              </small>
+              <p style={{ margin: "4px 0 0" }}>{w.message}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
