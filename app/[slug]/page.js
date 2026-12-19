@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { supabasePublic } from "@/lib/supabase";
+import { resolveTheme } from "@/lib/themes";
 import Countdown from "./Countdown";
 import MusicPlayer from "./MusicPlayer";
 import RsvpForm from "./RsvpForm";
@@ -46,6 +47,7 @@ export default async function InvitationPage({ params, searchParams }) {
   if (!data) notFound();
 
   const { inv, photos, wishes } = data;
+  const theme = resolveTheme(inv.theme);
   const guestName = typeof sp?.to === "string" ? sp.to.slice(0, 80) : "";
   const dateLabel = new Intl.DateTimeFormat("id-ID", {
     dateStyle: "full",
@@ -54,7 +56,7 @@ export default async function InvitationPage({ params, searchParams }) {
   }).format(new Date(inv.event_date));
 
   return (
-    <div className="wrap">
+    <div className={`wrap theme-${theme}`}>
       {inv.music_url && <MusicPlayer src={inv.music_url} />}
 
       <section
@@ -62,7 +64,9 @@ export default async function InvitationPage({ params, searchParams }) {
         style={inv.cover_photo_url ? { backgroundImage: `url(${inv.cover_photo_url})` } : undefined}
       >
         <p>The Wedding Of</p>
-        <h1>{inv.groom_name} &amp; {inv.bride_name}</h1>
+        <h1>
+          {inv.groom_name} <span className="amp">&amp;</span> {inv.bride_name}
+        </h1>
         <p>{dateLabel} WIB</p>
         {guestName && (
           <div className="tamu">
@@ -78,7 +82,7 @@ export default async function InvitationPage({ params, searchParams }) {
         </section>
       )}
 
-      <section>
+      <section className="band">
         <h2>Menuju Hari Bahagia</h2>
         <Countdown target={inv.event_date} />
       </section>
@@ -93,7 +97,7 @@ export default async function InvitationPage({ params, searchParams }) {
       </section>
 
       {photos.length > 0 && (
-        <section>
+        <section className="band">
           <h2>Galeri</h2>
           <div className="gallery">
             {photos.map((p) => (

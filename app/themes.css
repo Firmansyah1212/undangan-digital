@@ -1,0 +1,139 @@
+/* ===== Tema: Burgundy Vintage =====
+   Diterapkan lewat kelas .theme-burgundy pada .wrap (lihat app/[slug]/page.js).
+   Harus diimpor SETELAH globals.css agar menimpa gaya dasar. */
+
+body:has(.theme-burgundy) { background: #2e0a14; }
+
+.theme-burgundy {
+  --bg: #f3e8d6;
+  --ink: #4a2a2a;
+  --accent: #7a1f33;
+  --card: #fbf4e6;
+  --burg: #6d1a2c;
+  --burg-deep: #4a0f1d;
+  --gold: #b8975a;
+  --gold-light: #e2c88f;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(120, 80, 40, 0.07) 1px, transparent 1px);
+  background-size: 6px 6px;
+  color: var(--ink);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.1rem;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+}
+.theme-burgundy section > p { line-height: 1.85; }
+
+/* judul bagian + ornamen */
+.theme-burgundy h1,
+.theme-burgundy h2 { font-weight: 500; }
+.theme-burgundy h2 {
+  font-size: 1.3rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+  color: var(--burg);
+}
+.theme-burgundy h2::after {
+  content: "❦";
+  display: block;
+  color: var(--gold);
+  font-size: 1.3rem;
+  letter-spacing: 0;
+  margin-top: 8px;
+}
+
+/* bagian berlatar marun */
+.theme-burgundy .band {
+  background-color: var(--burg);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 6px 6px;
+  color: #f3e8d6;
+}
+.theme-burgundy .band h2 { color: var(--gold-light); }
+
+/* cover */
+.theme-burgundy .cover { background-color: var(--burg-deep); color: #f3e8d6; }
+.theme-burgundy .cover::before {
+  background: linear-gradient(180deg, rgba(74, 15, 29, 0.55), rgba(74, 15, 29, 0.88));
+}
+.theme-burgundy .cover::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(184, 151, 90, 0.55);
+  outline-offset: -7px;
+  pointer-events: none;
+}
+.theme-burgundy .cover > p:first-child {
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--gold-light);
+}
+.theme-burgundy .cover h1 {
+  font-family: var(--font-script), cursive;
+  font-size: 3.4rem;
+  line-height: 1.15;
+  margin: 12px 0;
+  letter-spacing: 0;
+}
+.theme-burgundy .cover h1 .amp {
+  display: block;
+  font-family: var(--font-serif), serif;
+  font-style: italic;
+  font-size: 1.6rem;
+  color: var(--gold-light);
+}
+.theme-burgundy .tamu {
+  border: 1px solid var(--gold);
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 2px;
+}
+
+/* komponen */
+.theme-burgundy .btn {
+  background: var(--burg);
+  color: #f3e8d6;
+  border: 1px solid var(--gold);
+  letter-spacing: 1px;
+}
+.theme-burgundy .band .btn { background: transparent; color: var(--gold-light); }
+.theme-burgundy .countdown div {
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  color: #f3e8d6;
+  font-size: 0.85rem;
+}
+.theme-burgundy .countdown b { color: var(--gold-light); font-size: 1.7rem; font-weight: 500; }
+.theme-burgundy .gallery img {
+  border: 1px solid var(--gold);
+  padding: 4px;
+  background: var(--card);
+  border-radius: 2px;
+  height: 220px;
+}
+.theme-burgundy iframe {
+  border: 1px solid var(--gold);
+  padding: 4px;
+  background: var(--card);
+  border-radius: 2px;
+}
+.theme-burgundy input,
+.theme-burgundy select,
+.theme-burgundy textarea {
+  background: var(--card);
+  border: 1px solid #cdb78f;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+.theme-burgundy .wish { background: var(--card); border: 1px solid #dcc9a6; border-radius: 2px; }
+.theme-burgundy .wish small { color: #8a6f4a; }
+.theme-burgundy .music {
+  background: var(--burg);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+}

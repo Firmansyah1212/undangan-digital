@@ -1,3 +1,5 @@
+import { THEMES } from "@/lib/themes";
+
 // Waktu disimpan sebagai UTC; input datetime-local ditampilkan dalam WIB (UTC+7).
 function toWibInput(iso) {
   if (!iso) return "";
@@ -41,6 +43,16 @@ export default function InvitationForm({ action, inv, error, submitLabel = "Simp
           <input className="ad-input" type="datetime-local" name="event_date" defaultValue={toWibInput(v.event_date)} required />
         </label>
       </div>
+
+      <label>
+        Tema desain
+        <select className="ad-input" name="theme" defaultValue={v.theme ?? "classic"}>
+          {THEMES.map((t) => (
+            <option key={t.id} value={t.id}>{t.name}</option>
+          ))}
+        </select>
+        <small>Pilih tampilan undangan. Simpan lalu klik &quot;Lihat undangan&quot; untuk melihat hasilnya.</small>
+      </label>
 
       <div className="ad-grid-2">
         <label>

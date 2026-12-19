@@ -10,6 +10,7 @@
 1. Supabase > **SQL Editor**, jalankan berurutan:
    - `supabase/schema.sql`
    - `supabase/admin_stats.sql` (statistik dashboard)
+   - `supabase/add_theme.sql` (pilihan tema per undangan)
    - `supabase/seed.sql` (opsional, undangan contoh `budi-sari`)
 2. **Buat akun admin**: Supabase > Authentication > Users > *Add user* > *Create new user*.
    Isi email + password dan centang **Auto Confirm User**.

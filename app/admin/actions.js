@@ -4,6 +4,17 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAdmin, isAdminEmail } from "@/lib/admin";
 import { supabaseServer } from "@/lib/supabase-server";
+import { THEMES } from "@/lib/themes";
+
+const THEME_IDS = THEMES.map((t) => t.id);
+
+function saveError(error, fallback) {
+  if (error.code === "23505") return "Slug sudah dipakai, pilih yang lain.";
+  if (String(error.message).includes("theme")) {
+    return "Kolom tema belum ada di database. Jalankan supabase/add_theme.sql di Supabase SQL Editor.";
+  }
+  return fallback;
+}
 
 const BUCKET = "invitations";
 const RESERVED = ["admin", "api", "login", "_next", "static"];
@@ -44,9 +55,13 @@ function parseInvitation(fd) {
     return { error: "Link peta harus diawali https://" };
   }
 
+  const theme = str(fd, "theme", 20);
+  if (!THEME_IDS.includes(theme)) return { error: "Tema tidak valid." };
+
   return {
     values: {
       slug,
+      theme,
       groom_name,
       bride_name,
       event_date: event_date.toISOString(),
@@ -103,12 +118,7 @@ export async function createInvitation(formData) {
   if (p.error) back("/admin/invitations/new", p.error);
 
   const { data, error } = await db.from("invitations").insert(p.values).select("id").single();
-  if (error) {
-    back(
-      "/admin/invitations/new",
-      error.code === "23505" ? "Slug sudah dipakai, pilih yang lain." : "Gagal menyimpan undangan."
-    );
-  }
+  if (error) back("/admin/invitations/new", saveError(error, "Gagal menyimpan undangan."));
   redirect(`/admin/invitations/${data.id}?saved=1`);
 }
 
@@ -119,9 +129,7 @@ export async function updateInvitation(id, formData) {
   if (p.error) back(path, p.error);
 
   const { error } = await db.from("invitations").update(p.values).eq("id", id);
-  if (error) {
-    back(path, error.code === "23505" ? "Slug sudah dipakai, pilih yang lain." : "Gagal menyimpan perubahan.");
-  }
+  if (error) back(path, saveError(error, "Gagal menyimpan perubahan."));
   revalidatePath(`/${p.values.slug}`);
   redirect(`${path}?saved=1`);
 }
