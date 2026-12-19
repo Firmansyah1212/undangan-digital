@@ -1,4 +1,8 @@
+import Link from "next/link";
 import "./landing.css";
+import SiteNav from "@/app/_components/SiteNav";
+import ThemeCard from "@/app/_components/ThemeCard";
+import { THEMES } from "@/lib/themes";
 import { SITE, waLink } from "@/lib/site";
 
 const FEATURES = [
@@ -11,7 +15,7 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  { t: "Pilih paket", d: "Hubungi kami lewat WhatsApp dan pilih paket yang sesuai kebutuhanmu." },
+  { t: "Pilih desain & paket", d: "Pilih tema favoritmu di katalog, lalu hubungi kami lewat WhatsApp untuk memilih paket." },
   { t: "Kirim data & foto", d: "Kirim nama mempelai, tanggal, lokasi, foto, dan lagu favoritmu. Kami yang menyiapkannya." },
   { t: "Bagikan ke tamu", d: "Terima link undangan, lalu kirim ke tamu lewat WhatsApp, lengkap dengan nama masing-masing." },
 ];
@@ -19,18 +23,7 @@ const STEPS = [
 export default function Home() {
   return (
     <div className="ld">
-      <header className="ld-nav">
-        <a href="#" className="ld-brand"><i>♥</i> {SITE.brand}</a>
-        <nav className="ld-links">
-          <a href="#fitur">Fitur</a>
-          <a href="#cara">Cara pesan</a>
-          <a href="#harga">Harga</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-        <a className="ld-btn ld-btn-primary ld-btn-sm" href={waLink()} target="_blank" rel="noreferrer">
-          Pesan via WhatsApp
-        </a>
-      </header>
+      <SiteNav />
 
       <section className="ld-hero">
         <div>
@@ -46,9 +39,9 @@ export default function Home() {
             <a className="ld-btn ld-btn-primary" href={waLink()} target="_blank" rel="noreferrer">
               Pesan sekarang →
             </a>
-            <a className="ld-btn ld-btn-ghost" href={`/${SITE.demoSlug}?to=Tamu%20Undangan`} target="_blank" rel="noreferrer">
-              Lihat contoh
-            </a>
+            <Link className="ld-btn ld-btn-ghost" href="/desain">
+              Lihat desain
+            </Link>
           </div>
           <div className="ld-proof">
             <span>RSVP otomatis</span>
@@ -75,6 +68,21 @@ export default function Home() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="ld-sec" id="desain">
+        <h2>Pilih desain favoritmu</h2>
+        <p className="ld-sub">
+          Klik &quot;Lihat contoh&quot; untuk membuka undangan sungguhan, lalu tekan &quot;Pilih tema ini&quot; untuk memesan.
+        </p>
+        <div className="ld-theme-grid">
+          {THEMES.slice(0, 3).map((t) => (
+            <ThemeCard key={t.id} theme={t} />
+          ))}
+        </div>
+        <p style={{ textAlign: "center", marginTop: 28 }}>
+          <Link className="ld-btn ld-btn-ghost" href="/desain">Lihat semua desain →</Link>
+        </p>
       </section>
 
       <section className="ld-sec" id="cara">

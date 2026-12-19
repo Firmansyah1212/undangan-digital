@@ -17,7 +17,7 @@ function saveError(error, fallback) {
 }
 
 const BUCKET = "invitations";
-const RESERVED = ["admin", "api", "login", "_next", "static"];
+const RESERVED = ["admin", "api", "login", "desain", "_next", "static"];
 const IMG_EXT = ["jpg", "jpeg", "png", "webp", "gif"];
 const AUDIO_EXT = ["mp3", "m4a", "ogg", "wav"];
 const KINDS = { cover: IMG_EXT, gallery: IMG_EXT, music: AUDIO_EXT };

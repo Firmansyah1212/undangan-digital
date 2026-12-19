@@ -47,7 +47,8 @@ export default async function InvitationPage({ params, searchParams }) {
   if (!data) notFound();
 
   const { inv, photos, wishes } = data;
-  const theme = resolveTheme(inv.theme);
+  // ?theme=<id> hanya mengganti tampilan (dipakai untuk pratinjau di katalog desain)
+  const theme = resolveTheme(typeof sp?.theme === "string" ? sp.theme : inv.theme);
   const guestName = typeof sp?.to === "string" ? sp.to.slice(0, 80) : "";
   const dateLabel = new Intl.DateTimeFormat("id-ID", {
     dateStyle: "full",
