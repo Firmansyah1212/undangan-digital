@@ -2,6 +2,8 @@
    Diterapkan lewat kelas .theme-burgundy pada .wrap (lihat app/[slug]/page.js).
    Harus diimpor SETELAH globals.css agar menimpa gaya dasar. */
 
+:root { --font-serif: "Cormorant Garamond"; }
+
 body:has(.theme-burgundy) { background: #2e0a14; }
 
 .theme-burgundy {
