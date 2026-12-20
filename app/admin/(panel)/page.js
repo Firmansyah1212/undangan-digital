@@ -10,7 +10,7 @@ export default async function AdminHome({ searchParams }) {
   const [{ data: invs }, { data: stats, error: statsErr }] = await Promise.all([
     db
       .from("invitations")
-      .select("id, slug, groom_name, bride_name, event_date, is_published")
+      .select("*")
       .order("created_at", { ascending: false }),
     db.from("invitation_stats").select("*"),
   ]);
@@ -80,6 +80,7 @@ export default async function AdminHome({ searchParams }) {
                         <span className={`ad-badge ${i.is_published ? "ad-badge-on" : "ad-badge-off"}`}>
                           {i.is_published ? "Tayang" : "Draft"}
                         </span>
+                        {i.plan === "premium" && <span className="ad-badge ad-badge-prem" style={{ marginLeft: 6 }}>★ Premium</span>}
                       </td>
                       <td>{Number(s?.rsvp_count ?? 0)}</td>
                       <td>{Number(s?.hadir_guests ?? 0)} orang</td>

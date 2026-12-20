@@ -6,10 +6,11 @@ import { requireAdmin, isAdminEmail } from "@/lib/admin";
 import { supabaseServer } from "@/lib/supabase-server";
 import { THEMES } from "@/lib/themes";
 
-const THEME_IDS = THEMES.map((t) => t.id);
-
 function saveError(error, fallback) {
   if (error.code === "23505") return "Slug sudah dipakai, pilih yang lain.";
+  if (String(error.message).includes("plan")) {
+    return "Kolom paket belum ada di database. Jalankan supabase/add_plan.sql di Supabase SQL Editor.";
+  }
   if (String(error.message).includes("theme")) {
     return "Kolom tema belum ada di database. Jalankan supabase/add_theme.sql di Supabase SQL Editor.";
   }
@@ -55,13 +56,21 @@ function parseInvitation(fd) {
     return { error: "Link peta harus diawali https://" };
   }
 
-  const theme = str(fd, "theme", 20);
-  if (!THEME_IDS.includes(theme)) return { error: "Tema tidak valid." };
+  const theme = str(fd, "theme", 30);
+  const themeMeta = THEMES.find((t) => t.id === theme);
+  if (!themeMeta) return { error: "Tema tidak valid." };
+  const plan = str(fd, "plan", 10) || "hemat";
+  if (!["hemat", "premium"].includes(plan)) return { error: "Paket tidak valid." };
+  // Kunci tema Premium: hanya untuk undangan berpaket Premium
+  if (themeMeta.tier === "premium" && plan !== "premium") {
+    return { error: "Tema Premium hanya bisa dipakai untuk paket Premium. Ubah paket ke Premium atau pilih tema Hemat." };
+  }
 
   return {
     values: {
       slug,
       theme,
+      plan,
       groom_name,
       bride_name,
       event_date: event_date.toISOString(),

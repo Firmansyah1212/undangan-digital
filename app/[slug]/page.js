@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { supabasePublic } from "@/lib/supabase";
-import { THEMES, resolveTheme } from "@/lib/themes";
+import { SITE } from "@/lib/site";
+import { getTheme, isPremiumTheme, resolveTheme } from "@/lib/themes";
 import Countdown from "./Countdown";
 import MusicPlayer from "./MusicPlayer";
 import RsvpForm from "./RsvpForm";
@@ -8,6 +9,7 @@ import Particles from "./Particles";
 import Reveal from "./Reveal";
 import OpenButton from "./OpenButton";
 import Gallery from "./Gallery";
+import Curtain from "./Curtain";
 
 export const revalidate = 0; // selalu ambil data terbaru (ucapan baru langsung tampil)
 
@@ -51,14 +53,22 @@ export default async function InvitationPage({ params, searchParams }) {
   if (!data) notFound();
 
   const { inv, photos, wishes } = data;
-  // ?theme=<id> hanya mengganti tampilan (dipakai untuk pratinjau di katalog desain)
-  const theme = resolveTheme(typeof sp?.theme === "string" ? sp.theme : inv.theme);
-  const meta = THEMES.find((t) => t.id === theme);
+
+  // Pratinjau katalog: ?theme=<id> hanya berlaku di undangan contoh (SITE.demoSlug).
+  const isDemo = slug === SITE.demoSlug;
+  const requested = isDemo && typeof sp?.theme === "string" ? sp.theme : inv.theme;
+  let theme = resolveTheme(requested);
+  // Kunci tema Premium: undangan biasa hanya boleh memakainya bila paketnya Premium.
+  if (isPremiumTheme(theme) && !isDemo && inv.plan !== "premium") theme = "classic";
+
+  const meta = getTheme(theme);
+  const premium = meta?.tier === "premium";
+  const skipIntro = isDemo && sp?.preview === "1"; // thumbnail katalog tidak menampilkan tirai
   const wrapClass = [
     "wrap",
     `theme-${theme}`,
-    theme !== "classic" ? "themed" : "",
-    meta?.fx?.shimmer ? "shimmer" : "",
+    premium ? "premium" : theme !== "classic" ? "themed" : "",
+    !premium && meta?.fx?.shimmer ? "shimmer" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -72,6 +82,14 @@ export default async function InvitationPage({ params, searchParams }) {
 
   return (
     <div className={wrapClass}>
+      {meta?.layout === "curtain" && !skipIntro && (
+        <>
+          <noscript>
+            <style>{".curtain{display:none!important}"}</style>
+          </noscript>
+          <Curtain groom={inv.groom_name} bride={inv.bride_name} guest={guestName} />
+        </>
+      )}
       {meta?.fx?.mode && <Particles mode={meta.fx.mode} count={meta.fx.count} />}
       <Reveal />
       {inv.music_url && <MusicPlayer src={inv.music_url} />}
@@ -93,6 +111,7 @@ export default async function InvitationPage({ params, searchParams }) {
           </div>
         )}
         <OpenButton />
+        <div className="scroll-cue" aria-hidden="true" />
       </section>
 
       <div id="isi" />

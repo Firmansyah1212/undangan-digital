@@ -100,3 +100,21 @@
 }
 .ld-search input:focus { outline: 2px solid var(--rose-soft); border-color: var(--rose); }
 .ld-empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+/* ===== tingkat Premium ===== */
+.ld-theme.prem {
+  border: 1px solid #e2c47a;
+  background: linear-gradient(180deg, #fffaf0, #fff);
+  box-shadow: 0 14px 40px rgba(184, 145, 58, 0.18);
+}
+.ld-theme.prem .ld-theme-thumb { background: linear-gradient(180deg, #2b1a22, #14101c); }
+.ld-badge-prem {
+  position: absolute; top: 10px; left: 10px; z-index: 2;
+  background: linear-gradient(100deg, #8a6a22, #f1d98f, #b8913a);
+  color: #3a2a06; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.5px;
+  padding: 4px 12px; border-radius: 999px;
+}
+.ld-tag-prem { background: #fdf0cf; color: #8a5a00; }
+.ld-theme-note { margin: 0; font-size: 0.82rem; color: #8a5a00; font-weight: 600; }
+.ld-chip.prem { border-color: #e2c47a; color: #8a5a00; }
+.ld-chip.prem.on { background: #8a5a00; border-color: #8a5a00; color: #fff; }

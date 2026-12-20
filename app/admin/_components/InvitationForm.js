@@ -8,6 +8,9 @@ function toWibInput(iso) {
 
 export default function InvitationForm({ action, inv, error, submitLabel = "Simpan" }) {
   const v = inv ?? {};
+  const hemat = THEMES.filter((t) => t.tier === "hemat");
+  const premium = THEMES.filter((t) => t.tier === "premium");
+
   return (
     <form action={action} className="ad-form">
       {error && <div className="ad-alert ad-alert-err" style={{ marginBottom: 0 }}>{error}</div>}
@@ -44,15 +47,32 @@ export default function InvitationForm({ action, inv, error, submitLabel = "Simp
         </label>
       </div>
 
-      <label>
-        Tema desain
-        <select className="ad-input" name="theme" defaultValue={v.theme ?? "classic"}>
-          {THEMES.map((t) => (
-            <option key={t.id} value={t.id}>{t.name}</option>
-          ))}
-        </select>
-        <small>Pilih tampilan undangan. Simpan lalu klik &quot;Lihat undangan&quot; untuk melihat hasilnya.</small>
-      </label>
+      <div className="ad-grid-2">
+        <label>
+          Paket yang dipesan
+          <select className="ad-input" name="plan" defaultValue={v.plan ?? "hemat"}>
+            <option value="hemat">Hemat / Favorit</option>
+            <option value="premium">★ Premium</option>
+          </select>
+          <small>Pilih Premium hanya setelah klien membayar paket Premium.</small>
+        </label>
+        <label>
+          Tema desain
+          <select className="ad-input" name="theme" defaultValue={v.theme ?? "classic"}>
+            <optgroup label="Hemat">
+              {hemat.map((t) => (
+                <option key={t.id} value={t.id}>{t.name}</option>
+              ))}
+            </optgroup>
+            <optgroup label="★ Premium (wajib paket Premium)">
+              {premium.map((t) => (
+                <option key={t.id} value={t.id}>{t.name}</option>
+              ))}
+            </optgroup>
+          </select>
+          <small>Tema Premium ditolak kalau paket bukan Premium.</small>
+        </label>
+      </div>
 
       <div className="ad-grid-2">
         <label>

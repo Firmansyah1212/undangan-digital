@@ -3,28 +3,40 @@ import { useMemo, useState } from "react";
 import ThemeCard from "@/app/_components/ThemeCard";
 
 const ALL = "Semua";
+const TIER = { hemat: "Hemat", premium: "Premium" };
 
 export default function Catalog({ themes }) {
   const [tag, setTag] = useState(ALL);
   const [q, setQ] = useState("");
 
-  const tags = useMemo(() => [ALL, ...Array.from(new Set(themes.flatMap((t) => t.tags)))], [themes]);
+  const tagsOf = (t) => [TIER[t.tier], ...t.tags];
+
+  const tags = useMemo(
+    () => [ALL, "Premium", "Hemat", ...Array.from(new Set(themes.flatMap((t) => t.tags)))],
+    [themes]
+  );
 
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return themes.filter(
-      (t) =>
-        (tag === ALL || t.tags.includes(tag)) &&
-        (!needle || `${t.name} ${t.desc} ${t.tags.join(" ")}`.toLowerCase().includes(needle))
-    );
+    return themes
+      .filter(
+        (t) =>
+          (tag === ALL || tagsOf(t).includes(tag)) &&
+          (!needle || `${t.name} ${t.desc} ${tagsOf(t).join(" ")}`.toLowerCase().includes(needle))
+      )
+      .sort((a, b) => (a.tier === b.tier ? 0 : a.tier === "premium" ? -1 : 1)); // Premium tampil lebih dulu
   }, [themes, tag, q]);
 
   return (
     <>
       <div className="ld-chips">
         {tags.map((t) => (
-          <button key={t} className={`ld-chip${tag === t ? " on" : ""}`} onClick={() => setTag(t)}>
-            {t}
+          <button
+            key={t}
+            className={`ld-chip${tag === t ? " on" : ""}${t === "Premium" ? " prem" : ""}`}
+            onClick={() => setTag(t)}
+          >
+            {t === "Premium" ? "★ Premium" : t}
           </button>
         ))}
       </div>

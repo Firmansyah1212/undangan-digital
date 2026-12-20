@@ -3,7 +3,7 @@ import "./landing.css";
 import SiteNav from "@/app/_components/SiteNav";
 import ThemeCard from "@/app/_components/ThemeCard";
 import { THEMES } from "@/lib/themes";
-import { SITE, waLink } from "@/lib/site";
+import { SITE, PREMIUM_PACKAGE, waLink } from "@/lib/site";
 
 const FEATURES = [
   { ic: "💌", t: "Nama tamu di link", d: "Setiap tamu melihat namanya sendiri di cover undangan, terasa lebih personal." },
@@ -73,10 +73,23 @@ export default function Home() {
       <section className="ld-sec" id="desain">
         <h2>Pilih desain favoritmu</h2>
         <p className="ld-sub">
-          Klik &quot;Lihat contoh&quot; untuk membuka undangan sungguhan, lalu tekan &quot;Pilih tema ini&quot; untuk memesan.
+          Klik &quot;Lihat contoh&quot; untuk membuka undangan sungguhan, lalu tekan tombol pesan di kartunya.
+        </p>
+
+        <h3 className="ld-group">★ Tema Premium</h3>
+        <p className="ld-group-sub">
+          Efek khusus dan animasi sinematik. Hanya tersedia di paket {PREMIUM_PACKAGE?.name} ({PREMIUM_PACKAGE?.price}).
         </p>
         <div className="ld-theme-grid">
-          {THEMES.slice(0, 3).map((t) => (
+          {THEMES.filter((t) => t.tier === "premium").map((t) => (
+            <ThemeCard key={t.id} theme={t} />
+          ))}
+        </div>
+
+        <h3 className="ld-group" style={{ marginTop: 56 }}>Tema Hemat</h3>
+        <p className="ld-group-sub">Rapi, cepat, dan terjangkau. Termasuk di paket Hemat dan Favorit.</p>
+        <div className="ld-theme-grid">
+          {THEMES.filter((t) => t.tier === "hemat").slice(0, 3).map((t) => (
             <ThemeCard key={t.id} theme={t} />
           ))}
         </div>
@@ -104,8 +117,9 @@ export default function Home() {
         <p className="ld-sub">Harga transparan, tanpa biaya tersembunyi.</p>
         <div className="ld-grid3">
           {SITE.packages.map((p) => (
-            <div className={`ld-card ld-price${p.highlight ? " hl" : ""}`} key={p.name}>
+            <div className={`ld-card ld-price${p.highlight ? " hl" : ""}${p.premium ? " prem" : ""}`} key={p.name}>
               {p.highlight && <span className="tag">Terlaris</span>}
+              {p.premium && <span className="tag tag-prem">★ Premium</span>}
               <h3>{p.name}</h3>
               <p>{p.note}</p>
               <div className="amount">{p.price}</div>
@@ -115,7 +129,7 @@ export default function Home() {
                 ))}
               </ul>
               <a
-                className={`ld-btn ${p.highlight ? "ld-btn-primary" : "ld-btn-ghost"}`}
+                className={`ld-btn ${p.highlight || p.premium ? "ld-btn-primary" : "ld-btn-ghost"}`}
                 href={waLink(`Halo, saya mau pesan paket ${p.name}.`)}
                 target="_blank"
                 rel="noreferrer"

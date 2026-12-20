@@ -74,6 +74,7 @@ textarea.ad-input { resize: vertical; }
 .ad-badge { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: .75rem; font-weight: 700; }
 .ad-badge-on { background: #e1f5e9; color: #17693a; }
 .ad-badge-off { background: #f1ecee; color: var(--muted); }
+.ad-badge-prem { background: #fdf0cf; color: #8a5a00; }
 .ad-badge-hadir { background: #e1f5e9; color: #17693a; }
 .ad-badge-tidak_hadir { background: #fdeaef; color: #a32348; }
 .ad-badge-ragu { background: #fff2d6; color: #8a5a00; }

@@ -11,6 +11,7 @@
    - `supabase/schema.sql`
    - `supabase/admin_stats.sql` (statistik dashboard)
    - `supabase/add_theme.sql` (pilihan tema per undangan)
+   - `supabase/add_plan.sql` (paket Hemat/Premium per undangan)
    - `supabase/seed.sql` (opsional, undangan contoh `budi-sari`)
 2. **Buat akun admin**: Supabase > Authentication > Users > *Add user* > *Create new user*.
    Isi email + password dan centang **Auto Confirm User**.
@@ -27,6 +28,21 @@
    Landing: http://localhost:3000 , Admin: http://localhost:3000/admin
 6. Deploy: `git add . && git commit -m "dashboard" && git push`. Di Vercel tambahkan
    environment variable **`ADMIN_EMAILS`** (3 lainnya sudah ada), lalu Redeploy.
+
+## Paket Hemat dan Premium
+
+Tema dibagi dua tingkat:
+- **Hemat** (11 tema): sistem variabel `.themed` di `app/themes.css`.
+- **Premium** (3 tema): Royal Velvet (tirai beludru + spotlight), Aurora Glass (latar aurora bergerak + panel kaca),
+  Golden Botanical (kertas cat air + ranting bergoyang). CSS-nya terpisah di `app/premium.css`.
+
+**Kunci Premium:** tema Premium hanya aktif bila kolom `plan` undangan = `premium`. Kolom itu hanya bisa diubah
+dari dashboard admin (server memakai service role), jadi tamu atau klien tidak bisa mengaktifkannya sendiri.
+Alurnya: klien membayar paket Premium, lalu kamu mengubah **Paket yang dipesan** menjadi Premium di form undangan
+dan memilih tema Premium. Kalau paket diubah kembali ke Hemat, undangan otomatis tampil dengan tema Classic.
+Pratinjau tema di katalog hanya bekerja pada undangan contoh (`SITE.demoSlug`).
+
+Harga paket Premium di `lib/site.js` hanyalah contoh. Ubah sesuai harga yang kamu tentukan.
 
 ## Tema dan animasi
 
