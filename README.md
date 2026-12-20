@@ -40,7 +40,7 @@ Tema dibagi dua tingkat:
 dari dashboard admin (server memakai service role), jadi tamu atau klien tidak bisa mengaktifkannya sendiri.
 Alurnya: klien membayar paket Premium, lalu kamu mengubah **Paket yang dipesan** menjadi Premium di form undangan
 dan memilih tema Premium. Kalau paket diubah kembali ke Hemat, undangan otomatis tampil dengan tema Classic.
-Pratinjau tema di katalog hanya bekerja pada undangan contoh (`SITE.demoSlug`).
+Pratinjau tema di katalog hanya bekerja pada undangan contoh. Jadikan undangan apa pun sebagai contoh lewat centang **"Jadikan undangan demo"** di form admin (jalankan `supabase/add_demo.sql` sekali). Tidak perlu edit kode saat mengganti demo.
 
 Harga paket Premium di `lib/site.js` hanyalah contoh. Ubah sesuai harga yang kamu tentukan.
 

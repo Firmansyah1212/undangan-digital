@@ -5,7 +5,7 @@ import ThemeCard from "@/app/_components/ThemeCard";
 const ALL = "Semua";
 const TIER = { hemat: "Hemat", premium: "Premium" };
 
-export default function Catalog({ themes }) {
+export default function Catalog({ themes, demoSlug }) {
   const [tag, setTag] = useState(ALL);
   const [q, setQ] = useState("");
 
@@ -54,7 +54,7 @@ export default function Catalog({ themes }) {
       ) : (
         <div className="ld-theme-grid">
           {shown.map((t) => (
-            <ThemeCard key={t.id} theme={t} />
+            <ThemeCard key={t.id} theme={t} demoSlug={demoSlug} />
           ))}
         </div>
       )}

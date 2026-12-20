@@ -4,10 +4,14 @@ import SiteNav from "@/app/_components/SiteNav";
 import Catalog from "./Catalog";
 import { THEMES } from "@/lib/themes";
 import { SITE, waLink } from "@/lib/site";
+import { getDemoSlug } from "@/lib/demo";
+
+export const revalidate = 30;
 
 export const metadata = { title: `Katalog desain | ${SITE.brand}` };
 
-export default function DesainPage() {
+export default async function DesainPage() {
+  const demoSlug = await getDemoSlug();
   return (
     <div className="ld">
       <SiteNav />
@@ -17,7 +21,7 @@ export default function DesainPage() {
         <p className="ld-sub">
           Klik gambar atau &quot;Lihat contoh&quot; untuk membuka undangan sungguhan, lalu pilih tema yang paling cocok.
         </p>
-        <Catalog themes={THEMES} />
+        <Catalog themes={THEMES} demoSlug={demoSlug} />
       </section>
 
       <section className="ld-band">

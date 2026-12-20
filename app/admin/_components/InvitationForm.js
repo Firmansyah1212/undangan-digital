@@ -104,6 +104,11 @@ export default function InvitationForm({ action, inv, error, submitLabel = "Simp
         Tayangkan undangan (bisa dibuka tamu)
       </label>
 
+      <label className="ad-check">
+        <input type="checkbox" name="is_demo" defaultChecked={!!v.is_demo} />
+        Jadikan undangan demo (dipakai di landing page &amp; katalog desain; hanya satu yang aktif)
+      </label>
+
       <div>
         <button className="ad-btn ad-btn-primary">{submitLabel}</button>
       </div>

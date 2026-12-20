@@ -4,6 +4,9 @@ import SiteNav from "@/app/_components/SiteNav";
 import ThemeCard from "@/app/_components/ThemeCard";
 import { THEMES } from "@/lib/themes";
 import { SITE, PREMIUM_PACKAGE, waLink } from "@/lib/site";
+import { getDemoSlug } from "@/lib/demo";
+
+export const revalidate = 30;
 
 const FEATURES = [
   { ic: "💌", t: "Nama tamu di link", d: "Setiap tamu melihat namanya sendiri di cover undangan, terasa lebih personal." },
@@ -20,7 +23,8 @@ const STEPS = [
   { t: "Bagikan ke tamu", d: "Terima link undangan, lalu kirim ke tamu lewat WhatsApp, lengkap dengan nama masing-masing." },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const demoSlug = await getDemoSlug();
   return (
     <div className="ld">
       <SiteNav />
@@ -51,7 +55,7 @@ export default function Home() {
         </div>
         <div className="ld-phone-wrap">
           <div className="ld-phone">
-            <iframe src={`/${SITE.demoSlug}?to=Tamu%20Undangan`} title="Contoh undangan digital" loading="lazy" />
+            <iframe src={`/${demoSlug}?to=Tamu%20Undangan`} title="Contoh undangan digital" loading="lazy" />
           </div>
         </div>
       </section>
@@ -82,7 +86,7 @@ export default function Home() {
         </p>
         <div className="ld-theme-grid">
           {THEMES.filter((t) => t.tier === "premium").map((t) => (
-            <ThemeCard key={t.id} theme={t} />
+            <ThemeCard key={t.id} theme={t} demoSlug={demoSlug} />
           ))}
         </div>
 
@@ -90,7 +94,7 @@ export default function Home() {
         <p className="ld-group-sub">Rapi, cepat, dan terjangkau. Termasuk di paket Hemat dan Favorit.</p>
         <div className="ld-theme-grid">
           {THEMES.filter((t) => t.tier === "hemat").slice(0, 3).map((t) => (
-            <ThemeCard key={t.id} theme={t} />
+            <ThemeCard key={t.id} theme={t} demoSlug={demoSlug} />
           ))}
         </div>
         <p style={{ textAlign: "center", marginTop: 28 }}>

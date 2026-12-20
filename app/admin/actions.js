@@ -8,6 +8,9 @@ import { THEMES } from "@/lib/themes";
 
 function saveError(error, fallback) {
   if (error.code === "23505") return "Slug sudah dipakai, pilih yang lain.";
+  if (String(error.message).includes("is_demo")) {
+    return "Kolom demo belum ada di database. Jalankan supabase/add_demo.sql di Supabase SQL Editor.";
+  }
   if (String(error.message).includes("plan")) {
     return "Kolom paket belum ada di database. Jalankan supabase/add_plan.sql di Supabase SQL Editor.";
   }
@@ -80,6 +83,7 @@ function parseInvitation(fd) {
       maps_embed_url: maps_embed_url || null,
       opening_text: str(fd, "opening_text", 600) || null,
       is_published: fd.get("is_published") === "on",
+      is_demo: fd.get("is_demo") === "on",
     },
   };
 }
@@ -121,6 +125,13 @@ export async function logout() {
 
 /* ---------- undangan ---------- */
 
+// Hanya satu undangan yang boleh jadi demo: matikan penanda di undangan lain.
+async function setOnlyDemo(db, id) {
+  await db.from("invitations").update({ is_demo: false }).neq("id", id).eq("is_demo", true);
+  revalidatePath("/");
+  revalidatePath("/desain");
+}
+
 export async function createInvitation(formData) {
   const { db } = await requireAdmin();
   const p = parseInvitation(formData);
@@ -128,6 +139,7 @@ export async function createInvitation(formData) {
 
   const { data, error } = await db.from("invitations").insert(p.values).select("id").single();
   if (error) back("/admin/invitations/new", saveError(error, "Gagal menyimpan undangan."));
+  if (p.values.is_demo) await setOnlyDemo(db, data.id);
   redirect(`/admin/invitations/${data.id}?saved=1`);
 }
 
@@ -139,7 +151,10 @@ export async function updateInvitation(id, formData) {
 
   const { error } = await db.from("invitations").update(p.values).eq("id", id);
   if (error) back(path, saveError(error, "Gagal menyimpan perubahan."));
+  if (p.values.is_demo) await setOnlyDemo(db, id);
   revalidatePath(`/${p.values.slug}`);
+  revalidatePath("/");
+  revalidatePath("/desain");
   redirect(`${path}?saved=1`);
 }
 

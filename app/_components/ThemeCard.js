@@ -4,9 +4,9 @@ import { TIER_LABEL } from "@/lib/themes";
 
 // Kartu tema dengan pratinjau langsung dari undangan contoh (SITE.demoSlug)
 // yang ditampilkan dengan tema tersebut lewat ?theme=<id>.
-export default function ThemeCard({ theme }) {
+export default function ThemeCard({ theme, demoSlug }) {
   const premium = theme.tier === "premium";
-  const full = `/${SITE.demoSlug}?theme=${theme.id}&to=Tamu%20Undangan`;
+  const full = `/${demoSlug || SITE.demoSlug}?theme=${theme.id}&to=Tamu%20Undangan`;
   const thumb = `${full}&preview=1`; // thumbnail tanpa tirai pembuka
 
   const order = premium
