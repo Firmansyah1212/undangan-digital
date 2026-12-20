@@ -3,7 +3,8 @@ import "./fx.css";
 import "./themes.css";
 import "./premium.css";
 import "./premium2.css";
-import "./premium3.css"; // urutan penting: globals, fx, themes, premium
+import "./premium3.css";
+import "./premium4.css"; // urutan penting: globals, fx, themes, premium
 import { Playfair_Display, Plus_Jakarta_Sans, Pinyon_Script } from "next/font/google";
 import { SITE } from "@/lib/site";
 
@@ -38,6 +39,9 @@ const THEME_FONTS =
   "&family=Jost:wght@300;400;500" +
   "&family=Lora:ital,wght@0,400;0,500;1,400" +
   "&family=Amiri:wght@400;700" +
+  "&family=Shrikhand" +
+  "&family=Space+Mono:ital,wght@0,400;0,700;1,400" +
+  "&family=Press+Start+2P" +
   "&display=swap";
 
 export default function RootLayout({ children }) {

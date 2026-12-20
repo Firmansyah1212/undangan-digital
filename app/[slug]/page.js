@@ -11,6 +11,7 @@ import OpenButton from "./OpenButton";
 import Gallery from "./Gallery";
 import Curtain from "./Curtain";
 import Envelope from "./Envelope";
+import ScrollGate from "./ScrollGate";
 
 export const revalidate = 0; // selalu ambil data terbaru (ucapan baru langsung tampil)
 
@@ -87,6 +88,7 @@ export default async function InvitationPage({ params, searchParams }) {
     `theme-${theme}`,
     premium ? "premium" : theme !== "classic" ? "themed" : "",
     !premium && meta?.fx?.shimmer ? "shimmer" : "",
+    meta?.vary ? "fx-vary" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -95,6 +97,12 @@ export default async function InvitationPage({ params, searchParams }) {
   const quoteLines = inv.quote_text
     ? inv.quote_text.split(/\n+/).map((l) => l.trim()).filter(Boolean)
     : DEFAULT_QUOTE;
+  // Tema "vary": 2 foto pertama dipakai di slide sebelum galeri; sisanya masuk galeri.
+  const spread = !!meta?.vary && photos.length >= 2;
+  const slidePhotos = spread ? photos.slice(0, 2) : [];
+  const galleryPhotos = spread && photos.length - 2 >= 2 ? photos.slice(2) : photos;
+  const hasOverlay = meta?.layout === "curtain" || meta?.layout === "envelope";
+  const gated = !skipIntro && !hasOverlay;
   const guestName = typeof sp?.to === "string" ? sp.to.slice(0, 80) : "";
   const dateLabel = new Intl.DateTimeFormat("id-ID", {
     dateStyle: "full",
@@ -120,6 +128,7 @@ export default async function InvitationPage({ params, searchParams }) {
           <Envelope groom={inv.groom_name} bride={inv.bride_name} guest={guestName} />
         </>
       )}
+      {gated && <ScrollGate />}
       {meta?.fx?.mode && <Particles mode={meta.fx.mode} count={meta.fx.count} />}
       <Reveal />
       {inv.music_url && <MusicPlayer src={inv.music_url} />}
@@ -131,7 +140,7 @@ export default async function InvitationPage({ params, searchParams }) {
         />
         <p className="kicker">The Wedding Of</p>
         <h1>
-          {inv.groom_name} <span className="amp">&amp;</span> {inv.bride_name}
+          <span className="nm g">{inv.groom_name}</span> <span className="amp">&amp;</span> <span className="nm b">{inv.bride_name}</span>
         </h1>
         <p className="date">{dateLabel} WIB</p>
         {guestName && (
@@ -158,6 +167,16 @@ export default async function InvitationPage({ params, searchParams }) {
         </section>
       )}
 
+      {slidePhotos[0] && (
+        <section className="photo-slide s1">
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={slidePhotos[0].photo_url} alt="Foto mempelai" loading="lazy" />
+            <figcaption>Cerita Kami</figcaption>
+          </figure>
+        </section>
+      )}
+
       <section className="quote">
         {quoteLines.map((line, i) => (
           <p key={i}>{line}</p>
@@ -179,6 +198,16 @@ export default async function InvitationPage({ params, searchParams }) {
         </section>
       )}
 
+      {slidePhotos[1] && (
+        <section className="photo-slide s2">
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={slidePhotos[1].photo_url} alt="Foto mempelai" loading="lazy" />
+            <figcaption>Bersama Selamanya</figcaption>
+          </figure>
+        </section>
+      )}
+
       <section className="band">
         <h2>Menuju Hari Bahagia</h2>
         <Countdown target={inv.event_date} />
@@ -196,7 +225,7 @@ export default async function InvitationPage({ params, searchParams }) {
       {photos.length > 0 && (
         <section className="band">
           <h2>Galeri</h2>
-          <Gallery photos={photos} />
+          <Gallery photos={galleryPhotos} />
         </section>
       )}
 

@@ -91,3 +91,7 @@ Wax Envelope (amplop + segel lilin), Oriental Red, Baroque Frame, Pearl Arch. CS
 
 ## Tema Premium seri 3 (ilustrasi bergaya anime)
 Riviera Blue, Sakura Dusk, Lantern Night, Golden Meadow. CSS di `app/premium3.css` (semua ilustrasi SVG buatan sendiri). Paket: Normal Rp 75.000 dan Premium Rp 200.000 (ubah di `lib/site.js`).
+
+## Tema retro, efek teks, dan kunci scroll
+- Tema retro-70s, retro-arcade, retro-vhs ada di `app/premium4.css`. Flag `vary: true` di `lib/themes.js` membuat teks muncul dengan efek berbeda per bagian, dan 2 foto pertama tampil sebagai slide sendiri (sisanya masuk galeri; bila sisa kurang dari 2, galeri memakai semua foto).
+- Semua tema (kecuali yang punya tirai/amplop sendiri) mengunci scroll sampai tombol "Buka Undangan" ditekan (`app/[slug]/ScrollGate.js`). Pratinjau katalog (`?preview=1` di undangan demo) tidak dikunci.
