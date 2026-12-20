@@ -1,0 +1,176 @@
+/* Empat tema dengan komposisi/layout tersendiri. */
+.distinct-layout { --dl-bg:#f7f5f0; --dl-ink:#252525; --dl-accent:#8b7760; --dl-muted:#777; color:var(--dl-ink); background:var(--dl-bg); max-width:480px; margin:0 auto; min-height:100vh; overflow:hidden; font-family:Arial, sans-serif; }
+.distinct-layout .dl-nav { position:fixed; z-index:30; top:12px; left:50%; transform:translateX(-50%); width:min(440px,calc(100% - 28px)); display:flex; justify-content:space-around; padding:12px 8px; background:rgba(255,255,255,.82); backdrop-filter:blur(14px); border:1px solid rgba(0,0,0,.08); border-radius:3px; }
+.distinct-layout .dl-nav a { color:inherit; text-decoration:none; font-size:9px; letter-spacing:1.5px; }
+.distinct-layout .dl-hero { min-height:100svh; position:relative; display:flex; align-items:center; justify-content:center; text-align:center; padding:80px 26px 54px; isolation:isolate; }
+.distinct-layout .dl-hero-photo { position:absolute; inset:0; z-index:-2; background:#b8afa3 center/cover no-repeat; }
+.distinct-layout .dl-hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.58)); }
+.distinct-layout .dl-hero-content { color:white; width:100%; }
+.distinct-layout .dl-eyebrow,.distinct-layout .dl-hero .dl-eyebrow { font-size:9px; letter-spacing:3px; text-transform:uppercase; }
+.distinct-layout .dl-hero-mark { display:block; margin:26px 0 12px; font-size:26px; }
+.distinct-layout .dl-hero h1 { display:flex; flex-direction:column; align-items:center; gap:3px; font-family:Georgia,serif; font-size:clamp(2.7rem,12vw,4.2rem); font-weight:400; line-height:1.02; margin:0; }
+.distinct-layout .dl-hero h1 em { font-size:.5em; font-weight:400; }
+.distinct-layout .dl-hero-date { margin:24px 0; font-size:11px; letter-spacing:2px; }
+.distinct-layout .dl-guest { display:grid; gap:5px; margin:24px auto 0; font-size:11px; }
+.distinct-layout .dl-guest strong { font-family:Georgia,serif; font-size:19px; }
+.distinct-layout .dl-hero .open-btn { display:inline-flex; align-items:center; justify-content:center; margin-top:36px; padding:12px 19px; border:1px solid rgba(255,255,255,.65); border-radius:0; background:transparent; color:white; font-size:9px; letter-spacing:2px; }
+.distinct-layout main > section { padding:58px 26px; text-align:center; }
+.distinct-layout h2 { font-family:Georgia,serif; font-weight:400; font-size:2rem; margin:8px 0 28px; }
+.distinct-layout .dl-opening { padding:42px 28px 12px!important; }
+.distinct-layout .dl-opening p { font-size:13px; line-height:1.9; }
+.distinct-layout .dl-opening .ar { font-size:24px; }
+.distinct-layout .dl-couple { padding-top:72px!important; padding-bottom:72px!important; }
+.distinct-layout .dl-people { display:grid; grid-template-columns:1fr 34px 1fr; align-items:center; gap:8px; }
+.distinct-layout .dl-people article { min-width:0; }
+.distinct-layout .dl-initial { display:grid; place-items:center; width:74px; height:74px; margin:0 auto 15px; border:1px solid var(--dl-accent); border-radius:50%; font:32px Georgia,serif; }
+.distinct-layout .dl-people h3 { font:24px Georgia,serif; overflow-wrap:anywhere; margin:8px 0; }
+.distinct-layout .dl-people p { color:var(--dl-muted); font-size:11px; line-height:1.8; }
+.distinct-layout .dl-amp { font:italic 24px Georgia,serif; color:var(--dl-accent); }
+.distinct-layout .dl-event { background:rgba(255,255,255,.5); }
+.distinct-layout .dl-date-grid { display:grid; grid-template-columns:1fr 1.3fr 1fr; align-items:center; gap:8px; margin:30px 0; }
+.distinct-layout .dl-date-grid div { display:grid; gap:6px; font-size:12px; }
+.distinct-layout .dl-date-grid small { color:var(--dl-muted); font-size:9px; text-transform:uppercase; letter-spacing:1px; }
+.distinct-layout .dl-date-main { border-left:1px solid var(--dl-accent); border-right:1px solid var(--dl-accent); padding:0 8px; }
+.distinct-layout .dl-date-main strong { font:56px Georgia,serif; line-height:1; }
+.distinct-layout .dl-date-main span { font-size:10px; }
+.distinct-layout .dl-venue { margin-top:30px; }
+.distinct-layout .dl-venue h3 { font:22px Georgia,serif; margin:0 0 8px; }
+.distinct-layout .dl-venue p { color:var(--dl-muted); font-size:12px; line-height:1.8; }
+.distinct-layout .dl-venue iframe { width:100%; height:220px; border:0; margin:18px 0; }
+.distinct-layout .btn { display:inline-block; padding:12px 20px; color:white; background:var(--dl-accent); text-decoration:none; border:0; font-size:11px; }
+.distinct-layout .dl-count { text-align:center; }
+.distinct-layout .dl-count > span { display:block; margin-bottom:16px; font-size:9px; letter-spacing:2px; }
+.distinct-layout .countdown { gap:7px; }
+.distinct-layout .countdown div { flex:1; min-width:0; padding:12px 4px; border:1px solid rgba(120,100,75,.25); border-radius:0; background:rgba(255,255,255,.55); font-size:9px; text-transform:uppercase; }
+.distinct-layout .countdown b { font:27px Georgia,serif; color:var(--dl-accent); }
+.distinct-layout .dl-gallery .gallery { gap:10px; }
+.distinct-layout .dl-gallery .gallery img { height:180px; border-radius:0; }
+.distinct-layout .dl-rsvp form { padding:20px; background:rgba(255,255,255,.55); border:1px solid rgba(120,100,75,.2); }
+.distinct-layout .dl-rsvp input,.distinct-layout .dl-rsvp select,.distinct-layout .dl-rsvp textarea { border:1px solid rgba(120,100,75,.25); border-radius:0; padding:12px; font:12px Arial,sans-serif; }
+.distinct-layout .dl-rsvp .wishes { text-align:left; }
+.distinct-layout .dl-rsvp .wish { border-radius:0; border-bottom:1px solid rgba(120,100,75,.2); background:transparent; padding:14px 0; }
+.distinct-layout .dl-rsvp .wish p { font-size:12px; }
+.distinct-layout .dl-footer { padding:64px 26px 100px; text-align:center; }
+.distinct-layout .dl-footer p { font:italic 15px Georgia,serif; }
+.distinct-layout .dl-footer strong { display:block; margin:18px 0; font:26px Georgia,serif; }
+.distinct-layout .dl-footer strong i { color:var(--dl-accent); font-weight:400; }
+.distinct-layout .dl-footer small { font-size:9px; letter-spacing:2px; text-transform:uppercase; }
+
+/* PURE MINIMALIST: editorial, asimetris, tipografi dan ruang kosong. */
+.pure-minimalist { --dl-bg:#f5f4f0; --dl-ink:#20201e; --dl-accent:#a18b72; --dl-muted:#77736d; font-family:Arial,sans-serif; }
+.pure-minimalist .dl-nav { border-radius:0; background:rgba(245,244,240,.9); }
+.pure-minimalist .dl-hero { min-height:92svh; justify-content:flex-end; text-align:left; padding:80px 30px 70px; }
+.pure-minimalist .dl-hero::after { background:linear-gradient(90deg,rgba(0,0,0,.56),rgba(0,0,0,.06)); }
+.pure-minimalist .dl-hero-content { max-width:340px; }
+.pure-minimalist .dl-hero h1 { align-items:flex-start; font-size:clamp(3.3rem,14vw,5rem); letter-spacing:-3px; }
+.pure-minimalist .dl-hero h1 em { margin:4px 0; }
+.pure-minimalist .dl-hero-mark { display:none; }
+.pure-minimalist .dl-hero .open-btn { border:0; border-bottom:1px solid white; padding-left:0; }
+.pure-minimalist .dl-intro { display:grid; grid-template-columns:70px 1fr; gap:16px; text-align:left; border-bottom:1px solid #d8d4cc; }
+.pure-minimalist .dl-intro span { font-size:9px; letter-spacing:1px; color:var(--dl-accent); }
+.pure-minimalist .dl-intro p { margin:0 0 18px; font:italic 22px/1.5 Georgia,serif; }
+.pure-minimalist .dl-intro small { color:var(--dl-muted); line-height:1.8; }
+.pure-minimalist .dl-couple { text-align:left!important; }
+.pure-minimalist .dl-couple h2 { font-size:3rem; }
+.pure-minimalist .dl-people { grid-template-columns:1fr 20px 1fr; }
+.pure-minimalist .dl-initial { border-radius:0; width:100%; height:140px; font-size:48px; background:#e8e4dc; border:0; }
+.pure-minimalist .dl-people h3 { font-size:21px; }
+.pure-minimalist .dl-event { background:#e9e6df!important; }
+.pure-minimalist .dl-date-main strong { font-size:64px; }
+.pure-minimalist .dl-count { background:#242421; color:#fff; }
+.pure-minimalist .dl-count .countdown div { color:#222; }
+.pure-minimalist .dl-gallery { text-align:left!important; }
+.pure-minimalist .dl-gallery h2 { font-size:3rem; }
+.pure-minimalist .dl-gallery .gallery button:first-child { grid-row:span 2; }
+.pure-minimalist .dl-gallery .gallery img { height:130px; }
+
+/* BOTANICAL ROMANCE: lengkung, warna sage, kartu organik dan nuansa taman. */
+.botanical-romance { --dl-bg:#f4f3e9; --dl-ink:#344238; --dl-accent:#788d70; --dl-muted:#748074; font-family:Georgia,serif; background-image:radial-gradient(ellipse at 0 20%,rgba(151,174,135,.17),transparent 34%),radial-gradient(ellipse at 100% 60%,rgba(201,177,144,.18),transparent 30%); }
+.botanical-romance .dl-nav { border-radius:40px; }
+.botanical-romance .dl-hero { min-height:92svh; margin:12px; border-radius:48% 48% 12px 12px; overflow:hidden; }
+.botanical-romance .dl-hero::after { background:linear-gradient(180deg,rgba(30,48,34,.12),rgba(30,48,34,.64)); }
+.botanical-romance .dl-hero h1 { font-style:italic; font-size:clamp(2.8rem,11vw,4rem); }
+.botanical-romance .dl-hero-mark { color:#e4d8bd; }
+.botanical-romance .dl-hero .open-btn { border-radius:30px; }
+.botanical-romance .dl-botanical-note { padding:48px 30px!important; color:#60735c; }
+.botanical-romance .dl-botanical-note > span { font-size:32px; color:#91a184; }
+.botanical-romance .dl-botanical-note .dl-opening { padding:15px 0!important; }
+.botanical-romance .dl-botanical-note > p { font-style:italic; font-size:15px; line-height:1.9; }
+.botanical-romance .dl-couple { background:rgba(255,255,255,.5); margin:0 18px; border-radius:130px 130px 18px 18px; }
+.botanical-romance .dl-initial { width:90px; height:90px; border-radius:50% 50% 8px 50%; background:#e5e9dc; border:0; }
+.botanical-romance .dl-people article:nth-child(3) .dl-initial { border-radius:50% 50% 50% 8px; }
+.botanical-romance .dl-event { margin:26px 14px; border-radius:24px; background:rgba(255,255,255,.72)!important; }
+.botanical-romance .dl-date-main { border-color:#a6b39a; }
+.botanical-romance .dl-date-main strong { color:#6d8367; }
+.botanical-romance .dl-countdown,.botanical-romance .dl-count { background:#e4e9dc; margin:12px; border-radius:22px; }
+.botanical-romance .countdown div { border-radius:14px; }
+.botanical-romance .dl-gallery .gallery img { border-radius:42% 42% 8px 8px; }
+.botanical-romance .dl-rsvp { background:#e8ecdf; }
+.botanical-romance .dl-rsvp form { border-radius:22px; }
+.botanical-romance .dl-rsvp input,.botanical-romance .dl-rsvp select,.botanical-romance .dl-rsvp textarea { border-radius:12px; }
+.botanical-romance .btn { border-radius:30px; background:#70856b; }
+.botanical-romance .dl-footer { background:#e4e9dc; }
+
+/* MIDNIGHT PRESTIGE: hitam sinematik, aksen metalik, panel dan garis kontras. */
+.midnight-prestige { --dl-bg:#101116; --dl-ink:#f3eee5; --dl-accent:#c4a66b; --dl-muted:#aaa39a; background:#101116; color:#f3eee5; font-family:Arial,sans-serif; }
+.midnight-prestige .dl-nav { background:rgba(16,17,22,.82); border-color:rgba(196,166,107,.35); }
+.midnight-prestige .dl-hero { min-height:100svh; }
+.midnight-prestige .dl-hero-photo { filter:grayscale(.55); }
+.midnight-prestige .dl-hero::after { background:linear-gradient(180deg,rgba(7,8,12,.58),rgba(7,8,12,.8)); }
+.midnight-prestige .dl-hero-mark { color:#c4a66b; }
+.midnight-prestige .dl-hero h1 { font-family:Georgia,serif; letter-spacing:1px; }
+.midnight-prestige .dl-hero .open-btn { border-color:#c4a66b; }
+.midnight-prestige main > section { border-bottom:1px solid rgba(196,166,107,.18); }
+.midnight-prestige h2 { color:#e6d4ad; }
+.midnight-prestige .dl-eyebrow { color:#c4a66b; }
+.midnight-prestige .dl-midnight-quote { background:#191a21; padding:64px 28px!important; }
+.midnight-prestige .dl-midnight-quote > p { font:italic 18px/1.8 Georgia,serif; color:#d2c7b6; }
+.midnight-prestige .dl-opening p { color:#d2c7b6; }
+.midnight-prestige .dl-people article { background:#191a21; padding:20px 7px; border:1px solid rgba(196,166,107,.22); }
+.midnight-prestige .dl-initial { border-color:#c4a66b; color:#e6d4ad; }
+.midnight-prestige .dl-people h3 { color:#f3eee5; font-size:20px; }
+.midnight-prestige .dl-event { background:#191a21!important; }
+.midnight-prestige .dl-date-main { border-color:#c4a66b; }
+.midnight-prestige .dl-date-main strong { color:#e6d4ad; }
+.midnight-prestige .dl-date-grid small,.midnight-prestige .dl-venue p { color:#aaa39a; }
+.midnight-prestige .countdown div { background:#20212a; color:#d4c9b7; border-color:rgba(196,166,107,.28); }
+.midnight-prestige .countdown b { color:#d9bd82; }
+.midnight-prestige .dl-midnight-rule { text-align:center; padding:28px 12px; color:#c4a66b; font-size:9px; letter-spacing:2px; }
+.midnight-prestige .dl-rsvp { background:#191a21; }
+.midnight-prestige .dl-rsvp form { background:#101116; border-color:rgba(196,166,107,.3); }
+.midnight-prestige .dl-rsvp input,.midnight-prestige .dl-rsvp select,.midnight-prestige .dl-rsvp textarea { background:#191a21; color:#f3eee5; border-color:#45403a; }
+.midnight-prestige .dl-rsvp .wish { border-color:#45403a; }
+.midnight-prestige .dl-footer { background:#090a0e; }
+.midnight-prestige .dl-footer strong { color:#e6d4ad; }
+
+/* JAVANESE HERITAGE: pola geometris terinspirasi kawung, panel simetris dan aksen sogan. */
+.javanese-heritage { --dl-bg:#f3ead9; --dl-ink:#3d291d; --dl-accent:#9b6b36; --dl-muted:#78634f; background:#f3ead9; color:#3d291d; font-family:Georgia,serif; }
+.javanese-heritage .dl-nav { border-radius:0; background:#f3ead9; border:1px solid #b78b55; }
+.javanese-heritage .dl-hero { min-height:100svh; margin:10px; border:1px solid #d0ad76; outline:1px solid #9b6b36; outline-offset:-8px; }
+.javanese-heritage .dl-hero::after { background:linear-gradient(180deg,rgba(49,27,15,.48),rgba(49,27,15,.78)); }
+.javanese-heritage .dl-hero-content::before,.javanese-heritage .dl-hero-content::after { content:"❖  ✥  ❖"; display:block; color:#e0bd7d; letter-spacing:8px; font-size:16px; }
+.javanese-heritage .dl-hero h1 { font-size:clamp(2.8rem,11vw,4rem); }
+.javanese-heritage .dl-hero-mark { font-size:16px; color:#e0bd7d; }
+.javanese-heritage .dl-hero .open-btn { border-color:#d0ad76; }
+.javanese-heritage .dl-jawa-opening { background-color:#e9dcc5; background-image:repeating-linear-gradient(45deg,rgba(155,107,54,.06) 0 2px,transparent 2px 12px); }
+.javanese-heritage .dl-jawa-opening > p { font:italic 15px/1.9 Georgia,serif; }
+.javanese-heritage .dl-couple { background:#eadcc5; border-top:1px solid #c49a61; border-bottom:1px solid #c49a61; }
+.javanese-heritage .dl-initial { border-radius:0; border:1px solid #9b6b36; background:#f3ead9; }
+.javanese-heritage .dl-people h3 { font-size:21px; }
+.javanese-heritage .dl-amp { color:#9b6b36; }
+.javanese-heritage .dl-event { background:#e9dcc5!important; }
+.javanese-heritage .dl-date-main { border-color:#9b6b36; }
+.javanese-heritage .dl-date-main strong { color:#89582d; }
+.javanese-heritage .dl-count { background:#4a2c1b; color:#f3ead9; }
+.javanese-heritage .dl-count .countdown div { background:#5a3825; color:#f3ead9; border-color:#9b6b36; }
+.javanese-heritage .dl-count .countdown b { color:#e0bd7d; }
+.javanese-heritage .dl-gallery .gallery img { border-radius:0; border:4px solid #e9dcc5; outline:1px solid #b78b55; }
+.javanese-heritage .dl-rsvp { background:#eadcc5; }
+.javanese-heritage .dl-rsvp form { background:#f3ead9; border:1px solid #c49a61; }
+.javanese-heritage .dl-rsvp input,.javanese-heritage .dl-rsvp select,.javanese-heritage .dl-rsvp textarea { border-radius:0; background:#fffaf1; border-color:#c4a77f; }
+.javanese-heritage .btn { background:#75472a; }
+.javanese-heritage .dl-footer { background:#4a2c1b; color:#f3ead9; }
+.javanese-heritage .dl-footer strong { color:#e0bd7d; }
+
+@media (max-width:360px) { .distinct-layout .dl-hero h1 { font-size:2.55rem; } .distinct-layout .dl-people h3 { font-size:17px; } .distinct-layout .dl-nav a { font-size:8px; letter-spacing:1px; } }
+@media (prefers-reduced-motion:reduce) { .distinct-layout * { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }

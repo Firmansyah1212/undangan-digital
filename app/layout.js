@@ -6,6 +6,7 @@ import "./premium2.css";
 import "./premium3.css";
 import "./premium4.css";
 import "./premium5.css"; // urutan penting: globals, fx, themes, premium
+import "./distinct-themes.css";
 import { Playfair_Display, Plus_Jakarta_Sans, Pinyon_Script } from "next/font/google";
 import { SITE } from "@/lib/site";
 
@@ -57,3 +58,4 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
+

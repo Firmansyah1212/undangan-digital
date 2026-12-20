@@ -13,6 +13,7 @@ import Curtain from "./Curtain";
 import Envelope from "./Envelope";
 import ScrollGate from "./ScrollGate";
 import LuxNav from "./LuxNav";
+import DistinctLayout from "./DistinctLayout";
 
 export const revalidate = 0; // selalu ambil data terbaru (ucapan baru langsung tampil)
 
@@ -105,6 +106,7 @@ export default async function InvitationPage({ params, searchParams }) {
   const hasOverlay = meta?.layout === "curtain" || meta?.layout === "envelope";
   const gated = !skipIntro && !hasOverlay;
   const luxury = meta?.layout === "luxury";
+  const distinct = ["pure-minimalist", "botanical-romance", "midnight-prestige", "javanese-heritage"].includes(theme);
   const evDate = new Date(inv.event_date);
   const evParts = {
     hari: new Intl.DateTimeFormat("id-ID", { weekday: "long", timeZone: "Asia/Jakarta" }).format(evDate),
@@ -149,6 +151,20 @@ export default async function InvitationPage({ params, searchParams }) {
       <Reveal />
       {inv.music_url && <MusicPlayer src={inv.music_url} />}
 
+      {distinct ? (
+        <DistinctLayout
+          theme={theme}
+          inv={inv}
+          guestName={guestName}
+          dateLabel={dateLabel}
+          openingBlocks={openingBlocks}
+          quoteLines={quoteLines}
+          photos={photos}
+          wishes={wishes}
+          evParts={evParts}
+        />
+      ) : (
+        <>
       <section className="cover">
         <div
           className="cover-bg"
@@ -290,6 +306,8 @@ export default async function InvitationPage({ params, searchParams }) {
           <p className="lf-thanks">Terima kasih atas doa dan restu Anda</p>
           <p className="lf-names">{inv.groom_name} &amp; {inv.bride_name}</p>
         </footer>
+      )}
+        </>
       )}
     </div>
   );
