@@ -84,7 +84,7 @@ function parseInvitation(fd) {
       venue_address: str(fd, "venue_address", 300) || null,
       maps_url: maps_url || null,
       maps_embed_url: maps_embed_url || null,
-      opening_text: str(fd, "opening_text", 600) || null,
+      opening_text: str(fd, "opening_text", 1500) || null,
       is_published: fd.get("is_published") === "on",
       is_demo: fd.get("is_demo") === "on",
       groom_parents: str(fd, "groom_parents", 160) || null,

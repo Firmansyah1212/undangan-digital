@@ -112,7 +112,8 @@ export default function InvitationForm({ action, inv, error, submitLabel = "Simp
       </label>
       <label>
         Kata pembuka
-        <textarea className="ad-input" name="opening_text" rows={3} defaultValue={v.opening_text ?? ""} maxLength={600} />
+        <textarea className="ad-input" name="opening_text" rows={7} defaultValue={v.opening_text ?? ""} maxLength={1500} placeholder={"Tulis per baris:\nbaris 1 = ayat Arab\nbaris 2 = terjemahan\nbaris 3 = — Q.S. Ar-Rum: 21"} />
+        <small>Satu baris = satu bagian. Baris huruf Arab otomatis tampil besar &amp; rapi di tengah; baris diawali &quot;—&quot; jadi sumber ayat.</small>
       </label>
 
       <label className="ad-check">

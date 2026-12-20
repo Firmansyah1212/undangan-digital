@@ -16,18 +16,21 @@ export default function Reveal() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -6% 0px" }
     );
 
     const els = document.querySelectorAll(
       ".wrap section:not(.cover) > *, .wrap .gallery > *, .wrap .wishes > *"
     );
-    els.forEach((el, i) => {
+    const seen = new Map(); // urutan anak per induk -> jeda bertahap
+    els.forEach((el) => {
       if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+      const parent = el.parentElement;
+      const n = seen.get(parent) ?? 0;
+      seen.set(parent, n + 1);
       el.classList.add("reveal");
-      if (el.parentElement && el.parentElement.classList.contains("gallery")) {
-        el.style.transitionDelay = `${(i % 4) * 90}ms`;
-      }
+      const step = parent && parent.classList.contains("gallery") ? 110 : 90;
+      el.style.transitionDelay = `${Math.min(n, 6) * step}ms`;
       io.observe(el);
     });
 

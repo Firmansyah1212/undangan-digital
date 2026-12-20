@@ -36,6 +36,23 @@ async function getData(slug) {
   return { inv, photos: photos ?? [], wishes: wishes ?? [] };
 }
 
+// Pecah kata pembuka per baris: baris Arab -> ayat (kanan-ke-kiri, besar),
+// baris diawali "—" / "Q.S." -> sumber, selain itu -> terjemahan/teks biasa.
+function parseOpening(text) {
+  if (!text) return [];
+  return String(text)
+    .split(/\r?\n+/)
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const letters = line.replace(/[\s\d\p{P}]/gu, "");
+      const arabic = (line.match(/[\u0600-\u06FF\u0750-\u077F]/g) || []).length;
+      if (letters.length && arabic / letters.length > 0.5) return { type: "ar", text: line };
+      if (/^(—|–|-\s|Q\.?\s?S\.?\b|QS\b)/i.test(line)) return { type: "ref", text: line.replace(/^[-–—]\s*/, "— ") };
+      return { type: "id", text: line };
+    });
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const data = await getData(slug);
@@ -73,6 +90,7 @@ export default async function InvitationPage({ params, searchParams }) {
     .filter(Boolean)
     .join(" ");
 
+  const openingBlocks = parseOpening(inv.opening_text);
   const quoteLines = inv.quote_text
     ? inv.quote_text.split(/\n+/).map((l) => l.trim()).filter(Boolean)
     : DEFAULT_QUOTE;
@@ -119,9 +137,15 @@ export default async function InvitationPage({ params, searchParams }) {
 
       <div id="isi" />
 
-      {inv.opening_text && (
-        <section>
-          <p>{inv.opening_text}</p>
+      {openingBlocks.length > 0 && (
+        <section className="opening">
+          {openingBlocks.map((b, i) =>
+            b.type === "ar" ? (
+              <p key={i} className="ar" dir="rtl" lang="ar">{b.text}</p>
+            ) : (
+              <p key={i} className={b.type}>{b.text}</p>
+            )
+          )}
         </section>
       )}
 

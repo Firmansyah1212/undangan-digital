@@ -35,6 +35,7 @@ const THEME_FONTS =
   "&family=Cinzel:wght@400;500;600" +
   "&family=Jost:wght@300;400;500" +
   "&family=Lora:ital,wght@0,400;0,500;1,400" +
+  "&family=Amiri:wght@400;700" +
   "&display=swap";
 
 export default function RootLayout({ children }) {

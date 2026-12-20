@@ -1,5 +1,7 @@
 /* ===== Animasi undangan (berlaku untuk semua tema) ===== */
 
+:root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+html { scroll-behavior: smooth; }
 @keyframes fx-up {
   from { opacity: 0; transform: translateY(22px); }
   to   { opacity: 1; transform: none; }
@@ -26,7 +28,7 @@
 
 /* cover: foto zoom pelan, teks muncul bertahap */
 .cover > .cover-bg { animation: fx-zoom 20s ease-in-out infinite alternate; }
-.cover > :not(.cover-bg) { animation: fx-up 1s ease both; }
+.cover > :not(.cover-bg) { animation: fx-up 1.3s var(--ease) both; }
 .cover > :nth-child(3) { animation-delay: .15s; }
 .cover > :nth-child(4) { animation-delay: .35s; }
 .cover > :nth-child(5) { animation-delay: .55s; }
@@ -36,10 +38,11 @@
 /* muncul saat di-scroll (kelas ditambahkan oleh Reveal.js) */
 .wrap .reveal {
   opacity: 0;
-  transform: var(--reveal-t, translateY(26px));
-  transition: opacity .8s ease, transform .8s ease;
+  transform: var(--reveal-t, translateY(32px));
+  transition: opacity 1s var(--ease), transform 1.2s var(--ease);
+  will-change: opacity, transform;
 }
-.wrap .reveal.is-in { opacity: 1; transform: none; }
+.wrap .reveal.is-in { opacity: 1; transform: none; will-change: auto; }
 
 /* tombol musik berputar saat lagu diputar */
 .music.playing { animation: fx-spin 6s linear infinite; }
@@ -171,3 +174,17 @@
 .couple .person p { margin: 0; line-height: 1.7; opacity: 0.9; }
 .couple .person strong { font-weight: 600; }
 .couple-amp { font-size: 2rem; margin: 14px 0; font-style: italic; opacity: 0.8; }
+
+/* ---- kata pembuka / ayat (semua tema) ---- */
+.wrap .opening { text-align: center; }
+.wrap .opening .ar {
+  font-family: "Amiri", "Scheherazade New", "Noto Naskh Arabic", serif;
+  font-size: 1.75rem; line-height: 2.3; font-style: normal; font-weight: 400;
+  margin: 0 0 20px; text-align: center;
+}
+.wrap .opening .ar + .id::before {
+  content: ""; display: block; width: 52px; height: 1px; margin: 0 auto 18px; background: currentColor; opacity: .35;
+}
+.wrap .opening .id { font-size: .95rem; line-height: 1.95; margin: 0 auto 14px; max-width: 34em; }
+.wrap .opening .ref { margin: 8px 0 0; font-size: .85rem; font-weight: 600; letter-spacing: 1px; opacity: .85; font-style: normal; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
