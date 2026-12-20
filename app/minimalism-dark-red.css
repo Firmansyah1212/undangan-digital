@@ -1,0 +1,111 @@
+/* Minimalism Dark Red — layout khusus terinspirasi referensi editorial burgundy/ivory. */
+.theme-minimalism-dark-red { --bg:#f7f1e7; --ink:#4b2028; --accent:#6a1b2a; --card:#fffaf3; background:#f7f1e7; color:#4b2028; }
+.theme-minimalism-dark-red .dark-red-layout { width:min(100%,480px); margin:0 auto; overflow:hidden; position:relative; background-color:#f7f1e7; background-image:radial-gradient(ellipse at 12% 18%,rgba(117,83,63,.055),transparent 26%),radial-gradient(ellipse at 88% 62%,rgba(117,83,63,.045),transparent 28%),repeating-linear-gradient(0deg,rgba(91,60,45,.018) 0 1px,transparent 1px 5px); font-family:var(--font-ui),Arial,sans-serif; color:#54232c; }
+.theme-minimalism-dark-red .dark-red-layout * { box-sizing:border-box; }
+.theme-minimalism-dark-red .dark-red-layout section { padding:48px 25px; text-align:center; }
+.theme-minimalism-dark-red .dark-red-layout h2 { margin:0 0 22px; font:500 clamp(28px,8vw,38px)/1.08 var(--font-display),Georgia,serif; color:#5b1827; }
+.theme-minimalism-dark-red .dr-cover { min-height:760px; padding:52px 24px 36px!important; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; text-align:center; position:relative; isolation:isolate; }
+.theme-minimalism-dark-red .dr-cover::before,.theme-minimalism-dark-red .dr-cover::after { position:absolute; z-index:-1; color:#7d1d30; opacity:.82; font-family:Georgia,serif; pointer-events:none; }
+.theme-minimalism-dark-red .dr-cover::before { content:"✿  ❧"; left:-14px; top:145px; font-size:76px; transform:rotate(-26deg); text-shadow:0 2px 2px #d7c7b5; }
+.theme-minimalism-dark-red .dr-cover::after { content:"❧  ✿"; right:-24px; top:205px; font-size:72px; transform:rotate(28deg); }
+.theme-minimalism-dark-red .dr-cover-kicker,.theme-minimalism-dark-red .dr-eyebrow { font-size:9px; letter-spacing:3px; font-weight:700; line-height:1.6; color:#8b5b50; text-transform:uppercase; }
+.theme-minimalism-dark-red .dr-cover-kicker { margin:0 0 30px; }
+.theme-minimalism-dark-red .dr-envelope { position:relative; width:min(82%,330px); height:270px; margin:0 auto 28px; background:linear-gradient(145deg,#711d30,#4e1221); box-shadow:0 16px 28px rgba(69,26,31,.2); border-radius:2px; }
+.theme-minimalism-dark-red .dr-envelope::before { content:""; position:absolute; inset:0; background:linear-gradient(145deg,transparent 49.5%,rgba(31,5,12,.2) 50%,transparent 51%),linear-gradient(35deg,transparent 49.5%,rgba(255,255,255,.08) 50%,transparent 51%); }
+.theme-minimalism-dark-red .dr-cover-photo { position:absolute; z-index:2; left:50%; top:-20px; width:72%; height:205px; transform:translateX(-50%) rotate(-7deg); border:8px solid #fffdf8; border-bottom-width:22px; background:#d9c9b8 center/cover no-repeat; box-shadow:0 8px 18px rgba(0,0,0,.25); display:grid; place-items:center; color:#5b1827; font:italic 18px Georgia,serif; }
+.theme-minimalism-dark-red .dr-wax-seal { position:absolute; z-index:3; left:50%; bottom:22px; transform:translateX(-50%); width:48px; height:48px; display:grid; place-items:center; border-radius:50%; color:#f7e6bd; font-size:23px; background:radial-gradient(circle at 35% 30%,#e2c47e,#9d7135 70%,#67451f); border:2px solid #d9bb78; box-shadow:0 3px 8px #310d18; }
+.theme-minimalism-dark-red .dr-cover-names h1 { margin:0; display:flex; flex-direction:column; align-items:center; gap:2px; color:#5b1827; font:500 clamp(37px,10vw,49px)/.98 var(--font-script),cursive; }
+.theme-minimalism-dark-red .dr-cover-names h1 i { font:italic 22px var(--font-display),Georgia,serif; color:#a47b48; }
+.theme-minimalism-dark-red .dr-cover-names p { margin:14px 0 0; color:#88665b; font-size:10px; letter-spacing:1.3px; }
+.theme-minimalism-dark-red .dr-guest { margin-top:22px; color:#84665c; font-size:11px; }
+.theme-minimalism-dark-red .dr-guest strong { display:block; margin-top:4px; font:italic 20px var(--font-display),Georgia,serif; color:#5b1827; }
+.theme-minimalism-dark-red .dr-cover .open-btn { margin-top:20px; padding:12px 25px; border:1px solid #a77e53; border-radius:2px; background:#64192a; color:#fff7e9; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; box-shadow:0 6px 14px rgba(68,20,30,.16); }
+.theme-minimalism-dark-red .dr-scroll-hint { margin-top:auto; padding-top:25px; color:#98796a; font-size:8px; letter-spacing:2px; }
+.theme-minimalism-dark-red .dr-scroll-hint span { display:block; font-size:18px; }
+.theme-minimalism-dark-red .dr-panel { margin:22px 18px; padding:34px 24px!important; border-radius:8px; color:#fff5e9; background:linear-gradient(150deg,#6a1c2d,#4d1422 76%); box-shadow:0 5px 12px rgba(66,22,31,.2); position:relative; overflow:hidden; }
+.theme-minimalism-dark-red .dr-panel::before { content:"✿"; position:absolute; right:-18px; bottom:-26px; color:rgba(226,193,166,.14); font-size:115px; transform:rotate(-20deg); }
+.theme-minimalism-dark-red .dr-panel .dr-eyebrow { color:#e4c9aa; }
+.theme-minimalism-dark-red .dr-panel h2 { color:#fff4e8; font-size:30px; }
+.theme-minimalism-dark-red .dr-opening { margin-top:8px; }
+.theme-minimalism-dark-red .dr-opening-copy { font:14px/1.9 var(--font-display),Georgia,serif; color:#f6e9dc; }
+.theme-minimalism-dark-red .dr-opening-copy p { margin:10px 0; }
+.theme-minimalism-dark-red .dr-opening-copy .ar { font-size:24px; line-height:1.8; }
+.theme-minimalism-dark-red .dr-opening-copy .ref { color:#d9bd9b; font-size:11px; }
+.theme-minimalism-dark-red .dr-floral-divider { display:flex; align-items:center; justify-content:center; gap:13px; margin:22px auto; color:#c7a16c; }
+.theme-minimalism-dark-red .dr-floral-divider span { font-size:20px; }
+.theme-minimalism-dark-red .dr-floral-divider i { font-size:9px; font-style:normal; }
+.theme-minimalism-dark-red .dr-quote { margin:0; font:italic 14px/1.85 var(--font-display),Georgia,serif; color:#f2dfcf; }
+.theme-minimalism-dark-red .dr-couple { padding:60px 22px!important; }
+.theme-minimalism-dark-red .dr-couple h2 { margin-bottom:32px; }
+.theme-minimalism-dark-red .dr-couple-names { display:grid; grid-template-columns:1fr 28px 1fr; align-items:center; gap:8px; }
+.theme-minimalism-dark-red .dr-couple-names article > span { display:grid; place-items:center; width:74px; height:74px; margin:0 auto 14px; border:1px solid #b78d70; border-radius:50%; background:#eee2d5; color:#6a1c2d; font:italic 34px var(--font-display),Georgia,serif; }
+.theme-minimalism-dark-red .dr-couple-names h3 { margin:0 0 8px; font:italic 23px var(--font-display),Georgia,serif; color:#5b1827; }
+.theme-minimalism-dark-red .dr-couple-names p { font-size:10px; line-height:1.7; color:#856d60; overflow-wrap:anywhere; }
+.theme-minimalism-dark-red .dr-couple-names > b { color:#a77b4d; font:italic 24px Georgia,serif; }
+.theme-minimalism-dark-red .dr-event { padding-top:42px!important; padding-bottom:42px!important; }
+.theme-minimalism-dark-red .dr-event-day { margin:0; color:#e7cdb0; text-transform:uppercase; letter-spacing:2px; font-size:11px; }
+.theme-minimalism-dark-red .dr-event-date { display:flex; align-items:center; justify-content:center; gap:12px; margin:8px 0 18px; }
+.theme-minimalism-dark-red .dr-event-date strong { font:500 66px/.9 var(--font-display),Georgia,serif; color:#fff3e5; }
+.theme-minimalism-dark-red .dr-event-date span { max-width:120px; text-align:left; color:#e8cdb2; font:italic 17px/1.25 var(--font-display),Georgia,serif; }
+.theme-minimalism-dark-red .dr-event-time { display:flex; flex-direction:column; gap:4px; color:#fff1e2; }
+.theme-minimalism-dark-red .dr-event-time span,.theme-minimalism-dark-red .dr-count-label { color:#d8b99a; font-size:9px; letter-spacing:2px; }
+.theme-minimalism-dark-red .dr-event-time strong { font:500 20px var(--font-display),Georgia,serif; }
+.theme-minimalism-dark-red .dr-panel-rule { width:45px; height:1px; background:#c49b6b; margin:25px auto; }
+.theme-minimalism-dark-red .dr-event h3 { color:#fff1e4; font:italic 23px var(--font-display),Georgia,serif; }
+.theme-minimalism-dark-red .dr-address { color:#e4cdb9; font-size:11px; }
+.theme-minimalism-dark-red .dr-count-label { margin-top:30px; }
+.theme-minimalism-dark-red .dr-event .countdown { gap:6px; }
+.theme-minimalism-dark-red .dr-event .countdown div { min-width:0; flex:1; padding:10px 3px; border:1px solid rgba(221,190,154,.25); border-radius:3px; background:rgba(255,255,255,.07); color:#e9d6c2; font-size:9px; }
+.theme-minimalism-dark-red .dr-event .countdown b { color:#f1d7a9; font:500 22px var(--font-display),Georgia,serif; }
+.theme-minimalism-dark-red .dr-gallery { padding-top:60px!important; }
+.theme-minimalism-dark-red .dr-gallery .gallery { grid-template-columns:1fr 1fr; gap:10px; }
+.theme-minimalism-dark-red .dr-gallery .gallery button { padding:5px; border:1px solid #e1d4c5; background:#fffaf4; box-shadow:0 4px 10px rgba(65,36,29,.12); transform:rotate(-2deg); }
+.theme-minimalism-dark-red .dr-gallery .gallery button:nth-child(even) { transform:rotate(2deg); margin-top:22px; }
+.theme-minimalism-dark-red .dr-gallery .gallery img { height:180px; border-radius:0; }
+.theme-minimalism-dark-red .dr-calendar-section { padding-top:40px!important; }
+.theme-minimalism-dark-red .dr-calendar { max-width:300px; margin:22px auto 0; padding:18px; border:1px solid #d8c8b6; border-radius:6px; background:#fffaf3; box-shadow:0 5px 15px rgba(70,39,31,.08); }
+.theme-minimalism-dark-red .dr-calendar-head { padding-bottom:14px; font:italic 20px var(--font-display),Georgia,serif; color:#5b1827; }
+.theme-minimalism-dark-red .dr-calendar-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px 2px; color:#71594e; font-size:11px; }
+.theme-minimalism-dark-red .dr-calendar-grid b { padding:5px 0; color:#a17d68; font-size:10px; }
+.theme-minimalism-dark-red .dr-calendar-grid span { display:grid; place-items:center; aspect-ratio:1; border-radius:50%; }
+.theme-minimalism-dark-red .dr-calendar-grid span.active { color:#fff8ed; background:#651a2b; box-shadow:0 2px 5px rgba(80,20,34,.25); }
+.theme-minimalism-dark-red .dr-calendar-note { color:#8a6d5f; font:italic 14px var(--font-display),Georgia,serif; }
+.theme-minimalism-dark-red .dr-location { padding-top:42px!important; }
+.theme-minimalism-dark-red .dr-location iframe { display:block; width:100%; height:250px; border:5px solid #fffaf3; border-radius:5px; box-shadow:0 4px 14px rgba(68,36,28,.12); }
+.theme-minimalism-dark-red .dr-button { display:inline-block; margin-top:18px; padding:12px 20px; background:#64192a; color:#fff6e9; text-decoration:none; font-size:9px; letter-spacing:1.5px; border-radius:2px; }
+.theme-minimalism-dark-red .dr-detail { margin-top:20px; }
+.theme-minimalism-dark-red .dr-detail-line { display:flex; flex-direction:column; gap:4px; padding:14px 0; border-bottom:1px solid rgba(232,204,174,.2); text-align:left; }
+.theme-minimalism-dark-red .dr-detail-line span { color:#d8b99a; font-size:8px; letter-spacing:2px; }
+.theme-minimalism-dark-red .dr-detail-line strong { color:#fff1e5; font:500 16px var(--font-display),Georgia,serif; overflow-wrap:anywhere; }
+.theme-minimalism-dark-red .dr-info { padding-top:55px!important; }
+.theme-minimalism-dark-red .dr-info details { margin:10px 0; padding:14px 16px; border:1px solid #e6d9cb; border-radius:4px; background:rgba(255,252,247,.8); text-align:left; box-shadow:0 2px 7px rgba(65,38,30,.04); }
+.theme-minimalism-dark-red .dr-info summary { color:#5c1d2b; cursor:pointer; font:500 15px var(--font-display),Georgia,serif; }
+.theme-minimalism-dark-red .dr-info details p { margin:12px 0 0; color:#80695d; font-size:12px; line-height:1.8; }
+.theme-minimalism-dark-red .dr-rsvp { padding-top:48px!important; background:rgba(255,250,243,.5); }
+.theme-minimalism-dark-red .dr-rsvp-intro,.theme-minimalism-dark-red .dr-gift > p { color:#82685c; font:italic 14px/1.8 var(--font-display),Georgia,serif; }
+.theme-minimalism-dark-red .dr-form-card { padding:20px; margin-top:22px; border:1px solid #e2d2c1; border-radius:5px; background:#fffaf4; box-shadow:0 5px 16px rgba(65,35,30,.08); }
+.theme-minimalism-dark-red .dr-form-card form { display:grid; gap:12px; text-align:left; }
+.theme-minimalism-dark-red .dr-form-card input,.theme-minimalism-dark-red .dr-form-card select,.theme-minimalism-dark-red .dr-form-card textarea { width:100%; padding:12px; border:1px solid #dfd0c2; border-radius:3px; background:#fffdf9; color:#4c2930; font:13px var(--font-ui),Arial,sans-serif; }
+.theme-minimalism-dark-red .dr-form-card .btn { border:0; border-radius:2px; background:#64192a; color:#fff5e9; padding:13px 20px; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; }
+.theme-minimalism-dark-red .dr-wishes { margin-top:30px; text-align:left; }
+.theme-minimalism-dark-red .dr-wishes h3 { text-align:center; color:#5b1827; font:italic 24px var(--font-display),Georgia,serif; }
+.theme-minimalism-dark-red .dr-wishes article { padding:14px; margin:10px 0; background:#fffaf4; border:1px solid #eadfd2; border-radius:4px; }
+.theme-minimalism-dark-red .dr-wishes strong { color:#5b1827; font-size:12px; }
+.theme-minimalism-dark-red .dr-wishes small { margin-left:8px; color:#9b806f; font-size:10px; }
+.theme-minimalism-dark-red .dr-wishes p { margin:7px 0 0; color:#796257; font-size:12px; }
+.theme-minimalism-dark-red .dr-gift { padding-top:55px!important; }
+.theme-minimalism-dark-red .dr-bank-card { display:flex; flex-direction:column; gap:8px; max-width:290px; margin:22px auto; padding:22px; border:1px solid #c9a77c; border-radius:6px; background:linear-gradient(145deg,#6a1c2d,#4d1422); color:#fff2e2; box-shadow:0 6px 15px rgba(65,26,31,.16); }
+.theme-minimalism-dark-red .dr-bank-card small { color:#e4c9aa; letter-spacing:2px; font-size:9px; }
+.theme-minimalism-dark-red .dr-bank-card strong { font:italic 21px var(--font-display),Georgia,serif; }
+.theme-minimalism-dark-red .dr-bank-card b { font-size:18px; letter-spacing:1px; }
+.theme-minimalism-dark-red .dr-bank-card span { color:#e7cdb7; font-size:11px; }
+.theme-minimalism-dark-red .dr-gift-qr { display:block; width:min(190px,70%); margin:18px auto; padding:8px; background:white; border:1px solid #d7c5b3; }
+.theme-minimalism-dark-red .dr-gift-address { font-size:12px!important; }
+.theme-minimalism-dark-red .dr-footer { padding:55px 30px 70px; text-align:center; color:#80665a; }
+.theme-minimalism-dark-red .dr-footer p { font:italic 14px/1.8 var(--font-display),Georgia,serif; }
+.theme-minimalism-dark-red .dr-footer strong { display:block; margin:20px 0; color:#5b1827; font:italic 34px var(--font-script),cursive; }
+.theme-minimalism-dark-red .dr-footer strong i { font:italic 18px var(--font-display),Georgia,serif; color:#a47b48; }
+.theme-minimalism-dark-red .dr-footer small { font-size:8px; letter-spacing:2px; }
+.theme-minimalism-dark-red .music { background:#64192a; border:1px solid #c7a16c; }
+@media(max-width:360px) { .theme-minimalism-dark-red .dr-cover { min-height:700px; } .theme-minimalism-dark-red .dr-envelope { height:235px; } .theme-minimalism-dark-red .dr-cover-photo { height:180px; } .theme-minimalism-dark-red .dr-couple-names h3 { font-size:19px; } }
+@media(prefers-reduced-motion:reduce) { .theme-minimalism-dark-red * { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
