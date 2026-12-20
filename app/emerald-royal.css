@@ -1,0 +1,134 @@
+/* Emerald Royal — arsitektur klasik zamrud, ivory, dan aksen emas champagne. */
+.theme-emerald-royal { --bg:#f4f0e5; --ink:#203d32; --accent:#6a1b2a; --card:#fbf8ef; background:#f4f0e5; color:#203d32; }
+.theme-emerald-royal .emerald-royal-layout { width:min(100%,480px); margin:0 auto; overflow:hidden; position:relative; background-color:#f4f0e5; background-image:radial-gradient(ellipse at 12% 18%,rgba(117,83,63,.055),transparent 26%),radial-gradient(ellipse at 88% 62%,rgba(117,83,63,.045),transparent 28%),repeating-linear-gradient(0deg,rgba(91,60,45,.018) 0 1px,transparent 1px 5px); font-family:var(--font-ui),Arial,sans-serif; color:#203d32; }
+.theme-emerald-royal .emerald-royal-layout * { box-sizing:border-box; }
+.theme-emerald-royal .emerald-royal-layout section { padding:48px 25px; text-align:center; }
+.theme-emerald-royal .emerald-royal-layout h2 { margin:0 0 22px; font:500 clamp(28px,8vw,38px)/1.08 var(--font-display),Georgia,serif; color:#173d30; }
+.theme-emerald-royal .er-cover { min-height:760px; padding:52px 24px 36px!important; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; text-align:center; position:relative; isolation:isolate; }
+.theme-emerald-royal .er-cover::before,.theme-emerald-royal .er-cover::after { position:absolute; z-index:-1; color:#52765b; opacity:.82; font-family:Georgia,serif; pointer-events:none; }
+.theme-emerald-royal .er-cover::before { content:"✿  ❧"; left:-14px; top:145px; font-size:76px; transform:rotate(-26deg); text-shadow:0 2px 2px #d7c7b5; }
+.theme-emerald-royal .er-cover::after { content:"❧  ✿"; right:-24px; top:205px; font-size:72px; transform:rotate(28deg); }
+.theme-emerald-royal .er-cover-kicker,.theme-emerald-royal .er-eyebrow { font-size:9px; letter-spacing:3px; font-weight:700; line-height:1.6; color:#8b7957; text-transform:uppercase; }
+.theme-emerald-royal .er-cover-kicker { margin:0 0 30px; }
+.theme-emerald-royal .er-envelope { position:relative; width:min(82%,330px); height:270px; margin:0 auto 28px; background:linear-gradient(145deg,#1c503e,#123528); box-shadow:0 16px 28px rgba(69,26,31,.2); border-radius:2px; }
+.theme-emerald-royal .er-envelope::before { content:""; position:absolute; inset:0; background:linear-gradient(145deg,transparent 49.5%,rgba(31,5,12,.2) 50%,transparent 51%),linear-gradient(35deg,transparent 49.5%,rgba(255,255,255,.08) 50%,transparent 51%); }
+.theme-emerald-royal .er-cover-photo { position:absolute; z-index:2; left:50%; top:-20px; width:72%; height:205px; transform:translateX(-50%) rotate(-7deg); border:8px solid #fffdf8; border-bottom-width:22px; background:#d9d5c5 center/cover no-repeat; box-shadow:0 8px 18px rgba(0,0,0,.25); display:grid; place-items:center; color:#173d30; font:italic 18px Georgia,serif; }
+.theme-emerald-royal .er-wax-seal { position:absolute; z-index:3; left:50%; bottom:22px; transform:translateX(-50%); width:48px; height:48px; display:grid; place-items:center; border-radius:50%; color:#f7e6bd; font-size:23px; background:radial-gradient(circle at 35% 30%,#e2c47e,#b99a58 70%,#70552c); border:2px solid #d9bb78; box-shadow:0 3px 8px #102e25; }
+.theme-emerald-royal .er-cover-names h1 { margin:0; display:flex; flex-direction:column; align-items:center; gap:2px; color:#173d30; font:500 clamp(37px,10vw,49px)/.98 var(--font-script),cursive; }
+.theme-emerald-royal .er-cover-names h1 i { font:italic 22px var(--font-display),Georgia,serif; color:#b99a58; }
+.theme-emerald-royal .er-cover-names p { margin:14px 0 0; color:#8b7957; font-size:10px; letter-spacing:1.3px; }
+.theme-emerald-royal .er-guest { margin-top:22px; color:#84665c; font-size:11px; }
+.theme-emerald-royal .er-guest strong { display:block; margin-top:4px; font:italic 20px var(--font-display),Georgia,serif; color:#173d30; }
+.theme-emerald-royal .er-cover .open-btn { margin-top:20px; padding:12px 25px; border:1px solid #a77e53; border-radius:2px; background:#174334; color:#fff7e9; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; box-shadow:0 6px 14px rgba(68,20,30,.16); }
+.theme-emerald-royal .er-scroll-hint { margin-top:auto; padding-top:25px; color:#8b7957; font-size:8px; letter-spacing:2px; }
+.theme-emerald-royal .er-scroll-hint span { display:block; font-size:18px; }
+.theme-emerald-royal .er-panel { margin:22px 18px; padding:34px 24px!important; border-radius:8px; color:#f8f3e5; background:linear-gradient(150deg,#174334,#102e25 76%); box-shadow:0 5px 12px rgba(66,22,31,.2); position:relative; overflow:hidden; }
+.theme-emerald-royal .er-panel::before { content:"✿"; position:absolute; right:-18px; bottom:-26px; color:rgba(226,193,166,.14); font-size:115px; transform:rotate(-20deg); }
+.theme-emerald-royal .er-panel .er-eyebrow { color:#dfd0a7; }
+.theme-emerald-royal .er-panel h2 { color:#f8f3e5; font-size:30px; }
+.theme-emerald-royal .er-opening { margin-top:8px; }
+.theme-emerald-royal .er-opening-copy { font:14px/1.9 var(--font-display),Georgia,serif; color:#f0ead8; }
+.theme-emerald-royal .er-opening-copy p { margin:10px 0; }
+.theme-emerald-royal .er-opening-copy .ar { font-size:24px; line-height:1.8; }
+.theme-emerald-royal .er-opening-copy .ref { color:#d9bd9b; font-size:11px; }
+.theme-emerald-royal .er-floral-divider { display:flex; align-items:center; justify-content:center; gap:13px; margin:22px auto; color:#c7aa69; }
+.theme-emerald-royal .er-floral-divider span { font-size:20px; }
+.theme-emerald-royal .er-floral-divider i { font-size:9px; font-style:normal; }
+.theme-emerald-royal .er-quote { margin:0; font:italic 14px/1.85 var(--font-display),Georgia,serif; color:#e8dfc8; }
+.theme-emerald-royal .er-couple { padding:60px 22px!important; }
+.theme-emerald-royal .er-couple h2 { margin-bottom:32px; }
+.theme-emerald-royal .er-couple-names { display:grid; grid-template-columns:1fr 28px 1fr; align-items:center; gap:8px; }
+.theme-emerald-royal .er-couple-names article > span { display:grid; place-items:center; width:74px; height:74px; margin:0 auto 14px; border:1px solid #b99a58; border-radius:50%; background:#e3e8dc; color:#174334; font:italic 34px var(--font-display),Georgia,serif; }
+.theme-emerald-royal .er-couple-names h3 { margin:0 0 8px; font:italic 23px var(--font-display),Georgia,serif; color:#173d30; }
+.theme-emerald-royal .er-couple-names p { font-size:10px; line-height:1.7; color:#7b745e; overflow-wrap:anywhere; }
+.theme-emerald-royal .er-couple-names > b { color:#a77b4d; font:italic 24px Georgia,serif; }
+.theme-emerald-royal .er-event { padding-top:42px!important; padding-bottom:42px!important; }
+.theme-emerald-royal .er-event-day { margin:0; color:#e1d2a7; text-transform:uppercase; letter-spacing:2px; font-size:11px; }
+.theme-emerald-royal .er-event-date { display:flex; align-items:center; justify-content:center; gap:12px; margin:8px 0 18px; }
+.theme-emerald-royal .er-event-date strong { font:500 66px/.9 var(--font-display),Georgia,serif; color:#f8f3e5; }
+.theme-emerald-royal .er-event-date span { max-width:120px; text-align:left; color:#e1d2a7; font:italic 17px/1.25 var(--font-display),Georgia,serif; }
+.theme-emerald-royal .er-event-time { display:flex; flex-direction:column; gap:4px; color:#f8f3e5; }
+.theme-emerald-royal .er-event-time span,.theme-emerald-royal .er-count-label { color:#d7c18a; font-size:9px; letter-spacing:2px; }
+.theme-emerald-royal .er-event-time strong { font:500 20px var(--font-display),Georgia,serif; }
+.theme-emerald-royal .er-panel-rule { width:45px; height:1px; background:#c49b6b; margin:25px auto; }
+.theme-emerald-royal .er-event h3 { color:#f8f3e5; font:italic 23px var(--font-display),Georgia,serif; }
+.theme-emerald-royal .er-address { color:#e4cdb9; font-size:11px; }
+.theme-emerald-royal .er-count-label { margin-top:30px; }
+.theme-emerald-royal .er-event .countdown { gap:6px; }
+.theme-emerald-royal .er-event .countdown div { min-width:0; flex:1; padding:10px 3px; border:1px solid rgba(221,190,154,.25); border-radius:3px; background:rgba(255,255,255,.07); color:#e8dfc8; font-size:9px; }
+.theme-emerald-royal .er-event .countdown b { color:#e3cb8e; font:500 22px var(--font-display),Georgia,serif; }
+.theme-emerald-royal .er-gallery { padding-top:60px!important; }
+.theme-emerald-royal .er-gallery .gallery { grid-template-columns:1fr 1fr; gap:10px; }
+.theme-emerald-royal .er-gallery .gallery button { padding:5px; border:1px solid #d8d1bd; background:#fbf8ef; box-shadow:0 4px 10px rgba(65,36,29,.12); transform:rotate(-2deg); }
+.theme-emerald-royal .er-gallery .gallery button:nth-child(even) { transform:rotate(2deg); margin-top:22px; }
+.theme-emerald-royal .er-gallery .gallery img { height:180px; border-radius:0; }
+.theme-emerald-royal .er-calendar-section { padding-top:40px!important; }
+.theme-emerald-royal .er-calendar { max-width:300px; margin:22px auto 0; padding:18px; border:1px solid #d4c9ad; border-radius:6px; background:#fbf8ef; box-shadow:0 5px 15px rgba(70,39,31,.08); }
+.theme-emerald-royal .er-calendar-head { padding-bottom:14px; font:italic 20px var(--font-display),Georgia,serif; color:#173d30; }
+.theme-emerald-royal .er-calendar-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px 2px; color:#71594e; font-size:11px; }
+.theme-emerald-royal .er-calendar-grid b { padding:5px 0; color:#9b865b; font-size:10px; }
+.theme-emerald-royal .er-calendar-grid span { display:grid; place-items:center; aspect-ratio:1; border-radius:50%; }
+.theme-emerald-royal .er-calendar-grid span.active { color:#fff8ed; background:#174334; box-shadow:0 2px 5px rgba(80,20,34,.25); }
+.theme-emerald-royal .er-calendar-note { color:#8b7957; font:italic 14px var(--font-display),Georgia,serif; }
+.theme-emerald-royal .er-location { padding-top:42px!important; }
+.theme-emerald-royal .er-location iframe { display:block; width:100%; height:250px; border:5px solid #fbf8ef; border-radius:5px; box-shadow:0 4px 14px rgba(68,36,28,.12); }
+.theme-emerald-royal .er-button { display:inline-block; margin-top:18px; padding:12px 20px; background:#174334; color:#fff6e9; text-decoration:none; font-size:9px; letter-spacing:1.5px; border-radius:2px; }
+.theme-emerald-royal .er-detail { margin-top:20px; }
+.theme-emerald-royal .er-detail-line { display:flex; flex-direction:column; gap:4px; padding:14px 0; border-bottom:1px solid rgba(232,204,174,.2); text-align:left; }
+.theme-emerald-royal .er-detail-line span { color:#d7c18a; font-size:8px; letter-spacing:2px; }
+.theme-emerald-royal .er-detail-line strong { color:#f8f3e5; font:500 16px var(--font-display),Georgia,serif; overflow-wrap:anywhere; }
+.theme-emerald-royal .er-info { padding-top:55px!important; }
+.theme-emerald-royal .er-info details { margin:10px 0; padding:14px 16px; border:1px solid #ddd6c3; border-radius:4px; background:rgba(255,252,247,.8); text-align:left; box-shadow:0 2px 7px rgba(65,38,30,.04); }
+.theme-emerald-royal .er-info summary { color:#173d30; cursor:pointer; font:500 15px var(--font-display),Georgia,serif; }
+.theme-emerald-royal .er-info details p { margin:12px 0 0; color:#7b745e; font-size:12px; line-height:1.8; }
+.theme-emerald-royal .er-rsvp { padding-top:48px!important; background:rgba(255,250,243,.5); }
+.theme-emerald-royal .er-rsvp-intro,.theme-emerald-royal .er-gift > p { color:#7b745e; font:italic 14px/1.8 var(--font-display),Georgia,serif; }
+.theme-emerald-royal .er-form-card { padding:20px; margin-top:22px; border:1px solid #d8d1bd; border-radius:5px; background:#fbf8ef; box-shadow:0 5px 16px rgba(65,35,30,.08); }
+.theme-emerald-royal .er-form-card form { display:grid; gap:12px; text-align:left; }
+.theme-emerald-royal .er-form-card input,.theme-emerald-royal .er-form-card select,.theme-emerald-royal .er-form-card textarea { width:100%; padding:12px; border:1px solid #d8d1bd; border-radius:3px; background:#fffdf7; color:#244438; font:13px var(--font-ui),Arial,sans-serif; }
+.theme-emerald-royal .er-form-card .btn { border:0; border-radius:2px; background:#174334; color:#f8f3e5; padding:13px 20px; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; }
+.theme-emerald-royal .er-wishes { margin-top:30px; text-align:left; }
+.theme-emerald-royal .er-wishes h3 { text-align:center; color:#173d30; font:italic 24px var(--font-display),Georgia,serif; }
+.theme-emerald-royal .er-wishes article { padding:14px; margin:10px 0; background:#fbf8ef; border:1px solid #ddd6c3; border-radius:4px; }
+.theme-emerald-royal .er-wishes strong { color:#173d30; font-size:12px; }
+.theme-emerald-royal .er-wishes small { margin-left:8px; color:#9b806f; font-size:10px; }
+.theme-emerald-royal .er-wishes p { margin:7px 0 0; color:#796257; font-size:12px; }
+.theme-emerald-royal .er-gift { padding-top:55px!important; }
+.theme-emerald-royal .er-bank-card { display:flex; flex-direction:column; gap:8px; max-width:290px; margin:22px auto; padding:22px; border:1px solid #c7aa69; border-radius:6px; background:linear-gradient(145deg,#174334,#102e25); color:#f8f3e5; box-shadow:0 6px 15px rgba(65,26,31,.16); }
+.theme-emerald-royal .er-bank-card small { color:#dfd0a7; letter-spacing:2px; font-size:9px; }
+.theme-emerald-royal .er-bank-card strong { font:italic 21px var(--font-display),Georgia,serif; }
+.theme-emerald-royal .er-bank-card b { font-size:18px; letter-spacing:1px; }
+.theme-emerald-royal .er-bank-card span { color:#e1d2a7; font-size:11px; }
+.theme-emerald-royal .er-gift-qr { display:block; width:min(190px,70%); margin:18px auto; padding:8px; background:white; border:1px solid #d8d1bd; }
+.theme-emerald-royal .er-gift-address { font-size:12px!important; }
+.theme-emerald-royal .er-footer { padding:55px 30px 70px; text-align:center; color:#80665a; }
+.theme-emerald-royal .er-footer p { font:italic 14px/1.8 var(--font-display),Georgia,serif; }
+.theme-emerald-royal .er-footer strong { display:block; margin:20px 0; color:#173d30; font:italic 34px var(--font-script),cursive; }
+.theme-emerald-royal .er-footer strong i { font:italic 18px var(--font-display),Georgia,serif; color:#b99a58; }
+.theme-emerald-royal .er-footer small { font-size:8px; letter-spacing:2px; }
+.theme-emerald-royal .music { background:#174334; border:1px solid #c7aa69; }
+@media(max-width:360px) { .theme-emerald-royal .er-cover { min-height:700px; } .theme-emerald-royal .er-royal-frame { height:315px; } .theme-emerald-royal .er-cover-photo { height:auto; } .theme-emerald-royal .er-couple-names h3 { font-size:19px; } }
+@media(prefers-reduced-motion:reduce) { .theme-emerald-royal * { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
+
+/* Emerald Royal: arsitektur lengkung, crest kerajaan, dan aksen botanical. */
+.theme-emerald-royal .er-cover { min-height:790px; background:radial-gradient(ellipse at 50% 35%,rgba(201,174,111,.12),transparent 42%),linear-gradient(180deg,#f4f0e5,#ebe6d8); }
+.theme-emerald-royal .er-cover::before { content:"❧  ✦"; color:#476b52; left:-8px; top:170px; font-size:82px; }
+.theme-emerald-royal .er-cover::after { content:"✦  ❧"; color:#476b52; right:-16px; top:240px; font-size:78px; }
+.theme-emerald-royal .er-cover-kicker { color:#9b865b; font-family:var(--font-ui),sans-serif; letter-spacing:4px; }
+.theme-emerald-royal .er-royal-frame { position:relative; width:min(76%,300px); height:350px; margin:4px auto 28px; padding:10px; border:1px solid #b99a58; border-radius:150px 150px 5px 5px; background:linear-gradient(145deg,#fffdf6,#e7e0ce); box-shadow:0 14px 30px rgba(30,57,44,.17),inset 0 0 0 4px rgba(185,154,88,.15); }
+.theme-emerald-royal .er-royal-frame::before { content:""; position:absolute; inset:5px; border:1px solid rgba(185,154,88,.65); border-radius:145px 145px 2px 2px; pointer-events:none; z-index:3; }
+.theme-emerald-royal .er-cover-photo { position:absolute; inset:17px 17px 22px; width:auto; height:auto; left:17px; top:17px; transform:none; border:0; border-radius:135px 135px 2px 2px; background:#d8d4c4 center/cover no-repeat; box-shadow:none; color:#173d30; }
+.theme-emerald-royal .er-crest { position:absolute; z-index:4; left:50%; bottom:-24px; transform:translateX(-50%); width:52px; height:52px; display:grid; place-items:center; border-radius:50%; border:2px solid #d8c18a; background:radial-gradient(circle at 35% 25%,#e5d39a,#a98743 75%); color:#fff8e5; box-shadow:0 4px 10px rgba(23,61,48,.25); }
+.theme-emerald-royal .er-crest span { font-size:24px; }
+.theme-emerald-royal .er-cover-names h1 { font-family:var(--font-display),Georgia,serif; font-variant:small-caps; letter-spacing:1px; font-size:clamp(34px,9vw,44px); }
+.theme-emerald-royal .er-cover-names h1 i { color:#b99a58; }
+.theme-emerald-royal .er-cover .open-btn { background:#174334; border:1px solid #c7aa69; border-radius:30px; }
+.theme-emerald-royal .er-panel { border:1px solid rgba(199,170,105,.72); border-radius:3px; background:linear-gradient(145deg,#1d4b3b,#102e25 78%); box-shadow:0 9px 20px rgba(20,53,40,.17),inset 0 0 0 5px rgba(199,170,105,.07); }
+.theme-emerald-royal .er-panel::before { content:"❧"; color:rgba(218,195,137,.13); }
+.theme-emerald-royal .er-couple-names article > span { border-radius:4px 4px 42px 42px; border:1px solid #b99a58; background:#e7e8dc; color:#174334; }
+.theme-emerald-royal .er-calendar-grid span.active { border-radius:3px; background:#174334; }
+.theme-emerald-royal .er-button,.theme-emerald-royal .er-form-card .btn { background:#174334; border:1px solid #c7aa69; border-radius:24px; }
+.theme-emerald-royal .er-bank-card { border:1px solid #c7aa69; border-radius:3px; background:linear-gradient(145deg,#1d4b3b,#102e25); }
+.theme-emerald-royal .er-footer strong { font-family:var(--font-display),Georgia,serif; font-variant:small-caps; }
+.theme-emerald-royal .music { background:#174334; border:1px solid #c7aa69; }
+@media(max-width:360px){.theme-emerald-royal .er-royal-frame{height:315px}}
