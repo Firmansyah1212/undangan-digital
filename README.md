@@ -84,3 +84,7 @@ Font tema dimuat dari Google Fonts lewat `app/layout.js`.
 
 - Harga, fitur paket, dan jawaban FAQ di `lib/site.js` hanya contoh. Sesuaikan dengan kemampuanmu.
 - Tier gratis Supabase akan *pause* kalau lama tidak aktif. Untuk klien berbayar, pertimbangkan plan berbayar.
+
+
+## Tema Premium seri 2
+Wax Envelope (amplop + segel lilin), Oriental Red, Baroque Frame, Pearl Arch. CSS di `app/premium2.css`, amplop pembuka di `app/[slug]/Envelope.js`. Semuanya terkunci untuk paket Premium seperti tema Premium lainnya.

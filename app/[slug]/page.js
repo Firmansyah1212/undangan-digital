@@ -10,6 +10,7 @@ import Reveal from "./Reveal";
 import OpenButton from "./OpenButton";
 import Gallery from "./Gallery";
 import Curtain from "./Curtain";
+import Envelope from "./Envelope";
 
 export const revalidate = 0; // selalu ambil data terbaru (ucapan baru langsung tampil)
 
@@ -109,6 +110,14 @@ export default async function InvitationPage({ params, searchParams }) {
             <style>{".curtain{display:none!important}"}</style>
           </noscript>
           <Curtain groom={inv.groom_name} bride={inv.bride_name} guest={guestName} />
+        </>
+      )}
+      {meta?.layout === "envelope" && !skipIntro && (
+        <>
+          <noscript>
+            <style>{".env-ov{display:none!important}"}</style>
+          </noscript>
+          <Envelope groom={inv.groom_name} bride={inv.bride_name} guest={guestName} />
         </>
       )}
       {meta?.fx?.mode && <Particles mode={meta.fx.mode} count={meta.fx.count} />}
