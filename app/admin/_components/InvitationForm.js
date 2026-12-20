@@ -51,7 +51,7 @@ export default function InvitationForm({ action, inv, error, submitLabel = "Simp
         <label>
           Paket yang dipesan
           <select className="ad-input" name="plan" defaultValue={v.plan ?? "hemat"}>
-            <option value="hemat">Hemat / Favorit</option>
+            <option value="hemat">Normal (Rp 75.000)</option>
             <option value="premium">★ Premium</option>
           </select>
           <small>Pilih Premium hanya setelah klien membayar paket Premium.</small>
@@ -59,7 +59,7 @@ export default function InvitationForm({ action, inv, error, submitLabel = "Simp
         <label>
           Tema desain
           <select className="ad-input" name="theme" defaultValue={v.theme ?? "classic"}>
-            <optgroup label="Hemat">
+            <optgroup label="Normal">
               {hemat.map((t) => (
                 <option key={t.id} value={t.id}>{t.name}</option>
               ))}

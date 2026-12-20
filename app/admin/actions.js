@@ -69,7 +69,7 @@ function parseInvitation(fd) {
   if (!["hemat", "premium"].includes(plan)) return { error: "Paket tidak valid." };
   // Kunci tema Premium: hanya untuk undangan berpaket Premium
   if (themeMeta.tier === "premium" && plan !== "premium") {
-    return { error: "Tema Premium hanya bisa dipakai untuk paket Premium. Ubah paket ke Premium atau pilih tema Hemat." };
+    return { error: "Tema Premium hanya bisa dipakai untuk paket Premium. Ubah paket ke Premium atau pilih tema Normal." };
   }
 
   return {

@@ -2,7 +2,8 @@ import "./globals.css";
 import "./fx.css";
 import "./themes.css";
 import "./premium.css";
-import "./premium2.css"; // urutan penting: globals, fx, themes, premium
+import "./premium2.css";
+import "./premium3.css"; // urutan penting: globals, fx, themes, premium
 import { Playfair_Display, Plus_Jakarta_Sans, Pinyon_Script } from "next/font/google";
 import { SITE } from "@/lib/site";
 

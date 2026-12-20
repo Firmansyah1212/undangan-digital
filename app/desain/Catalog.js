@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import ThemeCard from "@/app/_components/ThemeCard";
 
 const ALL = "Semua";
-const TIER = { hemat: "Hemat", premium: "Premium" };
+const TIER = { hemat: "Normal", premium: "Premium" };
 
 export default function Catalog({ themes, demoSlug }) {
   const [tag, setTag] = useState(ALL);
@@ -12,7 +12,7 @@ export default function Catalog({ themes, demoSlug }) {
   const tagsOf = (t) => [TIER[t.tier], ...t.tags];
 
   const tags = useMemo(
-    () => [ALL, "Premium", "Hemat", ...Array.from(new Set(themes.flatMap((t) => t.tags)))],
+    () => [ALL, "Premium", "Normal", ...Array.from(new Set(themes.flatMap((t) => t.tags)))],
     [themes]
   );
 

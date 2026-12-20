@@ -90,8 +90,8 @@ export default async function Home() {
           ))}
         </div>
 
-        <h3 className="ld-group" style={{ marginTop: 56 }}>Tema Hemat</h3>
-        <p className="ld-group-sub">Rapi, cepat, dan terjangkau. Termasuk di paket Hemat dan Favorit.</p>
+        <h3 className="ld-group" style={{ marginTop: 56 }}>Tema Normal</h3>
+        <p className="ld-group-sub">Rapi, cepat, dan terjangkau. Termasuk di paket Normal.</p>
         <div className="ld-theme-grid">
           {THEMES.filter((t) => t.tier === "hemat").slice(0, 3).map((t) => (
             <ThemeCard key={t.id} theme={t} demoSlug={demoSlug} />
@@ -119,7 +119,7 @@ export default async function Home() {
       <section className="ld-sec" id="harga">
         <h2>Pilih paket</h2>
         <p className="ld-sub">Harga transparan, tanpa biaya tersembunyi.</p>
-        <div className="ld-grid3">
+        <div className="ld-grid3 ld-grid-pkg">
           {SITE.packages.map((p) => (
             <div className={`ld-card ld-price${p.highlight ? " hl" : ""}${p.premium ? " prem" : ""}`} key={p.name}>
               {p.highlight && <span className="tag">Terlaris</span>}

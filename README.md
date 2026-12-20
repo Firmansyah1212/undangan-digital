@@ -11,7 +11,7 @@
    - `supabase/schema.sql`
    - `supabase/admin_stats.sql` (statistik dashboard)
    - `supabase/add_theme.sql` (pilihan tema per undangan)
-   - `supabase/add_plan.sql` (paket Hemat/Premium per undangan)
+   - `supabase/add_plan.sql` (paket Normal/Premium per undangan)
    - `supabase/seed.sql` (opsional, undangan contoh `budi-sari`)
 2. **Buat akun admin**: Supabase > Authentication > Users > *Add user* > *Create new user*.
    Isi email + password dan centang **Auto Confirm User**.
@@ -29,7 +29,7 @@
 6. Deploy: `git add . && git commit -m "dashboard" && git push`. Di Vercel tambahkan
    environment variable **`ADMIN_EMAILS`** (3 lainnya sudah ada), lalu Redeploy.
 
-## Paket Hemat dan Premium
+## Paket Normal dan Premium
 
 Tema dibagi dua tingkat:
 - **Hemat** (11 tema): sistem variabel `.themed` di `app/themes.css`.
@@ -88,3 +88,6 @@ Font tema dimuat dari Google Fonts lewat `app/layout.js`.
 
 ## Tema Premium seri 2
 Wax Envelope (amplop + segel lilin), Oriental Red, Baroque Frame, Pearl Arch. CSS di `app/premium2.css`, amplop pembuka di `app/[slug]/Envelope.js`. Semuanya terkunci untuk paket Premium seperti tema Premium lainnya.
+
+## Tema Premium seri 3 (ilustrasi bergaya anime)
+Riviera Blue, Sakura Dusk, Lantern Night, Golden Meadow. CSS di `app/premium3.css` (semua ilustrasi SVG buatan sendiri). Paket: Normal Rp 75.000 dan Premium Rp 200.000 (ubah di `lib/site.js`).
