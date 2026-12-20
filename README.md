@@ -39,6 +39,12 @@ muncul halus saat di-scroll, foto sampul zoom pelan, nama berkilau, ornamen berd
 partikel (kelopak/daun jatuh, hati naik, bintang berkelip), dan tombol **Buka Undangan**
 yang memutar musik.
 
+**Galeri:** foto bisa diklik dan dibuka layar penuh (lightbox) di semua tema. Navigasi dengan
+tombol panah, geser jari, atau keyboard (← → dan Esc).
+
+Keluarga tema **Minimal** (Dark Red, Noir, Terracotta, plus Minimal Putih) memakai foto pertama
+yang lebar di galeri.
+
 **Menambah tema baru:** (1) tambah objek di `lib/themes.js`, (2) salin satu blok `.theme-<id>`
 di `app/themes.css` lalu ubah warna, font, dan bentuk partikelnya. Tidak perlu mengubah kode lain.
 Font tema dimuat dari Google Fonts lewat `app/layout.js`.

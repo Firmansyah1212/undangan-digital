@@ -7,6 +7,7 @@ import RsvpForm from "./RsvpForm";
 import Particles from "./Particles";
 import Reveal from "./Reveal";
 import OpenButton from "./OpenButton";
+import Gallery from "./Gallery";
 
 export const revalidate = 0; // selalu ambil data terbaru (ucapan baru langsung tampil)
 
@@ -119,12 +120,7 @@ export default async function InvitationPage({ params, searchParams }) {
       {photos.length > 0 && (
         <section className="band">
           <h2>Galeri</h2>
-          <div className="gallery">
-            {photos.map((p) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={p.id} src={p.photo_url} alt="Foto galeri" loading="lazy" />
-            ))}
-          </div>
+          <Gallery photos={photos} />
         </section>
       )}
 

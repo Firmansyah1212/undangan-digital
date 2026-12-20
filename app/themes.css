@@ -85,7 +85,7 @@
   text-transform: var(--names-case, none);
   line-height: 1.15;
   margin: 12px 0;
-  letter-spacing: 0;
+  letter-spacing: var(--names-ls, 0);
 }
 .themed .cover h1 .amp {
   display: block;
@@ -99,6 +99,17 @@
   border: 1px solid var(--frame-c, var(--gold));
   background: rgba(0, 0, 0, 0.25);
   border-radius: 2px;
+}
+
+/* ornamen kecil di bawah nama mempelai (aktif bila tema mengisi --cover-orn) */
+.themed .cover h1::after {
+  content: var(--cover-orn, none);
+  display: block;
+  margin-top: 8px;
+  font-size: 1.2rem;
+  letter-spacing: 0;
+  -webkit-text-fill-color: var(--gold-light);
+  color: var(--gold-light);
 }
 
 /* nama berkilau (hanya tema dengan fx.shimmer) */
@@ -279,3 +290,63 @@ body:has(.theme-rose-gold) { background: #e8cfca; }
   --orn: "♥"; --p-glyph: "♥"; --p-color: #f2b8bf;
   --line: #ecc9c4; --muted-ink: #9a7272;
 }
+
+/* ================= KELUARGA "MINIMAL" ================= */
+
+/* --- Minimal Dark Red --- */
+body:has(.theme-minimal-dark-red) { background: #0c0406; }
+.theme-minimal-dark-red {
+  --bg: #190a0d; --ink: #f0e2df; --card: #271218;
+  --accent: #e0485a; --accent-ink: #ffffff;
+  --gold: #9c2f40; --gold-soft: rgba(156, 47, 64, 0.6); --gold-light: #f2b8bf;
+  --band: #2a0e14; --band-ink: #f0e2df; --band-accent: #ff8a98;
+  --ov1: rgba(25, 10, 13, 0.45); --ov2: rgba(25, 10, 13, 0.93); --cover-bg: #2a0e14;
+  --f-body: var(--f-jost); --f-head: var(--f-jost); --f-names: var(--f-cormorant);
+  --names-size: 2.7rem; --names-case: uppercase; --names-ls: 6px;
+  --head-size: 1rem; --head-ls: 7px; --body-size: 1rem;
+  --paper: radial-gradient(rgba(224, 72, 90, 0.05) 1px, transparent 1px);
+  --orn: "—"; --cover-orn: "❦"; --btn-r: 2px;
+  --p-glyph: "✦"; --p-color: #e0485a;
+  --line: #4a1d26; --input-bg: #271218; --input-ink: #f0e2df; --muted-ink: #c9a7ab;
+}
+.theme-minimal-dark-red .gallery button:first-child { grid-column: span 2; }
+.theme-minimal-dark-red .gallery button:first-child img { height: 280px; }
+.theme-minimal-dark-red .gallery button:last-child:nth-child(even) { grid-column: span 2; }
+.theme-minimal-dark-red .gallery button:last-child:nth-child(even) img { height: 280px; }
+
+/* --- Minimal Noir --- */
+body:has(.theme-minimal-noir) { background: #000000; }
+.theme-minimal-noir {
+  --bg: #0d0d0d; --ink: #ededed; --card: #181818;
+  --accent: #ffffff; --accent-ink: #0d0d0d;
+  --gold: #ffffff; --gold-soft: rgba(255, 255, 255, 0.35); --gold-light: #ffffff;
+  --band: #161616; --band-ink: #ededed; --band-accent: #ffffff;
+  --ov1: rgba(0, 0, 0, 0.4); --ov2: rgba(0, 0, 0, 0.9); --cover-bg: #161616;
+  --f-body: var(--f-jost); --f-head: var(--f-jost); --f-names: var(--f-cormorant);
+  --names-size: 2.6rem; --names-case: uppercase; --names-ls: 8px;
+  --head-size: 1rem; --head-ls: 8px; --body-size: 1rem;
+  --orn: "—"; --cover-orn: "—"; --btn-r: 0;
+  --line: #333333; --input-bg: #161616; --input-ink: #ededed; --muted-ink: #999999;
+}
+.theme-minimal-noir .gallery button:first-child { grid-column: span 2; }
+.theme-minimal-noir .gallery button:first-child img { height: 280px; }
+.theme-minimal-noir .gallery button:last-child:nth-child(even) { grid-column: span 2; }
+.theme-minimal-noir .gallery button:last-child:nth-child(even) img { height: 280px; }
+
+/* --- Minimal Terracotta --- */
+body:has(.theme-minimal-terracotta) { background: #e8d9cc; }
+.theme-minimal-terracotta {
+  --bg: #faf4ee; --ink: #3a2a22; --card: #ffffff;
+  --accent: #b5593c; --accent-ink: #ffffff;
+  --gold: #b5593c; --gold-soft: rgba(181, 89, 60, 0.45); --gold-light: #f5d9cb;
+  --band: #f0e2d6; --band-ink: #3a2a22; --band-accent: #b5593c;
+  --ov1: rgba(58, 30, 20, 0.3); --ov2: rgba(58, 30, 20, 0.78); --cover-bg: #5a3426;
+  --f-body: var(--f-jost); --f-head: var(--f-jost); --f-names: var(--f-cormorant);
+  --names-size: 3.3rem; --head-size: 1rem; --head-ls: 6px; --body-size: 1rem;
+  --orn: "—"; --cover-orn: "❦"; --btn-r: 2px;
+  --line: #e3cfc0; --muted-ink: #8a6a58;
+}
+.theme-minimal-terracotta .gallery button:first-child { grid-column: span 2; }
+.theme-minimal-terracotta .gallery button:first-child img { height: 280px; }
+.theme-minimal-terracotta .gallery button:last-child:nth-child(even) { grid-column: span 2; }
+.theme-minimal-terracotta .gallery button:last-child:nth-child(even) img { height: 280px; }
