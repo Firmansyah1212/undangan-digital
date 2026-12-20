@@ -1,9 +1,12 @@
 import { notFound } from "next/navigation";
 import { supabasePublic } from "@/lib/supabase";
-import { resolveTheme } from "@/lib/themes";
+import { THEMES, resolveTheme } from "@/lib/themes";
 import Countdown from "./Countdown";
 import MusicPlayer from "./MusicPlayer";
 import RsvpForm from "./RsvpForm";
+import Particles from "./Particles";
+import Reveal from "./Reveal";
+import OpenButton from "./OpenButton";
 
 export const revalidate = 0; // selalu ambil data terbaru (ucapan baru langsung tampil)
 
@@ -49,6 +52,16 @@ export default async function InvitationPage({ params, searchParams }) {
   const { inv, photos, wishes } = data;
   // ?theme=<id> hanya mengganti tampilan (dipakai untuk pratinjau di katalog desain)
   const theme = resolveTheme(typeof sp?.theme === "string" ? sp.theme : inv.theme);
+  const meta = THEMES.find((t) => t.id === theme);
+  const wrapClass = [
+    "wrap",
+    `theme-${theme}`,
+    theme !== "classic" ? "themed" : "",
+    meta?.fx?.shimmer ? "shimmer" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   const guestName = typeof sp?.to === "string" ? sp.to.slice(0, 80) : "";
   const dateLabel = new Intl.DateTimeFormat("id-ID", {
     dateStyle: "full",
@@ -57,25 +70,31 @@ export default async function InvitationPage({ params, searchParams }) {
   }).format(new Date(inv.event_date));
 
   return (
-    <div className={`wrap theme-${theme}`}>
+    <div className={wrapClass}>
+      {meta?.fx?.mode && <Particles mode={meta.fx.mode} count={meta.fx.count} />}
+      <Reveal />
       {inv.music_url && <MusicPlayer src={inv.music_url} />}
 
-      <section
-        className="cover"
-        style={inv.cover_photo_url ? { backgroundImage: `url(${inv.cover_photo_url})` } : undefined}
-      >
-        <p>The Wedding Of</p>
+      <section className="cover">
+        <div
+          className="cover-bg"
+          style={inv.cover_photo_url ? { backgroundImage: `url(${inv.cover_photo_url})` } : undefined}
+        />
+        <p className="kicker">The Wedding Of</p>
         <h1>
           {inv.groom_name} <span className="amp">&amp;</span> {inv.bride_name}
         </h1>
-        <p>{dateLabel} WIB</p>
+        <p className="date">{dateLabel} WIB</p>
         {guestName && (
           <div className="tamu">
             Kepada Yth.
             <strong>{guestName}</strong>
           </div>
         )}
+        <OpenButton />
       </section>
+
+      <div id="isi" />
 
       {inv.opening_text && (
         <section>

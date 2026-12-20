@@ -1,141 +1,281 @@
-/* ===== Tema: Burgundy Vintage =====
-   Diterapkan lewat kelas .theme-burgundy pada .wrap (lihat app/[slug]/page.js).
-   Harus diimpor SETELAH globals.css agar menimpa gaya dasar. */
+/* ===== Sistem tema undangan =====
+   Tema "classic" memakai gaya dasar (globals.css).
+   Tema lain memakai kelas .themed (bagian BERSAMA di bawah) + blok variabel .theme-<id>.
+   Untuk membuat tema baru cukup salin satu blok variabel dan ubah nilainya.
+   Harus diimpor SETELAH globals.css dan fx.css. */
 
-:root { --font-serif: "Cormorant Garamond"; }
+:root {
+  --f-cormorant: "Cormorant Garamond", Georgia, serif;
+  --f-pinyon: var(--font-script), "Pinyon Script", cursive;
+  --f-greatvibes: "Great Vibes", cursive;
+  --f-dancing: "Dancing Script", cursive;
+  --f-cinzel: "Cinzel", Georgia, serif;
+  --f-jost: "Jost", system-ui, sans-serif;
+  --f-lora: "Lora", Georgia, serif;
+}
 
-body:has(.theme-burgundy) { background: #2e0a14; }
+/* ================= BAGIAN BERSAMA (.themed) ================= */
 
-.theme-burgundy {
-  --bg: #f3e8d6;
-  --ink: #4a2a2a;
-  --accent: #7a1f33;
-  --card: #fbf4e6;
-  --burg: #6d1a2c;
-  --burg-deep: #4a0f1d;
-  --gold: #b8975a;
-  --gold-light: #e2c88f;
+.themed {
   min-height: 100vh;
   background-color: var(--bg);
-  background-image: radial-gradient(rgba(120, 80, 40, 0.07) 1px, transparent 1px);
-  background-size: 6px 6px;
+  background-image: var(--paper, none);
+  background-size: var(--paper-size, 6px 6px);
   color: var(--ink);
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.1rem;
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+  font-family: var(--f-body);
+  font-size: var(--body-size, 1.08rem);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
 }
-.theme-burgundy section > p { line-height: 1.85; }
+.themed section > p { line-height: 1.85; }
+.themed h1, .themed h2 { font-weight: 500; }
 
-/* judul bagian + ornamen */
-.theme-burgundy h1,
-.theme-burgundy h2 { font-weight: 500; }
-.theme-burgundy h2 {
-  font-size: 1.3rem;
-  letter-spacing: 4px;
-  text-transform: uppercase;
+/* judul bagian + ornamen berdenyut */
+.themed h2 {
+  font-family: var(--f-head, inherit);
+  font-size: var(--head-size, 1.25rem);
+  letter-spacing: var(--head-ls, 4px);
+  text-transform: var(--head-case, uppercase);
   margin: 0 0 20px;
-  color: var(--burg);
+  color: var(--accent);
 }
-.theme-burgundy h2::after {
-  content: "❦";
+.themed h2::after {
+  content: var(--orn, "❦");
   display: block;
+  width: fit-content; /* jangan selebar penuh, supaya efek membesar tidak membuat halaman melebar */
+  margin: 8px auto 0;
   color: var(--gold);
   font-size: 1.3rem;
   letter-spacing: 0;
-  margin-top: 8px;
+  animation: fx-pulse 3.5s ease-in-out infinite;
 }
 
-/* bagian berlatar marun */
-.theme-burgundy .band {
-  background-color: var(--burg);
-  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 6px 6px;
-  color: #f3e8d6;
+/* bagian berlatar warna (countdown dan galeri) */
+.themed .band {
+  background: var(--band-img, none), var(--band);
+  background-size: 6px 6px, auto;
+  color: var(--band-ink);
 }
-.theme-burgundy .band h2 { color: var(--gold-light); }
+.themed .band h2 { color: var(--band-accent, var(--gold-light)); }
+.themed .band h2::after { color: var(--band-accent, var(--gold-light)); }
 
 /* cover */
-.theme-burgundy .cover { background-color: var(--burg-deep); color: #f3e8d6; }
-.theme-burgundy .cover::before {
-  background: linear-gradient(180deg, rgba(74, 15, 29, 0.55), rgba(74, 15, 29, 0.88));
-}
-.theme-burgundy .cover::after {
+.themed .cover { color: var(--cover-ink, #fff); }
+.themed .cover::before { background: linear-gradient(180deg, var(--ov1), var(--ov2)); }
+.themed .cover::after {
   content: "";
   position: absolute;
   inset: 16px;
-  border: 1px solid var(--gold);
-  outline: 1px solid rgba(184, 151, 90, 0.55);
+  z-index: 2;
+  border: 1px solid var(--frame-c, var(--gold));
+  outline: 1px solid var(--frame-soft, var(--gold-soft));
   outline-offset: -7px;
+  border-radius: var(--frame-r, 0);
   pointer-events: none;
+  animation: fx-frame 1.8s ease .2s both;
 }
-.theme-burgundy .cover > p:first-child {
+.themed .kicker {
   letter-spacing: 5px;
   text-transform: uppercase;
   font-size: 0.85rem;
   color: var(--gold-light);
 }
-.theme-burgundy .cover h1 {
-  font-family: var(--font-script), cursive;
-  font-size: 3.4rem;
+.themed .cover h1 {
+  font-family: var(--f-names);
+  font-size: var(--names-size, 3.4rem);
+  text-transform: var(--names-case, none);
   line-height: 1.15;
   margin: 12px 0;
   letter-spacing: 0;
 }
-.theme-burgundy .cover h1 .amp {
+.themed .cover h1 .amp {
   display: block;
-  font-family: var(--font-serif), serif;
+  font-family: var(--f-head, serif);
   font-style: italic;
-  font-size: 1.6rem;
+  text-transform: none;
+  font-size: 1.5rem;
   color: var(--gold-light);
 }
-.theme-burgundy .tamu {
-  border: 1px solid var(--gold);
+.themed .tamu {
+  border: 1px solid var(--frame-c, var(--gold));
   background: rgba(0, 0, 0, 0.25);
   border-radius: 2px;
 }
 
-/* komponen */
-.theme-burgundy .btn {
-  background: var(--burg);
-  color: #f3e8d6;
-  border: 1px solid var(--gold);
-  letter-spacing: 1px;
+/* nama berkilau (hanya tema dengan fx.shimmer) */
+.themed.shimmer .cover h1 {
+  background-image: linear-gradient(100deg, var(--names-a) 30%, var(--names-b) 50%, var(--names-a) 70%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: fx-up 1s ease .25s both, fx-shimmer 6s linear infinite;
 }
-.theme-burgundy .band .btn { background: transparent; color: var(--gold-light); }
-.theme-burgundy .countdown div {
-  background: transparent;
+
+/* komponen */
+.themed .btn {
+  background: var(--accent);
+  color: var(--accent-ink);
   border: 1px solid var(--gold);
+  border-radius: var(--btn-r, 999px);
+  letter-spacing: 1px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.themed .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2); }
+.themed .band .btn { background: transparent; color: var(--band-accent, var(--gold-light)); border-color: var(--band-accent, var(--gold)); }
+.themed .countdown div {
+  background: transparent;
+  border: 1px solid var(--band-accent, var(--gold));
   border-radius: 2px;
-  color: #f3e8d6;
+  color: var(--band-ink);
   font-size: 0.85rem;
 }
-.theme-burgundy .countdown b { color: var(--gold-light); font-size: 1.7rem; font-weight: 500; }
-.theme-burgundy .gallery img {
+.themed .countdown b { color: var(--band-accent, var(--gold-light)); font-size: 1.7rem; font-weight: 500; }
+.themed .gallery img {
   border: 1px solid var(--gold);
   padding: 4px;
   background: var(--card);
   border-radius: 2px;
   height: 220px;
+  transition: transform 0.5s ease;
 }
-.theme-burgundy iframe {
+.themed .gallery img:hover { transform: scale(1.04); }
+.themed iframe {
   border: 1px solid var(--gold);
   padding: 4px;
   background: var(--card);
   border-radius: 2px;
 }
-.theme-burgundy input,
-.theme-burgundy select,
-.theme-burgundy textarea {
-  background: var(--card);
-  border: 1px solid #cdb78f;
+.themed input,
+.themed select,
+.themed textarea {
+  background: var(--input-bg, var(--card));
+  color: var(--input-ink, var(--ink));
+  border: 1px solid var(--line, var(--gold));
   border-radius: 2px;
   font-family: inherit;
   font-size: 1rem;
 }
-.theme-burgundy .wish { background: var(--card); border: 1px solid #dcc9a6; border-radius: 2px; }
-.theme-burgundy .wish small { color: #8a6f4a; }
-.theme-burgundy .music {
-  background: var(--burg);
-  border: 1px solid var(--gold);
-  color: var(--gold-light);
+.themed .wish { background: var(--card); border: 1px solid var(--line, var(--gold)); border-radius: 2px; }
+.themed .wish small { color: var(--muted-ink, inherit); opacity: 0.8; }
+.themed .cover .btn { background: var(--cover-btn-bg, var(--accent)); color: var(--cover-btn-ink, var(--accent-ink)); }
+.themed .music {
+  background: var(--music-bg, var(--accent));
+  color: var(--music-ink, var(--accent-ink));
+  border: 1px solid var(--music-border, var(--gold));
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ================= VARIABEL PER TEMA ================= */
+
+/* --- Burgundy Vintage --- */
+body:has(.theme-burgundy) { background: #2e0a14; }
+.theme-burgundy {
+  --bg: #f3e8d6; --ink: #4a2a2a; --card: #fbf4e6;
+  --accent: #6d1a2c; --accent-ink: #f3e8d6;
+  --gold: #b8975a; --gold-soft: rgba(184, 151, 90, 0.55); --gold-light: #e2c88f;
+  --band: #6d1a2c; --band-ink: #f3e8d6;
+  --ov1: rgba(74, 15, 29, 0.55); --ov2: rgba(74, 15, 29, 0.88); --cover-bg: #4a0f1d;
+  --f-body: var(--f-cormorant); --f-head: var(--f-cormorant); --f-names: var(--f-pinyon);
+  --names-size: 3.4rem; --body-size: 1.12rem;
+  --paper: radial-gradient(rgba(120, 80, 40, 0.07) 1px, transparent 1px);
+  --band-img: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  --orn: "❦"; --p-glyph: "✦"; --p-color: #e2c88f;
+  --line: #cdb78f; --muted-ink: #8a6f4a;
+}
+
+/* --- Floral Blush --- */
+body:has(.theme-floral-blush) { background: #f1d9d6; }
+.theme-floral-blush {
+  --bg: #fdf3f1; --ink: #5a4146; --card: #ffffff;
+  --accent: #c06a7d; --accent-ink: #ffffff;
+  --gold: #d9a3ad; --gold-soft: rgba(217, 163, 173, 0.55); --gold-light: #fde3e8;
+  --band: #8ea88f; --band-ink: #ffffff; --band-accent: #fff7f3;
+  --ov1: rgba(90, 50, 60, 0.2); --ov2: rgba(90, 50, 60, 0.6); --cover-bg: #b98a92;
+  --f-body: var(--f-lora); --f-head: var(--f-cormorant); --f-names: var(--f-greatvibes);
+  --names-size: 3.7rem; --head-size: 1.35rem; --body-size: 1.02rem;
+  --frame-r: 224px 224px 0 0;
+  --orn: "❀"; --p-glyph: "❀"; --p-color: #f4b6c2;
+  --line: #efc8cf; --muted-ink: #9a7a80;
+  --reveal-t: translateY(30px);
+}
+
+/* --- Emerald Gold --- */
+body:has(.theme-emerald-gold) { background: #07140f; }
+.theme-emerald-gold {
+  --bg: #10312a; --ink: #efe6cf; --card: #17413a;
+  --accent: #d4af6a; --accent-ink: #10312a;
+  --gold: #d4af6a; --gold-soft: rgba(212, 175, 106, 0.5); --gold-light: #f0d9a0;
+  --band: #0a1f1a; --band-ink: #efe6cf;
+  --ov1: rgba(5, 25, 20, 0.5); --ov2: rgba(5, 25, 20, 0.9); --cover-bg: #0a1f1a; --cover-ink: #f4ecd6;
+  --f-body: var(--f-cormorant); --f-head: var(--f-cinzel); --f-names: var(--f-cinzel);
+  --names-size: 2.3rem; --names-case: uppercase; --head-size: 1.05rem; --head-ls: 5px; --body-size: 1.12rem;
+  --names-a: #d4af6a; --names-b: #fff3c4;
+  --paper: radial-gradient(rgba(212, 175, 106, 0.06) 1px, transparent 1px);
+  --orn: "✦"; --p-glyph: "✦"; --p-color: #f0d9a0;
+  --line: #2f6b5f; --input-bg: #0a1f1a; --input-ink: #efe6cf; --muted-ink: #cbbd97;
+}
+
+/* --- Midnight Stars --- */
+body:has(.theme-midnight-stars) { background: #04061a; }
+.theme-midnight-stars {
+  --bg: #0e1430; --ink: #e4e8f7; --card: #161d42;
+  --accent: #c7d0ff; --accent-ink: #0e1430;
+  --gold: #8f9cd8; --gold-soft: rgba(143, 156, 216, 0.45); --gold-light: #dfe5ff;
+  --band: #070b1f; --band-ink: #dfe5ff;
+  --ov1: rgba(7, 11, 31, 0.35); --ov2: rgba(7, 11, 31, 0.88); --cover-bg: #070b1f;
+  --f-body: var(--f-jost); --f-head: var(--f-jost); --f-names: var(--f-dancing);
+  --names-size: 3.5rem; --head-size: 1.05rem; --head-ls: 6px; --body-size: 1rem;
+  --names-a: #c7d0ff; --names-b: #ffffff;
+  --orn: "✧"; --p-glyph: "✦"; --p-color: #ffffff;
+  --line: #2c3772; --input-bg: #0a1030; --input-ink: #e4e8f7; --muted-ink: #9aa5d6;
+  --reveal-t: scale(0.94);
+}
+
+/* --- Minimal Putih --- */
+body:has(.theme-minimal-white) { background: #e9e7e2; }
+.theme-minimal-white {
+  --bg: #ffffff; --ink: #1f1f1f; --card: #f6f5f2;
+  --accent: #1f1f1f; --accent-ink: #ffffff;
+  --gold: #1f1f1f; --gold-soft: rgba(0, 0, 0, 0.25); --gold-light: #ffffff;
+  --frame-c: #ffffff; --frame-soft: rgba(255, 255, 255, 0.4);
+  --band: #f1efe9; --band-ink: #1f1f1f; --band-accent: #1f1f1f;
+  --ov1: rgba(0, 0, 0, 0.25); --ov2: rgba(0, 0, 0, 0.62); --cover-bg: #2b2b2b;
+  --f-body: var(--f-jost); --f-head: var(--f-jost); --f-names: var(--f-cormorant);
+  --names-size: 3rem; --head-size: 1rem; --head-ls: 7px; --body-size: 1rem;
+  --orn: "—"; --btn-r: 0; --line: #d6d3ca; --muted-ink: #777777;
+  --cover-btn-bg: #ffffff; --cover-btn-ink: #1f1f1f;
+  --music-bg: #ffffff; --music-ink: #1f1f1f; --music-border: #1f1f1f;
+  --reveal-t: translateY(18px);
+}
+
+/* --- Rustic Sage --- */
+body:has(.theme-rustic-sage) { background: #cfc7b0; }
+.theme-rustic-sage {
+  --bg: #f3efe4; --ink: #43402f; --card: #fbf8ef;
+  --accent: #6b7f5a; --accent-ink: #ffffff;
+  --gold: #a4885a; --gold-soft: rgba(164, 136, 90, 0.5); --gold-light: #efe2bd;
+  --band: #6b7f5a; --band-ink: #f7f3e6;
+  --ov1: rgba(40, 48, 30, 0.4); --ov2: rgba(40, 48, 30, 0.82); --cover-bg: #3d4a2e;
+  --f-body: var(--f-lora); --f-head: var(--f-dancing); --f-names: var(--f-dancing);
+  --names-size: 3.3rem; --head-size: 1.9rem; --head-case: none; --head-ls: 0; --body-size: 1.02rem;
+  --paper: repeating-linear-gradient(0deg, rgba(120, 100, 60, 0.045) 0 1px, transparent 1px 7px);
+  --paper-size: auto;
+  --orn: "❧"; --p-glyph: "❧"; --p-color: #b7c59b;
+  --line: #d5cba9; --muted-ink: #7d775f;
+}
+
+/* --- Rose Gold Hearts --- */
+body:has(.theme-rose-gold) { background: #e8cfca; }
+.theme-rose-gold {
+  --bg: #fbefec; --ink: #5b3d3d; --card: #fff7f4;
+  --accent: #b76e79; --accent-ink: #ffffff;
+  --gold: #c8908a; --gold-soft: rgba(200, 144, 138, 0.5); --gold-light: #f6d6cf;
+  --band: linear-gradient(135deg, #b76e79, #d89f94); --band-ink: #ffffff; --band-accent: #ffffff;
+  --ov1: rgba(90, 40, 45, 0.3); --ov2: rgba(90, 40, 45, 0.78); --cover-bg: #8a5a5f;
+  --f-body: var(--f-cormorant); --f-head: var(--f-cormorant); --f-names: var(--f-greatvibes);
+  --names-size: 3.7rem; --body-size: 1.12rem;
+  --names-a: #f6d6cf; --names-b: #ffffff;
+  --orn: "♥"; --p-glyph: "♥"; --p-color: #f2b8bf;
+  --line: #ecc9c4; --muted-ink: #9a7272;
 }

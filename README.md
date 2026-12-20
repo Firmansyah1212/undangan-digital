@@ -28,6 +28,21 @@
 6. Deploy: `git add . && git commit -m "dashboard" && git push`. Di Vercel tambahkan
    environment variable **`ADMIN_EMAILS`** (3 lainnya sudah ada), lalu Redeploy.
 
+## Tema dan animasi
+
+8 tema: Classic Coklat, Burgundy Vintage, Floral Blush, Emerald Gold, Midnight Stars,
+Minimal Putih, Rustic Sage, Rose Gold Hearts. Tema dipilih per undangan di dashboard
+(dropdown **Tema desain**) dan tampil di katalog `/desain`.
+
+Animasi (otomatis mengikuti pengaturan "kurangi gerakan" di perangkat tamu):
+muncul halus saat di-scroll, foto sampul zoom pelan, nama berkilau, ornamen berdenyut,
+partikel (kelopak/daun jatuh, hati naik, bintang berkelip), dan tombol **Buka Undangan**
+yang memutar musik.
+
+**Menambah tema baru:** (1) tambah objek di `lib/themes.js`, (2) salin satu blok `.theme-<id>`
+di `app/themes.css` lalu ubah warna, font, dan bentuk partikelnya. Tidak perlu mengubah kode lain.
+Font tema dimuat dari Google Fonts lewat `app/layout.js`.
+
 ## Alur kerja per klien
 
 1. `/admin` > **Undangan baru** > isi data > simpan.

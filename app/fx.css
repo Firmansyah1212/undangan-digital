@@ -1,0 +1,101 @@
+/* ===== Animasi undangan (berlaku untuk semua tema) ===== */
+
+@keyframes fx-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fx-zoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.12); }
+}
+@keyframes fx-shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+@keyframes fx-pulse {
+  0%, 100% { transform: scale(1); opacity: .75; }
+  50%      { transform: scale(1.25); opacity: 1; }
+}
+@keyframes fx-frame {
+  from { clip-path: inset(0 100% 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes fx-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* cover: foto zoom pelan, teks muncul bertahap */
+.cover > .cover-bg { animation: fx-zoom 20s ease-in-out infinite alternate; }
+.cover > :not(.cover-bg) { animation: fx-up 1s ease both; }
+.cover > :nth-child(3) { animation-delay: .15s; }
+.cover > :nth-child(4) { animation-delay: .35s; }
+.cover > :nth-child(5) { animation-delay: .55s; }
+.cover > :nth-child(6) { animation-delay: .75s; }
+.cover > :nth-child(7) { animation-delay: .95s; }
+
+/* muncul saat di-scroll (kelas ditambahkan oleh Reveal.js) */
+.wrap .reveal {
+  opacity: 0;
+  transform: var(--reveal-t, translateY(26px));
+  transition: opacity .8s ease, transform .8s ease;
+}
+.wrap .reveal.is-in { opacity: 1; transform: none; }
+
+/* tombol musik berputar saat lagu diputar */
+.music.playing { animation: fx-spin 6s linear infinite; }
+
+/* ===== Partikel (kelopak, hati, bintang, dll) ===== */
+.fx-particles {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+.fx-particles i {
+  position: absolute;
+  left: var(--x);
+  font-style: normal;
+  font-size: var(--s);
+  line-height: 1;
+  color: var(--p-color, #fff);
+  opacity: 0;
+}
+.fx-particles i::before { content: var(--p-glyph, "✦"); }
+
+.fx-fall i    { top: -8%;    animation: fx-fall var(--t) linear var(--d) infinite; }
+.fx-rise i    { bottom: -8%; animation: fx-rise var(--t) ease-in var(--d) infinite; }
+.fx-twinkle i { top: var(--y); animation: fx-twinkle var(--t) ease-in-out var(--d) infinite; }
+
+@keyframes fx-fall {
+  0%   { transform: translate3d(0, 0, 0) rotate(0); opacity: 0; }
+  10%  { opacity: .9; }
+  90%  { opacity: .9; }
+  100% { transform: translate3d(var(--w), 112vh, 0) rotate(360deg); opacity: 0; }
+}
+@keyframes fx-rise {
+  0%   { transform: translate3d(0, 0, 0) scale(.7); opacity: 0; }
+  15%  { opacity: .85; }
+  85%  { opacity: .85; }
+  100% { transform: translate3d(var(--w), -112vh, 0) scale(1.1); opacity: 0; }
+}
+@keyframes fx-twinkle {
+  0%, 100% { opacity: .08; transform: scale(.6); }
+  50%      { opacity: 1;   transform: scale(1.25); }
+}
+
+/* hormati pengaturan "kurangi gerakan" di perangkat tamu */
+@media (prefers-reduced-motion: reduce) {
+  .fx-particles { display: none; }
+  .cover > *,
+  .themed h2::after,
+  .themed .cover::after,
+  .themed.shimmer .cover h1,
+  .music.playing { animation: none !important; }
+  .wrap .reveal { opacity: 1; transform: none; transition: none; }
+}
