@@ -8,6 +8,9 @@ import { THEMES } from "@/lib/themes";
 
 function saveError(error, fallback) {
   if (error.code === "23505") return "Slug sudah dipakai, pilih yang lain.";
+  if (/parents|quote_text/.test(String(error.message))) {
+    return "Kolom orang tua/kutipan belum ada di database. Jalankan supabase/add_family.sql di Supabase SQL Editor.";
+  }
   if (String(error.message).includes("is_demo")) {
     return "Kolom demo belum ada di database. Jalankan supabase/add_demo.sql di Supabase SQL Editor.";
   }
@@ -84,6 +87,9 @@ function parseInvitation(fd) {
       opening_text: str(fd, "opening_text", 600) || null,
       is_published: fd.get("is_published") === "on",
       is_demo: fd.get("is_demo") === "on",
+      groom_parents: str(fd, "groom_parents", 160) || null,
+      bride_parents: str(fd, "bride_parents", 160) || null,
+      quote_text: str(fd, "quote_text", 900) || null,
     },
   };
 }

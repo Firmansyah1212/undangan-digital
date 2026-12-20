@@ -94,6 +94,22 @@ export default function InvitationForm({ action, inv, error, submitLabel = "Simp
         <input className="ad-input" name="maps_embed_url" defaultValue={v.maps_embed_url ?? ""} placeholder="https://www.google.com/maps/embed?pb=..." />
         <small>Google Maps &gt; Bagikan &gt; Sematkan peta &gt; salin isi <code>src=&quot;...&quot;</code> dari kode iframe.</small>
       </label>
+      <div className="ad-grid-2">
+        <label>
+          Orang tua mempelai pria
+          <input className="ad-input" name="groom_parents" defaultValue={v.groom_parents ?? ""} maxLength={160} placeholder="Bapak Ahmad & Ibu Siti" />
+          <small>Tampil sebagai &quot;Putra dari ...&quot;. Kosongkan kedua kolom orang tua kalau tidak ingin menampilkan.</small>
+        </label>
+        <label>
+          Orang tua mempelai wanita
+          <input className="ad-input" name="bride_parents" defaultValue={v.bride_parents ?? ""} maxLength={160} placeholder="Bapak Hasan & Ibu Rina" />
+          <small>Tampil sebagai &quot;Putri dari ...&quot;.</small>
+        </label>
+      </div>
+      <label>
+        Kutipan romantis (bahasa Inggris)
+        <textarea className="ad-input" name="quote_text" rows={5} defaultValue={v.quote_text ?? ""} maxLength={900} placeholder="Kosongkan untuk memakai kutipan soulmate bawaan. Satu baris = satu paragraf." />
+      </label>
       <label>
         Kata pembuka
         <textarea className="ad-input" name="opening_text" rows={3} defaultValue={v.opening_text ?? ""} maxLength={600} />

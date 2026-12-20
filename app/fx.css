@@ -160,3 +160,14 @@
   .music.playing { animation: none !important; }
   .wrap .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---- kutipan & orang tua (semua tema) ---- */
+.quote { text-align: center; }
+.quote p { font-style: italic; line-height: 1.85; margin: 0 0 14px; }
+.quote p:first-child { font-size: 1.15em; }
+.quote p:last-child { margin-bottom: 0; }
+.couple { text-align: center; }
+.couple .person h3 { font-size: 1.5rem; margin: 0 0 6px; font-weight: 600; }
+.couple .person p { margin: 0; line-height: 1.7; opacity: 0.9; }
+.couple .person strong { font-weight: 600; }
+.couple-amp { font-size: 2rem; margin: 14px 0; font-style: italic; opacity: 0.8; }

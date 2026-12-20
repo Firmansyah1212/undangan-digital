@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { supabasePublic } from "@/lib/supabase";
+import { DEFAULT_QUOTE } from "@/lib/site";
 import { getTheme, isPremiumTheme, resolveTheme } from "@/lib/themes";
 import Countdown from "./Countdown";
 import MusicPlayer from "./MusicPlayer";
@@ -72,6 +73,9 @@ export default async function InvitationPage({ params, searchParams }) {
     .filter(Boolean)
     .join(" ");
 
+  const quoteLines = inv.quote_text
+    ? inv.quote_text.split(/\n+/).map((l) => l.trim()).filter(Boolean)
+    : DEFAULT_QUOTE;
   const guestName = typeof sp?.to === "string" ? sp.to.slice(0, 80) : "";
   const dateLabel = new Intl.DateTimeFormat("id-ID", {
     dateStyle: "full",
@@ -118,6 +122,27 @@ export default async function InvitationPage({ params, searchParams }) {
       {inv.opening_text && (
         <section>
           <p>{inv.opening_text}</p>
+        </section>
+      )}
+
+      <section className="quote">
+        {quoteLines.map((line, i) => (
+          <p key={i}>{line}</p>
+        ))}
+      </section>
+
+      {(inv.groom_parents || inv.bride_parents) && (
+        <section className="couple">
+          <h2>Mempelai</h2>
+          <div className="person">
+            <h3>{inv.groom_name}</h3>
+            {inv.groom_parents && <p>Putra dari<br /><strong>{inv.groom_parents}</strong></p>}
+          </div>
+          <div className="couple-amp" aria-hidden="true">&amp;</div>
+          <div className="person">
+            <h3>{inv.bride_name}</h3>
+            {inv.bride_parents && <p>Putri dari<br /><strong>{inv.bride_parents}</strong></p>}
+          </div>
         </section>
       )}
 
