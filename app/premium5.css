@@ -1,0 +1,170 @@
+/* ===== ROYAL LUXURY =====
+   Tema premium: champagne gold, ivory, kertas bertekstur, ornamen floral emas.
+   Hanya tampilan (CSS + markup presentasional); data & fungsi tidak diubah.
+   Diimpor SETELAH premium4.css. */
+
+@keyframes lx-fade   { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes lx-photo  { from { opacity: 0; clip-path: inset(100% 0 0 0); transform: scale(1.04); } to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; } }
+@keyframes lx-frame  { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes lx-foil   { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+@keyframes lx-glint  { 0%, 70% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
+@keyframes lx-corner { from { opacity: 0; transform: scale(.9); } to { opacity: .95; transform: none; } }
+
+body:has(.theme-royal-luxury) { background: #ece1cd; }
+.theme-royal-luxury {
+  --ivory: #faf6ee; --cream: #f3ead9; --beige: #e6d6bb; --gold: #c8a96a; --gold-lo: #a07f3c; --gold-hi: #ecd9a4; --ink: #4a3f31; --ink-soft: #7a6c58;
+  --foil-text: linear-gradient(100deg, #7d5f24 0%, #b8923f 30%, #d9bd78 50%, #a98234 72%, #7d5f24 100%);
+  --foil: linear-gradient(100deg, #a07f3c 0%, #ecd9a4 28%, #c8a96a 52%, #f4e6b8 74%, #a07f3c 100%);
+  --serif: var(--f-cormorant), "Cormorant Garamond", Georgia, serif; --script: var(--f-pinyon), "Pinyon Script", cursive; --sans: var(--f-jost), "Jost", system-ui, sans-serif;
+  --p-glyph: "✦"; --p-color: #d9c088;
+  color: var(--ink); font-family: var(--sans); font-weight: 300; font-size: .98rem; line-height: 1.8;
+  background-color: var(--ivory);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .25  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(70% 28% at 50% 0%, rgba(255,255,255,.9), transparent 70%), radial-gradient(60% 24% at 100% 40%, rgba(230,214,187,.55), transparent 70%), radial-gradient(60% 24% at 0% 78%, rgba(230,214,187,.5), transparent 70%), linear-gradient(180deg, #fbf8f1, #f3ead9);
+  box-shadow: 0 0 60px rgba(90,70,30,.22);
+}
+
+/* ---------- COVER ---------- */
+.theme-royal-luxury .cover { color: var(--ink); justify-content: flex-start; align-items: center; padding: 74px 28px 96px; min-height: 100vh; background: transparent; }
+.theme-royal-luxury .cover::before {
+  content: ""; position: absolute; inset: 14px; z-index: 1; pointer-events: none; border: 1px solid var(--gold); outline: 1px solid rgba(200,169,106,.35); outline-offset: -7px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cg transform='' fill='none' stroke='%23c8a96a' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M4 4 C30 6 52 20 62 44 C70 62 88 78 112 84'/%3E%3Cpath d='M22 6 C28 28 44 40 60 46'/%3E%3Cpath d='M4 24 C16 34 24 50 22 74'/%3E%3Cg fill='%23c8a96a' fill-opacity='.2'%3E%3Cpath d='M34 14 q10 -10 22 -6 q-6 12 -22 6z'/%3E%3Cpath d='M44 34 q12 -4 20 6 q-12 8 -20 -6z'/%3E%3Cpath d='M66 54 q4 -12 16 -12 q0 12 -16 12z'/%3E%3Cpath d='M84 70 q10 -8 20 -2 q-8 10 -20 2z'/%3E%3Cpath d='M14 44 q-8 6 -4 18 q10 -6 4 -18z'/%3E%3Cpath d='M96 80 q4 12 16 12 q0 -12 -16 -12z'/%3E%3C/g%3E%3Cg fill='%23c8a96a' fill-opacity='.14'%3E%3Ccircle cx='62' cy='44' r='4'/%3E%3Ccircle cx='62' cy='35' r='4.5'/%3E%3Ccircle cx='71' cy='41' r='4.5'/%3E%3Ccircle cx='68' cy='51' r='4.5'/%3E%3Ccircle cx='56' cy='50' r='4.5'/%3E%3Ccircle cx='54' cy='40' r='4.5'/%3E%3Ccircle cx='112' cy='84' r='3'/%3E%3Ccircle cx='112' cy='78' r='3.4'/%3E%3Ccircle cx='118' cy='83' r='3.4'/%3E%3Ccircle cx='115' cy='90' r='3.4'/%3E%3Ccircle cx='108' cy='89' r='3.4'/%3E%3Ccircle cx='107' cy='80' r='3.4'/%3E%3C/g%3E%3Ccircle cx='62' cy='44' r='1.6' fill='%23c8a96a'/%3E%3Ccircle cx='112' cy='84' r='1.2' fill='%23c8a96a'/%3E%3Ccircle cx='128' cy='90' r='1' fill='%23c8a96a'/%3E%3Ccircle cx='26' cy='88' r='1' fill='%23c8a96a'/%3E%3C/g%3E%3C/svg%3E") left top / 104px auto no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cg transform='translate(140 0) scale(-1 1)' fill='none' stroke='%23c8a96a' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M4 4 C30 6 52 20 62 44 C70 62 88 78 112 84'/%3E%3Cpath d='M22 6 C28 28 44 40 60 46'/%3E%3Cpath d='M4 24 C16 34 24 50 22 74'/%3E%3Cg fill='%23c8a96a' fill-opacity='.2'%3E%3Cpath d='M34 14 q10 -10 22 -6 q-6 12 -22 6z'/%3E%3Cpath d='M44 34 q12 -4 20 6 q-12 8 -20 -6z'/%3E%3Cpath d='M66 54 q4 -12 16 -12 q0 12 -16 12z'/%3E%3Cpath d='M84 70 q10 -8 20 -2 q-8 10 -20 2z'/%3E%3Cpath d='M14 44 q-8 6 -4 18 q10 -6 4 -18z'/%3E%3Cpath d='M96 80 q4 12 16 12 q0 -12 -16 -12z'/%3E%3C/g%3E%3Cg fill='%23c8a96a' fill-opacity='.14'%3E%3Ccircle cx='62' cy='44' r='4'/%3E%3Ccircle cx='62' cy='35' r='4.5'/%3E%3Ccircle cx='71' cy='41' r='4.5'/%3E%3Ccircle cx='68' cy='51' r='4.5'/%3E%3Ccircle cx='56' cy='50' r='4.5'/%3E%3Ccircle cx='54' cy='40' r='4.5'/%3E%3Ccircle cx='112' cy='84' r='3'/%3E%3Ccircle cx='112' cy='78' r='3.4'/%3E%3Ccircle cx='118' cy='83' r='3.4'/%3E%3Ccircle cx='115' cy='90' r='3.4'/%3E%3Ccircle cx='108' cy='89' r='3.4'/%3E%3Ccircle cx='107' cy='80' r='3.4'/%3E%3C/g%3E%3Ccircle cx='62' cy='44' r='1.6' fill='%23c8a96a'/%3E%3Ccircle cx='112' cy='84' r='1.2' fill='%23c8a96a'/%3E%3Ccircle cx='128' cy='90' r='1' fill='%23c8a96a'/%3E%3Ccircle cx='26' cy='88' r='1' fill='%23c8a96a'/%3E%3C/g%3E%3C/svg%3E") right top / 104px auto no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cg transform='translate(0 140) scale(1 -1)' fill='none' stroke='%23c8a96a' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M4 4 C30 6 52 20 62 44 C70 62 88 78 112 84'/%3E%3Cpath d='M22 6 C28 28 44 40 60 46'/%3E%3Cpath d='M4 24 C16 34 24 50 22 74'/%3E%3Cg fill='%23c8a96a' fill-opacity='.2'%3E%3Cpath d='M34 14 q10 -10 22 -6 q-6 12 -22 6z'/%3E%3Cpath d='M44 34 q12 -4 20 6 q-12 8 -20 -6z'/%3E%3Cpath d='M66 54 q4 -12 16 -12 q0 12 -16 12z'/%3E%3Cpath d='M84 70 q10 -8 20 -2 q-8 10 -20 2z'/%3E%3Cpath d='M14 44 q-8 6 -4 18 q10 -6 4 -18z'/%3E%3Cpath d='M96 80 q4 12 16 12 q0 -12 -16 -12z'/%3E%3C/g%3E%3Cg fill='%23c8a96a' fill-opacity='.14'%3E%3Ccircle cx='62' cy='44' r='4'/%3E%3Ccircle cx='62' cy='35' r='4.5'/%3E%3Ccircle cx='71' cy='41' r='4.5'/%3E%3Ccircle cx='68' cy='51' r='4.5'/%3E%3Ccircle cx='56' cy='50' r='4.5'/%3E%3Ccircle cx='54' cy='40' r='4.5'/%3E%3Ccircle cx='112' cy='84' r='3'/%3E%3Ccircle cx='112' cy='78' r='3.4'/%3E%3Ccircle cx='118' cy='83' r='3.4'/%3E%3Ccircle cx='115' cy='90' r='3.4'/%3E%3Ccircle cx='108' cy='89' r='3.4'/%3E%3Ccircle cx='107' cy='80' r='3.4'/%3E%3C/g%3E%3Ccircle cx='62' cy='44' r='1.6' fill='%23c8a96a'/%3E%3Ccircle cx='112' cy='84' r='1.2' fill='%23c8a96a'/%3E%3Ccircle cx='128' cy='90' r='1' fill='%23c8a96a'/%3E%3Ccircle cx='26' cy='88' r='1' fill='%23c8a96a'/%3E%3C/g%3E%3C/svg%3E") left bottom / 104px auto no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cg transform='translate(140 140) scale(-1 -1)' fill='none' stroke='%23c8a96a' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M4 4 C30 6 52 20 62 44 C70 62 88 78 112 84'/%3E%3Cpath d='M22 6 C28 28 44 40 60 46'/%3E%3Cpath d='M4 24 C16 34 24 50 22 74'/%3E%3Cg fill='%23c8a96a' fill-opacity='.2'%3E%3Cpath d='M34 14 q10 -10 22 -6 q-6 12 -22 6z'/%3E%3Cpath d='M44 34 q12 -4 20 6 q-12 8 -20 -6z'/%3E%3Cpath d='M66 54 q4 -12 16 -12 q0 12 -16 12z'/%3E%3Cpath d='M84 70 q10 -8 20 -2 q-8 10 -20 2z'/%3E%3Cpath d='M14 44 q-8 6 -4 18 q10 -6 4 -18z'/%3E%3Cpath d='M96 80 q4 12 16 12 q0 -12 -16 -12z'/%3E%3C/g%3E%3Cg fill='%23c8a96a' fill-opacity='.14'%3E%3Ccircle cx='62' cy='44' r='4'/%3E%3Ccircle cx='62' cy='35' r='4.5'/%3E%3Ccircle cx='71' cy='41' r='4.5'/%3E%3Ccircle cx='68' cy='51' r='4.5'/%3E%3Ccircle cx='56' cy='50' r='4.5'/%3E%3Ccircle cx='54' cy='40' r='4.5'/%3E%3Ccircle cx='112' cy='84' r='3'/%3E%3Ccircle cx='112' cy='78' r='3.4'/%3E%3Ccircle cx='118' cy='83' r='3.4'/%3E%3Ccircle cx='115' cy='90' r='3.4'/%3E%3Ccircle cx='108' cy='89' r='3.4'/%3E%3Ccircle cx='107' cy='80' r='3.4'/%3E%3C/g%3E%3Ccircle cx='62' cy='44' r='1.6' fill='%23c8a96a'/%3E%3Ccircle cx='112' cy='84' r='1.2' fill='%23c8a96a'/%3E%3Ccircle cx='128' cy='90' r='1' fill='%23c8a96a'/%3E%3Ccircle cx='26' cy='88' r='1' fill='%23c8a96a'/%3E%3C/g%3E%3C/svg%3E") right bottom / 104px auto no-repeat;
+  animation: lx-frame 1.8s var(--ease) .1s both;
+}
+.theme-royal-luxury .cover::after { content: none; }
+.theme-royal-luxury .kicker { order: 1; z-index: 2; font-family: var(--sans); font-weight: 300; font-size: .68rem; letter-spacing: 7px; text-transform: uppercase; color: var(--gold-lo); animation: lx-fade 1.6s var(--ease) .3s both; }
+.theme-royal-luxury .cover > .cover-bg {
+  order: 2; z-index: 2; position: relative; inset: auto; width: 252px; height: 340px; margin: 22px auto 28px;
+  border-radius: 126px 126px 0 0; border: 1px solid var(--gold);
+  box-shadow: 0 0 0 7px var(--ivory), 0 0 0 8px var(--gold), 0 0 0 14px rgba(250,246,238,.55), 0 26px 46px rgba(90,70,30,.28);
+  animation: lx-photo 2s var(--ease) .5s both;
+}
+.theme-royal-luxury .cover > .cover-bg::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255,248,225,.45) 50%, transparent 60%); background-size: 260% 100%; animation: lx-glint 8s ease-in-out 2.6s infinite;
+}
+.theme-royal-luxury .cover h1 {
+  order: 3; z-index: 2; font-family: var(--script); font-weight: 400; font-size: 3.5rem; line-height: 1.12; margin: 4px 0; letter-spacing: 0;
+  background: var(--foil-text); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  animation: lx-fade 1.8s var(--ease) 1s both, lx-foil 9s linear 2.8s infinite; filter: drop-shadow(0 1px 0 rgba(255,255,255,.6));
+}
+.theme-royal-luxury .cover h1 .amp { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.6rem; line-height: 1.2; }
+.theme-royal-luxury .date { order: 4; z-index: 2; display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-weight: 500; font-size: .98rem; letter-spacing: 3px; text-transform: uppercase; color: var(--ink); animation: lx-fade 1.6s var(--ease) 1.4s both; }
+.theme-royal-luxury .date::before, .theme-royal-luxury .date::after { content: ""; flex: 0 0 22px; height: 1px; background: var(--gold); }
+.theme-royal-luxury .tamu { order: 5; z-index: 2; background: rgba(255,253,248,.6); border: 1px solid rgba(200,169,106,.6); border-radius: 2px; color: var(--ink); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 10px 28px rgba(90,70,30,.1); animation: lx-fade 1.6s var(--ease) 1.7s both; }
+.theme-royal-luxury .tamu strong { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; }
+.theme-royal-luxury .open-btn { order: 6; z-index: 2; animation: lx-fade 1.6s var(--ease) 2s both; }
+
+/* ---------- SECTION UMUM ---------- */
+.theme-royal-luxury section:not(.cover) { padding: 68px 30px 58px; text-align: center; }
+.theme-royal-luxury .reveal { --reveal-t: translateY(22px); transition: opacity 1.3s var(--ease), transform 1.5s var(--ease); }
+.theme-royal-luxury h2 {
+  font-family: var(--serif); font-weight: 500; font-size: 1.55rem; letter-spacing: 6px; text-transform: uppercase; margin: 0 0 22px; line-height: 1.4;
+  background: var(--foil-text); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+}
+.theme-royal-luxury h2::before { content: ""; display: block; width: 168px; height: 22px; margin: 0 auto 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24'%3E%3Cg fill='none' stroke='%23c8a96a' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M100 4 L107 12 L100 20 L93 12Z' fill='%23c8a96a' fill-opacity='.25'/%3E%3Cpath d='M8 12 H84'/%3E%3Cpath d='M116 12 H192'/%3E%3Cpath d='M84 12 C78 3 68 3 64 11 C68 8 73 9 75 12'/%3E%3Cpath d='M116 12 C122 3 132 3 136 11 C132 8 127 9 125 12'/%3E%3Cpath d='M64 11 C60 16 54 16 50 12'/%3E%3Cpath d='M136 11 C140 16 146 16 150 12'/%3E%3C/g%3E%3Ccircle cx='100' cy='12' r='1.5' fill='%23c8a96a'/%3E%3Ccircle cx='8' cy='12' r='1.5' fill='%23c8a96a'/%3E%3Ccircle cx='192' cy='12' r='1.5' fill='%23c8a96a'/%3E%3C/svg%3E") center / contain no-repeat; -webkit-text-fill-color: initial; }
+.theme-royal-luxury .opening .id { font-weight: 300; font-size: .95rem; line-height: 2; letter-spacing: .3px; }
+.theme-royal-luxury .opening .ar { color: var(--ink); }
+.theme-royal-luxury .opening .ref { font-family: var(--serif); color: var(--gold-lo); letter-spacing: 3px; }
+.theme-royal-luxury .quote { position: relative; padding-top: 80px; }
+.theme-royal-luxury .quote::before { content: "“"; position: absolute; top: 22px; left: 50%; transform: translateX(-50%); font-family: var(--serif); font-size: 6rem; line-height: 1; color: rgba(200,169,106,.5); }
+.theme-royal-luxury .quote p { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.2rem; line-height: 1.9; color: var(--ink); }
+.theme-royal-luxury .quote p:first-child { font-size: 1.45rem; }
+
+/* ---------- PROFIL MEMPELAI (editorial) ---------- */
+.theme-royal-luxury .couple { text-align: left; }
+.theme-royal-luxury .couple h2 { text-align: center; }
+.theme-royal-luxury .couple .person { position: relative; padding: 30px 6px 26px; }
+.theme-royal-luxury .couple .person:nth-of-type(2) { text-align: right; }
+.theme-royal-luxury .couple .person::before {
+  content: attr(data-i); position: absolute; top: -6px; right: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 9.5rem; line-height: .9; color: rgba(200,169,106,.2); pointer-events: none;
+}
+.theme-royal-luxury .couple .person:nth-of-type(2)::before { right: auto; left: 0; }
+.theme-royal-luxury .couple .person h3 { position: relative; font-family: var(--script); font-weight: 400; font-size: 2.9rem; line-height: 1.15; margin: 0 0 8px; background: var(--foil-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.theme-royal-luxury .couple .person p { position: relative; margin: 0; font-size: .78rem; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-soft); line-height: 1.9; }
+.theme-royal-luxury .couple .person strong { display: block; margin-top: 4px; font-family: var(--serif); font-weight: 600; font-size: 1.2rem; letter-spacing: .5px; text-transform: none; color: var(--ink); }
+.theme-royal-luxury .couple-amp { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 2px 0; font-family: var(--serif); font-style: italic; font-size: 2rem; color: var(--gold); }
+.theme-royal-luxury .couple-amp::before, .theme-royal-luxury .couple-amp::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.theme-royal-luxury .couple-amp::after { transform: scaleX(-1); }
+
+/* ---------- DETAIL ACARA (kartu) ---------- */
+.theme-royal-luxury .event-card {
+  display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: center; padding: 34px 6px; margin: 4px 0 6px;
+  background: rgba(255,253,247,.66); border: 1px solid var(--gold); outline: 1px solid rgba(200,169,106,.4); outline-offset: -8px;
+  box-shadow: 0 18px 40px rgba(90,70,30,.14), inset 0 0 40px rgba(236,217,164,.18);
+}
+.theme-royal-luxury .event-card > div { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; }
+.theme-royal-luxury .event-card > div + div { border-left: 1px solid rgba(200,169,106,.5); }
+.theme-royal-luxury .event-card small { font-size: .6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-lo); }
+.theme-royal-luxury .event-card b { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; text-transform: capitalize; color: var(--ink); line-height: 1.2; }
+.theme-royal-luxury .event-card .big { font-size: 4.4rem; font-weight: 400; line-height: .95; background: var(--foil-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.theme-royal-luxury .event-venue { margin: 18px 0 0; font-family: var(--serif); font-size: 1.25rem; color: var(--ink); }
+
+/* ---------- COUNTDOWN ---------- */
+.theme-royal-luxury section.band { background: linear-gradient(180deg, rgba(230,214,187,.55), rgba(243,234,217,.2)); border-block: 1px solid rgba(200,169,106,.45); }
+.theme-royal-luxury .countdown { display: flex; justify-content: center; gap: 0; }
+.theme-royal-luxury .countdown div { min-width: 0; flex: 1; max-width: 78px; padding: 4px 6px; background: none; border: 0; border-radius: 0; box-shadow: none; font-size: .58rem; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-soft); }
+.theme-royal-luxury .countdown div + div { border-left: 1px solid rgba(200,169,106,.5); }
+.theme-royal-luxury .countdown b { display: block; margin-bottom: 4px; font-family: var(--serif); font-weight: 500; font-size: 2.5rem; line-height: 1.1; letter-spacing: 0; text-transform: none; background: var(--foil-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+
+/* ---------- TIMELINE ---------- */
+.theme-royal-luxury .timeline ol { list-style: none; margin: 8px auto 0; padding: 0 0 0 30px; max-width: 320px; position: relative; text-align: left; }
+.theme-royal-luxury .timeline ol::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(180deg, transparent, var(--gold) 12%, var(--gold) 88%, transparent); }
+.theme-royal-luxury .timeline li { position: relative; padding: 0 0 26px; }
+.theme-royal-luxury .timeline li:last-child { padding-bottom: 0; }
+.theme-royal-luxury .timeline li::before { content: ""; position: absolute; left: -30px; top: 7px; width: 13px; height: 13px; border-radius: 50%; background: var(--ivory); border: 1px solid var(--gold); box-shadow: 0 0 0 3px rgba(200,169,106,.18); }
+.theme-royal-luxury .timeline li::after { content: ""; position: absolute; left: -26px; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.theme-royal-luxury .timeline li span { display: block; font-size: .64rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-lo); }
+.theme-royal-luxury .timeline li p { margin: 2px 0 0; font-family: var(--serif); font-size: 1.22rem; line-height: 1.4; color: var(--ink); }
+
+/* ---------- LOKASI ---------- */
+.theme-royal-luxury iframe { width: 100%; border: 1px solid var(--gold); padding: 6px; background: var(--ivory); border-radius: 2px; filter: sepia(.18) saturate(.9); box-shadow: 0 14px 30px rgba(90,70,30,.14); }
+
+/* ---------- GALERI (kolase artistik) ---------- */
+.theme-royal-luxury .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.theme-royal-luxury .gallery button { padding: 6px; background: var(--ivory); border: 1px solid rgba(200,169,106,.7); box-shadow: 0 12px 26px rgba(90,70,30,.16); cursor: pointer; transition: transform .8s var(--ease), box-shadow .8s var(--ease); }
+.theme-royal-luxury .gallery button img { width: 100%; height: 210px; object-fit: cover; display: block; }
+.theme-royal-luxury .gallery button:nth-child(3n+1) { grid-column: 1 / -1; }
+.theme-royal-luxury .gallery button:nth-child(3n+1) img { height: 240px; }
+.theme-royal-luxury .gallery button:nth-child(3n+2) { border-radius: 90px 90px 2px 2px; }
+.theme-royal-luxury .gallery button:nth-child(3n+2) img { height: 250px; border-radius: 84px 84px 0 0; }
+.theme-royal-luxury .gallery button:nth-child(3n+3) { margin-top: 26px; border-radius: 2px 2px 90px 90px; }
+.theme-royal-luxury .gallery button:nth-child(3n+3) img { height: 250px; border-radius: 0 0 84px 84px; }
+.theme-royal-luxury .gallery button:hover { transform: translateY(-4px); box-shadow: 0 20px 36px rgba(90,70,30,.22); }
+
+/* ---------- RSVP & UCAPAN ---------- */
+.theme-royal-luxury input, .theme-royal-luxury select, .theme-royal-luxury textarea { width: 100%; background: rgba(255,253,248,.7); color: var(--ink); border: 0; border-bottom: 1px solid var(--gold); border-radius: 0; padding: 13px 8px; font-family: var(--sans); font-weight: 300; font-size: 1rem; transition: border-color .5s, box-shadow .5s; }
+.theme-royal-luxury input:focus, .theme-royal-luxury select:focus, .theme-royal-luxury textarea:focus { outline: none; border-bottom-color: var(--gold-lo); box-shadow: 0 1px 0 var(--gold-lo); }
+.theme-royal-luxury form { display: grid; gap: 14px; text-align: left; padding: 24px 20px; background: rgba(255,253,248,.62); border: 1px solid rgba(200,169,106,.55); outline: 1px solid rgba(200,169,106,.3); outline-offset: -7px; box-shadow: 0 16px 36px rgba(90,70,30,.12); }
+.theme-royal-luxury .wishes { gap: 0; margin-top: 30px; }
+.theme-royal-luxury .wish { background: none; border: 0; border-left: 1px solid var(--gold); border-radius: 0; padding: 4px 0 18px 18px; margin-left: 6px; position: relative; text-align: left; }
+.theme-royal-luxury .wish::before { content: ""; position: absolute; left: -4px; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.theme-royal-luxury .wish strong { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.2rem; }
+.theme-royal-luxury .wish small { color: var(--gold-lo); letter-spacing: 1px; font-size: .7rem; text-transform: uppercase; }
+.theme-royal-luxury .wish p { font-weight: 300; line-height: 1.8; color: var(--ink); }
+
+/* ---------- TOMBOL ---------- */
+.theme-royal-luxury .btn { background: var(--foil); background-size: 200% 100%; color: #3d2f17; border: 0; border-radius: 2px; font-family: var(--sans); font-weight: 400; font-size: .74rem; letter-spacing: 4px; text-transform: uppercase; padding: 14px 30px; box-shadow: 0 10px 24px rgba(160,127,60,.35), inset 0 0 0 1px rgba(255,255,255,.35); cursor: pointer; transition: transform .6s var(--ease), box-shadow .6s var(--ease), background-position 1.2s var(--ease); }
+.theme-royal-luxury .btn:hover { transform: translateY(-2px); background-position: 100% 50%; box-shadow: 0 16px 30px rgba(160,127,60,.42), inset 0 0 0 1px rgba(255,255,255,.4); }
+.theme-royal-luxury .music { background: var(--ivory); color: var(--gold-lo); border: 1px solid var(--gold); box-shadow: 0 8px 20px rgba(90,70,30,.25); }
+
+/* ---------- FOOTER ---------- */
+.theme-royal-luxury .lux-foot { text-align: center; padding: 70px 28px 130px; }
+.theme-royal-luxury .lux-foot::before { content: ""; display: block; width: 190px; height: 24px; margin: 0 auto 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24'%3E%3Cg fill='none' stroke='%23c8a96a' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M100 4 L107 12 L100 20 L93 12Z' fill='%23c8a96a' fill-opacity='.25'/%3E%3Cpath d='M8 12 H84'/%3E%3Cpath d='M116 12 H192'/%3E%3Cpath d='M84 12 C78 3 68 3 64 11 C68 8 73 9 75 12'/%3E%3Cpath d='M116 12 C122 3 132 3 136 11 C132 8 127 9 125 12'/%3E%3Cpath d='M64 11 C60 16 54 16 50 12'/%3E%3Cpath d='M136 11 C140 16 146 16 150 12'/%3E%3C/g%3E%3Ccircle cx='100' cy='12' r='1.5' fill='%23c8a96a'/%3E%3Ccircle cx='8' cy='12' r='1.5' fill='%23c8a96a'/%3E%3Ccircle cx='192' cy='12' r='1.5' fill='%23c8a96a'/%3E%3C/svg%3E") center / contain no-repeat; }
+.theme-royal-luxury .lux-foot::after { content: ""; display: block; width: 190px; height: 24px; margin: 18px auto 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24'%3E%3Cg fill='none' stroke='%23c8a96a' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M100 4 L107 12 L100 20 L93 12Z' fill='%23c8a96a' fill-opacity='.25'/%3E%3Cpath d='M8 12 H84'/%3E%3Cpath d='M116 12 H192'/%3E%3Cpath d='M84 12 C78 3 68 3 64 11 C68 8 73 9 75 12'/%3E%3Cpath d='M116 12 C122 3 132 3 136 11 C132 8 127 9 125 12'/%3E%3Cpath d='M64 11 C60 16 54 16 50 12'/%3E%3Cpath d='M136 11 C140 16 146 16 150 12'/%3E%3C/g%3E%3Ccircle cx='100' cy='12' r='1.5' fill='%23c8a96a'/%3E%3Ccircle cx='8' cy='12' r='1.5' fill='%23c8a96a'/%3E%3Ccircle cx='192' cy='12' r='1.5' fill='%23c8a96a'/%3E%3C/svg%3E") center / contain no-repeat; transform: scaleY(-1); }
+.theme-royal-luxury .lf-thanks { margin: 0; font-size: .68rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold-lo); }
+.theme-royal-luxury .lf-names { margin: 8px 0 0; font-family: var(--script); font-size: 2.8rem; line-height: 1.2; background: var(--foil-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+
+/* ---------- NAVIGASI BAWAH ---------- */
+.lux-nav {
+  position: fixed; bottom: 16px; left: max(14px, calc(50vw - 226px)); z-index: 60; width: min(292px, calc(100vw - 96px)); display: flex; justify-content: space-between; align-items: center; padding: 11px 20px;
+  background: rgba(250,246,238,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(200,169,106,.65); border-radius: 999px; box-shadow: 0 10px 28px rgba(90,70,30,.22);
+  opacity: 0; transform: translateY(18px); pointer-events: none; transition: opacity 1s var(--ease), transform 1s var(--ease);
+}
+.lux-nav.show { opacity: 1; transform: none; pointer-events: auto; }
+.lux-nav a { font-family: var(--f-jost), system-ui, sans-serif; font-weight: 400; font-size: .6rem; letter-spacing: 1.8px; text-transform: uppercase; color: #a07f3c; text-decoration: none; padding: 4px 2px; }
+.lux-nav a:hover { color: #6e5420; }
+.theme-royal-luxury section[id] { scroll-margin-top: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-royal-luxury *, .theme-royal-luxury *::before, .theme-royal-luxury *::after, .lux-nav { animation: none !important; transition: none !important; }
+}

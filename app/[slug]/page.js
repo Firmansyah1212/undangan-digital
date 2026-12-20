@@ -12,6 +12,7 @@ import Gallery from "./Gallery";
 import Curtain from "./Curtain";
 import Envelope from "./Envelope";
 import ScrollGate from "./ScrollGate";
+import LuxNav from "./LuxNav";
 
 export const revalidate = 0; // selalu ambil data terbaru (ucapan baru langsung tampil)
 
@@ -103,6 +104,20 @@ export default async function InvitationPage({ params, searchParams }) {
   const galleryPhotos = spread && photos.length - 2 >= 2 ? photos.slice(2) : photos;
   const hasOverlay = meta?.layout === "curtain" || meta?.layout === "envelope";
   const gated = !skipIntro && !hasOverlay;
+  const luxury = meta?.layout === "luxury";
+  const evDate = new Date(inv.event_date);
+  const evParts = {
+    hari: new Intl.DateTimeFormat("id-ID", { weekday: "long", timeZone: "Asia/Jakarta" }).format(evDate),
+    tgl: new Intl.DateTimeFormat("id-ID", { day: "numeric", timeZone: "Asia/Jakarta" }).format(evDate),
+    bulan: new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric", timeZone: "Asia/Jakarta" }).format(evDate),
+    jam: new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Jakarta" }).format(evDate).replace(".", ":"),
+  };
+  const navItems = [
+    { id: "mempelai", label: "Mempelai" },
+    { id: "acara", label: "Acara" },
+    ...(photos.length ? [{ id: "galeri", label: "Galeri" }] : []),
+    { id: "rsvp", label: "RSVP" },
+  ];
   const guestName = typeof sp?.to === "string" ? sp.to.slice(0, 80) : "";
   const dateLabel = new Intl.DateTimeFormat("id-ID", {
     dateStyle: "full",
@@ -129,6 +144,7 @@ export default async function InvitationPage({ params, searchParams }) {
         </>
       )}
       {gated && <ScrollGate />}
+      {luxury && <LuxNav items={navItems} startOpen={skipIntro} />}
       {meta?.fx?.mode && <Particles mode={meta.fx.mode} count={meta.fx.count} />}
       <Reveal />
       {inv.music_url && <MusicPlayer src={inv.music_url} />}
@@ -183,15 +199,15 @@ export default async function InvitationPage({ params, searchParams }) {
         ))}
       </section>
 
-      {(inv.groom_parents || inv.bride_parents) && (
-        <section className="couple">
+      {(inv.groom_parents || inv.bride_parents || luxury) && (
+        <section className="couple" id="mempelai">
           <h2>Mempelai</h2>
-          <div className="person">
+          <div className="person" data-i={(inv.groom_name || "").trim().charAt(0)}>
             <h3>{inv.groom_name}</h3>
             {inv.groom_parents && <p>Putra dari<br /><strong>{inv.groom_parents}</strong></p>}
           </div>
           <div className="couple-amp" aria-hidden="true">&amp;</div>
-          <div className="person">
+          <div className="person" data-i={(inv.bride_name || "").trim().charAt(0)}>
             <h3>{inv.bride_name}</h3>
             {inv.bride_parents && <p>Putri dari<br /><strong>{inv.bride_parents}</strong></p>}
           </div>
@@ -213,7 +229,31 @@ export default async function InvitationPage({ params, searchParams }) {
         <Countdown target={inv.event_date} />
       </section>
 
-      <section>
+      {luxury && (
+        <section className="event" id="acara">
+          <h2>Detail Acara</h2>
+          <div className="event-card">
+            <div><small>Hari</small><b>{evParts.hari}</b></div>
+            <div className="mid"><b className="big">{evParts.tgl}</b><small>{evParts.bulan}</small></div>
+            <div><small>Pukul</small><b>{evParts.jam}</b><small>WIB</small></div>
+          </div>
+          <p className="event-venue"><strong>{inv.venue_name}</strong></p>
+        </section>
+      )}
+
+      {luxury && (
+        <section className="timeline">
+          <h2>Perjalanan Hari Bahagia</h2>
+          <ol>
+            <li><span>Undangan</span><p>{guestName ? `Untuk ${guestName}` : "Dengan penuh cinta kami mengundang Anda"}</p></li>
+            <li><span>{evParts.tgl} {evParts.bulan}</span><p>{evParts.hari}, pukul {evParts.jam} WIB</p></li>
+            <li><span>Bertempat di</span><p>{inv.venue_name}</p></li>
+            <li><span>Selamanya</span><p>{inv.groom_name} &amp; {inv.bride_name}</p></li>
+          </ol>
+        </section>
+      )}
+
+      <section id={luxury ? undefined : "acara"}>
         <h2>Lokasi Acara</h2>
         <p><strong>{inv.venue_name}</strong><br />{inv.venue_address}</p>
         {inv.maps_embed_url && <iframe src={inv.maps_embed_url} loading="lazy" />}
@@ -223,13 +263,13 @@ export default async function InvitationPage({ params, searchParams }) {
       </section>
 
       {photos.length > 0 && (
-        <section className="band">
+        <section className="band" id="galeri">
           <h2>Galeri</h2>
           <Gallery photos={galleryPhotos} />
         </section>
       )}
 
-      <section>
+      <section id="rsvp">
         <h2>RSVP &amp; Ucapan</h2>
         <RsvpForm slug={inv.slug} defaultName={guestName} />
         <div className="wishes">
@@ -244,6 +284,13 @@ export default async function InvitationPage({ params, searchParams }) {
           ))}
         </div>
       </section>
+
+      {luxury && (
+        <footer className="lux-foot">
+          <p className="lf-thanks">Terima kasih atas doa dan restu Anda</p>
+          <p className="lf-names">{inv.groom_name} &amp; {inv.bride_name}</p>
+        </footer>
+      )}
     </div>
   );
 }
