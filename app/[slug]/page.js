@@ -17,6 +17,7 @@ import DistinctLayout from "./DistinctLayout";
 import DarkRedLayout from "./DarkRedLayout";
 import EmeraldRoyalLayout from "./EmeraldRoyalLayout";
 import FloralRoyaleLayout from "./FloralRoyaleLayout";
+import WhiteClassicLayout from "./WhiteClassicLayout";
 
 export const revalidate = 0; // selalu ambil data terbaru (ucapan baru langsung tampil)
 
@@ -112,6 +113,7 @@ export default async function InvitationPage({ params, searchParams }) {
   const darkRed = theme === "minimalism-dark-red";
   const emeraldRoyal = theme === "emerald-royal";
   const floralRoyale = theme === "enchanted-floral-royale";
+  const whiteClassic = theme === "white-classic";
   const distinct = ["pure-minimalist", "botanical-romance", "midnight-prestige", "javanese-heritage"].includes(theme);
   const evDate = new Date(inv.event_date);
   const evParts = {
@@ -157,7 +159,9 @@ export default async function InvitationPage({ params, searchParams }) {
       <Reveal />
       {inv.music_url && <MusicPlayer src={inv.music_url} />}
 
-      {floralRoyale ? (
+      {whiteClassic ? (
+        <WhiteClassicLayout inv={inv} guestName={guestName} dateLabel={dateLabel} openingBlocks={openingBlocks} quoteLines={quoteLines} photos={photos} wishes={wishes} evParts={evParts} />
+      ) : floralRoyale ? (
         <FloralRoyaleLayout inv={inv} guestName={guestName} dateLabel={dateLabel} openingBlocks={openingBlocks} quoteLines={quoteLines} photos={photos} wishes={wishes} evParts={evParts} />
       ) : emeraldRoyal ? (
         <EmeraldRoyalLayout inv={inv} guestName={guestName} dateLabel={dateLabel} openingBlocks={openingBlocks} quoteLines={quoteLines} photos={photos} wishes={wishes} evParts={evParts} />
