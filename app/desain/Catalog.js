@@ -3,16 +3,15 @@ import { useMemo, useState } from "react";
 import ThemeCard from "@/app/_components/ThemeCard";
 
 const ALL = "Semua";
-const TIER = { hemat: "Normal", premium: "Premium" };
 
 export default function Catalog({ themes, demoSlug }) {
   const [tag, setTag] = useState(ALL);
   const [q, setQ] = useState("");
 
-  const tagsOf = (t) => [TIER[t.tier], ...t.tags];
+  const tagsOf = (t) => t.tags;
 
   const tags = useMemo(
-    () => [ALL, "Premium", "Normal", ...Array.from(new Set(themes.flatMap((t) => t.tags)))],
+    () => [ALL, ...Array.from(new Set(themes.flatMap((t) => t.tags)))],
     [themes]
   );
 
@@ -23,8 +22,7 @@ export default function Catalog({ themes, demoSlug }) {
         (t) =>
           (tag === ALL || tagsOf(t).includes(tag)) &&
           (!needle || `${t.name} ${t.desc} ${tagsOf(t).join(" ")}`.toLowerCase().includes(needle))
-      )
-      .sort((a, b) => (a.tier === b.tier ? 0 : a.tier === "premium" ? -1 : 1)); // Premium tampil lebih dulu
+      );
   }, [themes, tag, q]);
 
   return (
@@ -33,10 +31,10 @@ export default function Catalog({ themes, demoSlug }) {
         {tags.map((t) => (
           <button
             key={t}
-            className={`ld-chip${tag === t ? " on" : ""}${t === "Premium" ? " prem" : ""}`}
+            className={`ld-chip${tag === t ? " on" : ""}`}
             onClick={() => setTag(t)}
           >
-            {t === "Premium" ? "★ Premium" : t}
+            {t}
           </button>
         ))}
       </div>

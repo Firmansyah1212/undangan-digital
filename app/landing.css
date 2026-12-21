@@ -125,5 +125,5 @@
 .ld-price .tag-prem { background: linear-gradient(100deg, #8a6a22, #f1d98f, #b8913a); color: #3a2a06; }
 
 /* dua paket: Normal dan Premium */
-.ld-grid-pkg { grid-template-columns: repeat(2, 1fr); max-width: 780px; margin-left: auto; margin-right: auto; }
+.ld-grid-pkg { grid-template-columns: minmax(0, 440px); justify-content: center; margin-left: auto; margin-right: auto; }
 @media (max-width: 760px) { .ld-grid-pkg { grid-template-columns: 1fr; } }

@@ -35,7 +35,6 @@ export default async function EditInvitationPage({ params, searchParams }) {
           <span className={`ad-badge ${inv.is_published ? "ad-badge-on" : "ad-badge-off"}`}>
             {inv.is_published ? "Tayang" : "Draft"}
           </span>{" "}
-          {inv.plan === "premium" && <span className="ad-badge ad-badge-prem">★ Premium</span>}{" "}
           <span className="ad-muted">/{inv.slug}</span>
         </div>
         {inv.is_published ? (

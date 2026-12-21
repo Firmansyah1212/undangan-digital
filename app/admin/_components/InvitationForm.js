@@ -8,8 +8,6 @@ function toWibInput(iso) {
 
 export default function InvitationForm({ action, inv, error, submitLabel = "Simpan" }) {
   const v = inv ?? {};
-  const hemat = THEMES.filter((t) => t.tier === "hemat");
-  const premium = THEMES.filter((t) => t.tier === "premium");
 
   return (
     <form action={action} className="ad-form">
@@ -48,29 +46,14 @@ export default function InvitationForm({ action, inv, error, submitLabel = "Simp
       </div>
 
       <div className="ad-grid-2">
-        <label>
-          Paket yang dipesan
-          <select className="ad-input" name="plan" defaultValue={v.plan ?? "hemat"}>
-            <option value="hemat">Normal (Rp 75.000)</option>
-            <option value="premium">★ Premium</option>
-          </select>
-          <small>Pilih Premium hanya setelah klien membayar paket Premium.</small>
-        </label>
+        <input type="hidden" name="plan" value={v.plan ?? "hemat"} />
         <label>
           Tema desain
           <select className="ad-input" name="theme" defaultValue={v.theme ?? "classic"}>
-            <optgroup label="Normal">
-              {hemat.map((t) => (
-                <option key={t.id} value={t.id}>{t.name}</option>
-              ))}
-            </optgroup>
-            <optgroup label="★ Premium (wajib paket Premium)">
-              {premium.map((t) => (
-                <option key={t.id} value={t.id}>{t.name}</option>
-              ))}
-            </optgroup>
+            {THEMES.map((t) => (
+              <option key={t.id} value={t.id}>{t.name}</option>
+            ))}
           </select>
-          <small>Tema Premium ditolak kalau paket bukan Premium.</small>
         </label>
       </div>
 

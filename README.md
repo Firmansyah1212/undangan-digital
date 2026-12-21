@@ -90,7 +90,7 @@ Font tema dimuat dari Google Fonts lewat `app/layout.js`.
 Wax Envelope (amplop + segel lilin), Oriental Red, Baroque Frame, Pearl Arch. CSS di `app/premium2.css`, amplop pembuka di `app/[slug]/Envelope.js`. Semuanya terkunci untuk paket Premium seperti tema Premium lainnya.
 
 ## Tema Premium seri 3 (ilustrasi bergaya anime)
-Riviera Blue, Sakura Dusk, Lantern Night, Golden Meadow. CSS di `app/premium3.css` (semua ilustrasi SVG buatan sendiri). Paket: Normal Rp 75.000 dan Premium Rp 200.000 (ubah di `lib/site.js`).
+Riviera Blue, Sakura Dusk, Lantern Night, Golden Meadow. CSS di `app/premium3.css` (semua ilustrasi SVG buatan sendiri). Paket: satu paket untuk semua tema, harga tidak ditampilkan (isi paket di `lib/site.js`).
 
 ## Tema retro, efek teks, dan kunci scroll
 - Tema retro-70s, retro-arcade, retro-vhs ada di `app/premium4.css`. Flag `vary: true` di `lib/themes.js` membuat teks muncul dengan efek berbeda per bagian, dan 2 foto pertama tampil sebagai slide sendiri (sisanya masuk galeri; bila sisa kurang dari 2, galeri memakai semua foto).

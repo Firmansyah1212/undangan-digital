@@ -3,7 +3,7 @@ import "./landing.css";
 import SiteNav from "@/app/_components/SiteNav";
 import ThemeCard from "@/app/_components/ThemeCard";
 import { THEMES } from "@/lib/themes";
-import { SITE, PREMIUM_PACKAGE, waLink } from "@/lib/site";
+import { SITE, waLink } from "@/lib/site";
 import { getDemoSlug } from "@/lib/demo";
 
 export const revalidate = 30;
@@ -18,7 +18,7 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  { t: "Pilih desain & paket", d: "Pilih tema favoritmu di katalog, lalu hubungi kami lewat WhatsApp untuk memilih paket." },
+  { t: "Pilih desain", d: "Pilih tema favoritmu di katalog, lalu hubungi kami lewat WhatsApp untuk memesan dan menanyakan harga." },
   { t: "Kirim data & foto", d: "Kirim nama mempelai, tanggal, lokasi, foto, dan lagu favoritmu. Kami yang menyiapkannya." },
   { t: "Bagikan ke tamu", d: "Terima link undangan, lalu kirim ke tamu lewat WhatsApp, lengkap dengan nama masing-masing." },
 ];
@@ -80,20 +80,8 @@ export default async function Home() {
           Klik &quot;Lihat contoh&quot; untuk membuka undangan sungguhan, lalu tekan tombol pesan di kartunya.
         </p>
 
-        <h3 className="ld-group">★ Tema Premium</h3>
-        <p className="ld-group-sub">
-          Efek khusus dan animasi sinematik. Hanya tersedia di paket {PREMIUM_PACKAGE?.name} ({PREMIUM_PACKAGE?.price}).
-        </p>
         <div className="ld-theme-grid">
-          {THEMES.filter((t) => t.tier === "premium").map((t) => (
-            <ThemeCard key={t.id} theme={t} demoSlug={demoSlug} />
-          ))}
-        </div>
-
-        <h3 className="ld-group" style={{ marginTop: 56 }}>Tema Normal</h3>
-        <p className="ld-group-sub">Rapi, cepat, dan terjangkau. Termasuk di paket Normal.</p>
-        <div className="ld-theme-grid">
-          {THEMES.filter((t) => t.tier === "hemat").slice(0, 3).map((t) => (
+          {THEMES.slice(0, 6).map((t) => (
             <ThemeCard key={t.id} theme={t} demoSlug={demoSlug} />
           ))}
         </div>
@@ -117,28 +105,25 @@ export default async function Home() {
       </section>
 
       <section className="ld-sec" id="harga">
-        <h2>Pilih paket</h2>
-        <p className="ld-sub">Harga transparan, tanpa biaya tersembunyi.</p>
+        <h2>Paket pemesanan</h2>
+        <p className="ld-sub">Satu paket lengkap untuk semua desain. Chat kami untuk mengetahui harganya.</p>
         <div className="ld-grid3 ld-grid-pkg">
           {SITE.packages.map((p) => (
-            <div className={`ld-card ld-price${p.highlight ? " hl" : ""}${p.premium ? " prem" : ""}`} key={p.name}>
-              {p.highlight && <span className="tag">Terlaris</span>}
-              {p.premium && <span className="tag tag-prem">★ Premium</span>}
+            <div className="ld-card ld-price hl" key={p.name}>
               <h3>{p.name}</h3>
               <p>{p.note}</p>
-              <div className="amount">{p.price}</div>
               <ul>
                 {p.features.map((f) => (
                   <li key={f}>{f}</li>
                 ))}
               </ul>
               <a
-                className={`ld-btn ${p.highlight || p.premium ? "ld-btn-primary" : "ld-btn-ghost"}`}
-                href={waLink(`Halo, saya mau pesan paket ${p.name}.`)}
+                className="ld-btn ld-btn-primary"
+                href={waLink("Halo, saya tertarik dengan undangan digital. Boleh tahu harga dan prosesnya?")}
                 target="_blank"
                 rel="noreferrer"
               >
-                Pilih {p.name}
+                Tanya harga via WhatsApp
               </a>
             </div>
           ))}

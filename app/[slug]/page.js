@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { supabasePublic } from "@/lib/supabase";
 import { DEFAULT_QUOTE } from "@/lib/site";
-import { getTheme, isPremiumTheme, resolveTheme } from "@/lib/themes";
+import { getTheme, resolveTheme } from "@/lib/themes";
 import Countdown from "./Countdown";
 import MusicPlayer from "./MusicPlayer";
 import RsvpForm from "./RsvpForm";
@@ -83,8 +83,6 @@ export default async function InvitationPage({ params, searchParams }) {
   const isDemo = inv.is_demo === true;
   const requested = isDemo && typeof sp?.theme === "string" ? sp.theme : inv.theme;
   let theme = resolveTheme(requested);
-  // Kunci tema Premium: undangan biasa hanya boleh memakainya bila paketnya Premium.
-  if (isPremiumTheme(theme) && !isDemo && inv.plan !== "premium") theme = "classic";
 
   const meta = getTheme(theme);
   const premium = meta?.tier === "premium";
