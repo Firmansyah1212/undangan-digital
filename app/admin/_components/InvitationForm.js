@@ -110,6 +110,20 @@ export default function InvitationForm({ action, inv, error, submitLabel = "Simp
         Kutipan romantis (bahasa Inggris)
         <textarea className="ad-input" name="quote_text" rows={5} defaultValue={v.quote_text ?? ""} maxLength={900} placeholder="Kosongkan untuk memakai kutipan soulmate bawaan. Satu baris = satu paragraf." />
       </label>
+      <fieldset className="ad-gift">
+        <legend>Hadiah &amp; dress code (opsional, dipakai tema Enchanted Floral Royale)</legend>
+        <input type="hidden" name="has_gift_cols" value={"gift_bank_name" in v ? "1" : "0"} />
+        <div className="ad-grid-2">
+          <label>Bank<input className="ad-input" name="gift_bank_name" defaultValue={v.gift_bank_name ?? ""} maxLength={80} placeholder="BCA" /></label>
+          <label>Nomor rekening<input className="ad-input" name="gift_account_number" defaultValue={v.gift_account_number ?? ""} maxLength={40} placeholder="1234567890" /></label>
+        </div>
+        <div className="ad-grid-2">
+          <label>Atas nama<input className="ad-input" name="gift_account_name" defaultValue={v.gift_account_name ?? ""} maxLength={80} /></label>
+          <label>URL gambar QR<input className="ad-input" name="gift_qr_url" defaultValue={v.gift_qr_url ?? ""} maxLength={300} placeholder="https://..." /></label>
+        </div>
+        <label>Alamat pengiriman hadiah<input className="ad-input" name="gift_address" defaultValue={v.gift_address ?? ""} maxLength={300} /></label>
+        <label>Dress code<input className="ad-input" name="dress_code" defaultValue={v.dress_code ?? ""} maxLength={200} placeholder="Dusty rose, burgundy, atau earth tone" /></label>
+      </fieldset>
       <label>
         Kata pembuka
         <textarea className="ad-input" name="opening_text" rows={7} defaultValue={v.opening_text ?? ""} maxLength={1500} placeholder={"Tulis per baris:\nbaris 1 = ayat Arab\nbaris 2 = terjemahan\nbaris 3 = — Q.S. Ar-Rum: 21"} />

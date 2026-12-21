@@ -11,6 +11,9 @@ function saveError(error, fallback) {
   if (/parents|quote_text/.test(String(error.message))) {
     return "Kolom orang tua/kutipan belum ada di database. Jalankan supabase/add_family.sql di Supabase SQL Editor.";
   }
+  if (/gift_|dress_code/.test(String(error.message))) {
+    return "Kolom hadiah/dress code belum ada di database. Jalankan supabase/add_gift.sql di Supabase SQL Editor.";
+  }
   if (String(error.message).includes("is_demo")) {
     return "Kolom demo belum ada di database. Jalankan supabase/add_demo.sql di Supabase SQL Editor.";
   }
@@ -90,6 +93,13 @@ function parseInvitation(fd) {
       groom_parents: str(fd, "groom_parents", 160) || null,
       bride_parents: str(fd, "bride_parents", 160) || null,
       quote_text: str(fd, "quote_text", 900) || null,
+      // Kolom opsional (supabase/add_gift.sql). Hanya dikirim bila kolomnya sudah ada atau kolom diisi,
+      // supaya penyimpanan tidak error di database yang belum dimigrasi.
+      ...Object.fromEntries(
+        ["gift_bank_name", "gift_account_number", "gift_account_name", "gift_qr_url", "gift_address", "dress_code"]
+          .map((k) => [k, str(fd, k, 300) || null])
+          .filter(([, v]) => v !== null || fd.get("has_gift_cols") === "1")
+      ),
     },
   };
 }

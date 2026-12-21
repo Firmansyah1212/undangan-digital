@@ -9,6 +9,7 @@ import "./premium5.css"; // urutan penting: globals, fx, themes, premium
 import "./distinct-themes.css";
 import "./minimalism-dark-red.css";
 import "./emerald-royal.css";
+import "./enchanted-floral-royale.css";
 import { Playfair_Display, Plus_Jakarta_Sans, Pinyon_Script } from "next/font/google";
 import { SITE } from "@/lib/site";
 
