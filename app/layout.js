@@ -12,6 +12,7 @@ import "./emerald-royal.css";
 import "./enchanted-floral-royale.css";
 import "./white-classic.css";
 import "./blue-serenity.css";
+import "./sage-botanical.css";
 import { Playfair_Display, Plus_Jakarta_Sans, Pinyon_Script } from "next/font/google";
 import { SITE } from "@/lib/site";
 
