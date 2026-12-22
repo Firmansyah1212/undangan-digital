@@ -59,6 +59,28 @@ export default async function EditInvitationPage({ params, searchParams }) {
       </div>
 
       <div className="ad-card">
+        <h2>Foto mempelai</h2>
+        <p className="ad-muted">Dipakai di cover dan profil tema Blue Serenity. Foto potret, maksimal 10 MB. Jalankan supabase/add_profiles.sql sekali bila muncul pesan kolom belum ada.</p>
+        {[["groom", "pria", inv.groom_photo_url], ["bride", "wanita", inv.bride_photo_url]].map(([kind, label, url]) => (
+          <div key={kind} style={{ marginBottom: 16 }}>
+            <strong>Mempelai {label}</strong>
+            {url && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="ad-cover-preview" src={url} alt={`Foto mempelai ${label}`} />
+            )}
+            <div className="ad-row-gap">
+              <UploadButton invitationId={id} kind={kind} accept="image/*" maxMB={10} label={url ? `Ganti foto ${label}` : `Unggah foto ${label}`} />
+              {url && (
+                <form action={clearAsset.bind(null, id, kind)}>
+                  <ConfirmButton className="ad-btn ad-btn-danger" message={`Hapus foto mempelai ${label}?`}>Hapus</ConfirmButton>
+                </form>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="ad-card">
         <h2>Foto sampul</h2>
         {inv.cover_photo_url && (
           // eslint-disable-next-line @next/next/no-img-element

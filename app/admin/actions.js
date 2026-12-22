@@ -11,6 +11,9 @@ function saveError(error, fallback) {
   if (/parents|quote_text/.test(String(error.message))) {
     return "Kolom orang tua/kutipan belum ada di database. Jalankan supabase/add_family.sql di Supabase SQL Editor.";
   }
+  if (/groom_photo|bride_photo|_full_name/.test(String(error.message))) {
+    return "Kolom foto/nama lengkap mempelai belum ada di database. Jalankan supabase/add_profiles.sql di Supabase SQL Editor.";
+  }
   if (/gift_|dress_code/.test(String(error.message))) {
     return "Kolom hadiah/dress code belum ada di database. Jalankan supabase/add_gift.sql di Supabase SQL Editor.";
   }
@@ -30,7 +33,9 @@ const BUCKET = "invitations";
 const RESERVED = ["admin", "api", "login", "desain", "_next", "static"];
 const IMG_EXT = ["jpg", "jpeg", "png", "webp", "gif"];
 const AUDIO_EXT = ["mp3", "m4a", "ogg", "wav"];
-const KINDS = { cover: IMG_EXT, gallery: IMG_EXT, music: AUDIO_EXT };
+const KINDS = { cover: IMG_EXT, gallery: IMG_EXT, music: AUDIO_EXT, groom: IMG_EXT, bride: IMG_EXT };
+// kolom invitations untuk tiap jenis file tunggal
+const ASSET_COLUMN = { cover: "cover_photo_url", music: "music_url", groom: "groom_photo_url", bride: "bride_photo_url" };
 
 /* ---------- helpers ---------- */
 
@@ -92,7 +97,7 @@ function parseInvitation(fd) {
       // Kolom opsional (supabase/add_gift.sql). Hanya dikirim bila kolomnya sudah ada atau kolom diisi,
       // supaya penyimpanan tidak error di database yang belum dimigrasi.
       ...Object.fromEntries(
-        ["gift_bank_name", "gift_account_number", "gift_account_name", "gift_qr_url", "gift_address", "dress_code"]
+        ["gift_bank_name", "gift_account_number", "gift_account_name", "gift_qr_url", "gift_address", "dress_code", "groom_full_name", "bride_full_name"]
           .map((k) => [k, str(fd, k, 300) || null])
           .filter(([, v]) => v !== null || fd.get("has_gift_cols") === "1")
       ),
@@ -218,7 +223,7 @@ export async function saveAsset(invitationId, kind, publicUrl) {
       .insert({ invitation_id: invitationId, photo_url: publicUrl, sort_order: next });
     if (error) return { error: "Gagal menyimpan foto." };
   } else {
-    const column = kind === "cover" ? "cover_photo_url" : "music_url";
+    const column = ASSET_COLUMN[kind];
     const { data: old } = await db.from("invitations").select(column).eq("id", invitationId).maybeSingle();
     const { error } = await db.from("invitations").update({ [column]: publicUrl }).eq("id", invitationId);
     if (error) return { error: "Gagal menyimpan file." };
@@ -230,8 +235,8 @@ export async function saveAsset(invitationId, kind, publicUrl) {
 
 export async function clearAsset(invitationId, kind) {
   const { db } = await requireAdmin();
-  if (kind !== "cover" && kind !== "music") return;
-  const column = kind === "cover" ? "cover_photo_url" : "music_url";
+  if (!ASSET_COLUMN[kind]) return;
+  const column = ASSET_COLUMN[kind];
   const { data: old } = await db.from("invitations").select(column).eq("id", invitationId).maybeSingle();
   await db.from("invitations").update({ [column]: null }).eq("id", invitationId);
   await removeByUrl(db, old?.[column]);
