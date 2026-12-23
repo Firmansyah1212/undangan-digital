@@ -34,7 +34,7 @@
 .ob .ob-half { flex:1; display:grid; place-items:center; background:linear-gradient(160deg,#2a2220,#12100f) center/cover no-repeat; }
 .ob .ob-half:first-of-type { border-radius:999px 0 0 0; }
 .ob .ob-half:nth-of-type(2) { border-left:1px solid #c5a15b; border-radius:0 999px 0 0; }
-.ob .ob-arch.solo .ob-half, .ob .ob-arch.end .ob-half:only-of-type, .ob .ob-arch.cover .ob-half:only-of-type { border-radius:999px 999px 9px 9px; }
+.ob .ob-arch.solo .ob-half, .ob .ob-arch.end .ob-half:only-of-type, .ob .ob-arch.pc .ob-half:only-of-type { border-radius:999px 999px 9px 9px; }
 .ob .ob-half b { font:italic 500 clamp(30px,10vw,54px)/1 var(--ob-display); color:var(--champ); }
 .ob .ob-arch-r { position:absolute; width:34px; height:34px; }
 .ob .ob-arch-r.a { bottom:-10px; left:-14px; } .ob .ob-arch-r.b { bottom:6px; right:-16px; width:26px; height:26px; }

@@ -124,7 +124,7 @@ export default function ObsidianRoyaleLayout({ inv, guestName, dateLabel, openin
         <ObPetals n={5} />
         <div className="ob-hero-body">
           <p className="ob-kicker">The Wedding of</p>
-          <Arch photos={couplePhotos} initials={coupleInit} label={coupleLabel} cls="cover" />
+          <Arch photos={couplePhotos} initials={coupleInit} label={coupleLabel} cls="pc" />
           <h1 className="ob-names"><span className="ob-gold-text">{inv.groom_name}</span><i>&amp;</i><span className="ob-gold-text">{inv.bride_name}</span></h1>
           <p className="ob-date">{dateLabel} WIB</p>
           {guestName && (
