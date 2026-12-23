@@ -20,6 +20,7 @@ import FloralRoyaleLayout from "./FloralRoyaleLayout";
 import WhiteClassicLayout from "./WhiteClassicLayout";
 import BlueSerenityLayout from "./BlueSerenityLayout";
 import SageBotanicalLayout from "./SageBotanicalLayout";
+import EnchantedAnimeLayout from "./EnchantedAnimeLayout";
 
 export const revalidate = 0; // selalu ambil data terbaru (ucapan baru langsung tampil)
 
@@ -116,6 +117,7 @@ export default async function InvitationPage({ params, searchParams }) {
   const whiteClassic = theme === "white-classic";
   const blueSerenity = theme === "blue-serenity";
   const sageBotanical = theme === "sage-botanical";
+  const enchantedAnime = theme === "enchanted-anime";
   const distinct = ["pure-minimalist", "botanical-romance", "midnight-prestige", "javanese-heritage"].includes(theme);
   const evDate = new Date(inv.event_date);
   const evParts = {
@@ -161,7 +163,9 @@ export default async function InvitationPage({ params, searchParams }) {
       <Reveal />
       {inv.music_url && <MusicPlayer src={inv.music_url} />}
 
-      {sageBotanical ? (
+      {enchantedAnime ? (
+        <EnchantedAnimeLayout inv={inv} guestName={guestName} dateLabel={dateLabel} openingBlocks={openingBlocks} quoteLines={quoteLines} photos={photos} wishes={wishes} evParts={evParts} />
+      ) : sageBotanical ? (
         <SageBotanicalLayout inv={inv} guestName={guestName} dateLabel={dateLabel} openingBlocks={openingBlocks} quoteLines={quoteLines} photos={photos} wishes={wishes} evParts={evParts} />
       ) : blueSerenity ? (
         <BlueSerenityLayout inv={inv} guestName={guestName} dateLabel={dateLabel} openingBlocks={openingBlocks} quoteLines={quoteLines} photos={photos} wishes={wishes} evParts={evParts} />
