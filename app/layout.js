@@ -15,6 +15,7 @@ import "./blue-serenity.css";
 import "./sage-botanical.css";
 import "./enchanted-anime.css";
 import "./obsidian-royale.css";
+import "./sakura-serenity.css";
 import { Playfair_Display, Plus_Jakarta_Sans, Pinyon_Script } from "next/font/google";
 import { SITE } from "@/lib/site";
 
@@ -47,6 +48,7 @@ const THEME_FONTS =
   "&family=Dancing+Script:wght@500;600" +
   "&family=Cinzel:wght@400;500;600" +
   "&family=Jost:wght@300;400;500" +
+  "&family=Noto+Serif+JP:wght@400;500;600" +
   "&family=Lora:ital,wght@0,400;0,500;1,400" +
   "&family=Amiri:wght@400;700" +
   "&family=Shrikhand" +
