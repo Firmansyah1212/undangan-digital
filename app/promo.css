@@ -1,0 +1,10 @@
+.promo-foot { position:relative; z-index:5; padding:34px 22px 40px; text-align:center; background:#0f1115; color:#e8e4da; border-top:1px solid rgba(255,255,255,.12); }
+.promo-in { max-width:420px; margin:0 auto; }
+.promo-k { margin:0; font:400 10px/1.4 system-ui,sans-serif; letter-spacing:3px; text-transform:uppercase; color:#9a968c; }
+.promo-b { margin:6px 0 0; font:600 20px/1.2 Georgia,serif; color:#fff; }
+.promo-t { margin:10px 0 0; font:400 13.5px/1.6 system-ui,sans-serif; color:#cfcabd; }
+.promo-btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px; }
+.promo-btn { display:inline-block; padding:11px 22px; border:1px solid rgba(255,255,255,.35); border-radius:999px; color:#fff; text-decoration:none; font:600 12px/1 system-ui,sans-serif; letter-spacing:1px; transition:transform .25s,background .25s; }
+.promo-btn.main { background:#fff; color:#0f1115; border-color:#fff; }
+.promo-btn:hover { transform:translateY(-2px); background:rgba(255,255,255,.12); }
+.promo-btn.main:hover { background:#f1ede2; }

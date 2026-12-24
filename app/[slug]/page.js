@@ -25,6 +25,7 @@ import ObsidianRoyaleLayout from "./ObsidianRoyaleLayout";
 import SakuraSerenityLayout from "./SakuraSerenityLayout";
 import EnchantedFairytaleLayout from "./EnchantedFairytaleLayout";
 import NoorAlJannahLayout from "./NoorAlJannahLayout";
+import PromoFooter from "./PromoFooter";
 
 export const revalidate = 0; // selalu ambil data terbaru (ucapan baru langsung tampil)
 
@@ -351,6 +352,8 @@ export default async function InvitationPage({ params, searchParams }) {
       )}
         </>
       )}
+
+      <PromoFooter />
     </div>
   );
 }
