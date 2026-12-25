@@ -19,6 +19,7 @@ import "./sakura-serenity.css";
 import "./enchanted-fairytale.css";
 import "./noor-al-jannah.css";
 import "./french-chateau.css";
+import "./double-happiness.css";
 import "./promo.css";
 import { Playfair_Display, Plus_Jakarta_Sans, Pinyon_Script } from "next/font/google";
 import { SITE } from "@/lib/site";
