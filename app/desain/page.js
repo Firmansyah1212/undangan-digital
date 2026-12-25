@@ -8,7 +8,7 @@ import { getDemoSlug } from "@/lib/demo";
 
 export const revalidate = 30;
 
-export const metadata = { title: `Katalog desain | ${SITE.brand}` };
+export const metadata = { title: "Katalog desain" };
 
 export default async function DesainPage() {
   const demoSlug = await getDemoSlug();

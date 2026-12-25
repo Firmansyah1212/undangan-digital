@@ -1,4 +1,4 @@
-# Undangan Digital (Next.js + Supabase + Vercel)
+# Janji Digital (Next.js + Supabase + Vercel)
 
 - **Landing page** jualan di `/` (edit isi di `lib/site.js`)
 - **Undangan** di `/slug-klien?to=Nama Tamu`: countdown, peta, galeri, musik, RSVP + ucapan

@@ -41,8 +41,10 @@ const script = Pinyon_Script({
 });
 
 export const metadata = {
-  title: `${SITE.brand} | Undangan pernikahan digital`,
-  description: "Undangan pernikahan digital dengan RSVP, galeri, musik, dan nama tamu di link.",
+  title: { default: `${SITE.brand} | Undangan pernikahan digital`, template: `%s | ${SITE.brand}` },
+  description: `${SITE.brand}: ${SITE.tagline}. Undangan pernikahan digital dengan RSVP, galeri, musik, dan nama tamu di link.`,
+  applicationName: SITE.brand,
+  openGraph: { siteName: SITE.brand, title: `${SITE.brand} | Undangan pernikahan digital`, description: SITE.tagline, type: "website", locale: "id_ID" },
 };
 
 // Font tema undangan dimuat lewat link biasa (bukan next/font) supaya build tidak
