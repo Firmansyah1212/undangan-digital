@@ -25,6 +25,7 @@ import ObsidianRoyaleLayout from "./ObsidianRoyaleLayout";
 import SakuraSerenityLayout from "./SakuraSerenityLayout";
 import EnchantedFairytaleLayout from "./EnchantedFairytaleLayout";
 import NoorAlJannahLayout from "./NoorAlJannahLayout";
+import FrenchChateauLayout from "./FrenchChateauLayout";
 import PromoFooter from "./PromoFooter";
 
 export const revalidate = 0; // selalu ambil data terbaru (ucapan baru langsung tampil)
@@ -127,6 +128,7 @@ export default async function InvitationPage({ params, searchParams }) {
   const sakuraSerenity = theme === "sakura-serenity";
   const enchantedFairytale = theme === "enchanted-fairytale";
   const noorAlJannah = theme === "noor-al-jannah";
+  const frenchChateau = theme === "french-chateau";
   const distinct = ["pure-minimalist", "botanical-romance", "midnight-prestige", "javanese-heritage"].includes(theme);
   const evDate = new Date(inv.event_date);
   const evParts = {
@@ -172,7 +174,9 @@ export default async function InvitationPage({ params, searchParams }) {
       <Reveal />
       {inv.music_url && <MusicPlayer src={inv.music_url} />}
 
-      {noorAlJannah ? (
+      {frenchChateau ? (
+        <FrenchChateauLayout inv={inv} guestName={guestName} dateLabel={dateLabel} openingBlocks={openingBlocks} quoteLines={quoteLines} photos={photos} wishes={wishes} evParts={evParts} />
+      ) : noorAlJannah ? (
         <NoorAlJannahLayout inv={inv} guestName={guestName} dateLabel={dateLabel} openingBlocks={openingBlocks} quoteLines={quoteLines} photos={photos} wishes={wishes} evParts={evParts} />
       ) : enchantedFairytale ? (
         <EnchantedFairytaleLayout inv={inv} guestName={guestName} dateLabel={dateLabel} openingBlocks={openingBlocks} quoteLines={quoteLines} photos={photos} wishes={wishes} evParts={evParts} />
